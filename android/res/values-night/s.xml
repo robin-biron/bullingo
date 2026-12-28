@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><style name="T" parent="@android:style/Theme.Material.NoActionBar">
+<item name="android:statusBarColor">#ffc02e</item><item name="android:windowLightStatusBar">true</item>
+<item name="android:windowBackground">@drawable/bg</item><item name="android:navigationBarColor">#33172f</item></style></resources>

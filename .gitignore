@@ -1,0 +1,15 @@
+dist/
+firebase/regles.json
+node_modules/
+__pycache__/
+voix2/
+config.local.json
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+*.apk
+*.aab
+.firebase/
+.env*

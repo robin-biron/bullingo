@@ -1,0 +1,7 @@
+{
+  "site": "https://mon-projet.web.app",
+  "base": "https://mon-projet-default-rtdb.europe-west1.firebasedatabase.app",
+  "cleApi": "",
+  "projet": "mon-projet",
+  "contact": "Camille"
+}

@@ -1,0 +1,32 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "familles": {
+      "CODE_DE_TA_FAMILLE": {
+        "profils": {
+          ".read": true,
+          "$id": {
+            ".write": "$id.matches(/^p[a-z0-9]{4,39}$/) && newData.exists()",
+            ".validate": "newData.hasChildren(['rev','e'])",
+            "rev": {
+              ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 4000000000001"
+            },
+            "e": {
+              ".validate": "newData.isString() && newData.val().length < 200000 && newData.val().matches(/^v1[.][A-Za-z0-9+\\/]+=*$/)"
+            },
+            "$autre": {
+              ".validate": false
+            }
+          }
+        },
+        "app": {
+          ".read": true
+        },
+        "sons": {
+          ".read": true
+        }
+      }
+    }
+  }
+}

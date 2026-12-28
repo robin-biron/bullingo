@@ -1,0 +1,273 @@
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --ink: #33172f;
+  --soft: #6d5268;
+  --line: #e6d9e2;
+  --card: #fff;
+  --sun: #ffc02e;
+  --plum: #4a1942;
+  --c: #4a1942;
+  --ok: #1b7a4b;
+  --ko: #b3232f;
+  --okb: #dff5e8;
+  --kob: #fde5e5;
+  --sel: #fff3cf;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #1f1420;
+    --ink: #f8ecf3;
+    --soft: #cdb5c6;
+    --line: #4b3449;
+    --card: #2c1d2c;
+    --ok: #6fdca4;
+    --ko: #ff9a9a;
+    --okb: #163b29;
+    --kob: #4a1f25;
+    --sel: #54401a;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1f1420;
+  --ink: #f8ecf3;
+  --soft: #cdb5c6;
+  --line: #4b3449;
+  --card: #2c1d2c;
+  --ok: #6fdca4;
+  --ko: #ff9a9a;
+  --okb: #163b29;
+  --kob: #4a1f25;
+  --sel: #54401a;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.5 Figtree,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+.f {
+  font-family: Fredoka, system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: 34px;
+}
+h2 {
+  font-size: 24px;
+}
+p {
+  margin: 0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+.w {
+  max-width: 680px;
+  margin: auto;
+  padding-inline: 18px;
+}
+.b {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--plum);
+  color: #fff;
+  font:
+    600 18px Fredoka,
+    system-ui;
+  padding: 10px 18px;
+}
+.b.y {
+  background: var(--sun);
+  color: #33172f;
+}
+.b.g {
+  background: none;
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+.b:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.lk {
+  border: 0;
+  background: none;
+  color: var(--soft);
+  text-decoration: underline;
+  min-height: 44px;
+  padding: 4px 8px;
+  font-size: 15px;
+}
+.mut {
+  color: var(--soft);
+  font-size: 15px;
+}
+.sp {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.k {
+  font-family: Fredoka, system-ui, sans-serif;
+  font-weight: 600;
+}
+.b {
+  border-bottom: 5px solid #0003;
+  transition: transform 0.05s;
+}
+.b:active,
+.t:active,
+.o:active {
+  transform: translateY(2px);
+}
+.b.g {
+  border-bottom-width: 5px;
+}
+[hidden] {
+  display: none !important;
+}
+.goo {
+  background: #fff;
+  border: 2px solid #d9c9d4;
+  color: #1f1f1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.ou {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mut, inherit);
+  opacity: 0.8;
+}
+.ou:before,
+.ou:after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+}
+.quit {
+  border: 2px solid var(--line);
+  background: var(--card);
+  border-radius: 14px;
+  min-height: 46px;
+  padding: 4px 14px;
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.lesbg,
+.fen {
+  height: 100%;
+}
+@media (min-width: 760px) {
+  .lesbg {
+    background:
+      radial-gradient(circle at 20% 15%, #ffffff2e 0 60px, #0000 61px), radial-gradient(circle at 85% 75%, #ffffff2e 0 90px, #0000 91px),
+      var(--c);
+    padding: 28px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .fen {
+    cursor: auto;
+    width: 100%;
+    max-width: 760px;
+    max-height: 900px;
+    background: var(--bg);
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px #0006;
+  }
+}
+#here {
+  width: auto !important;
+  border-radius: 30px !important;
+  padding: 0 20px;
+  font-size: 18px !important;
+  white-space: nowrap;
+}
+.ferme {
+  position: sticky;
+  top: -6px;
+  justify-self: end;
+  margin: -8px -6px -30px 0;
+  z-index: 2;
+}
+.pr {
+  display: block;
+  font:
+    500 max(0.62em, 13px) / 1.35 Figtree,
+    system-ui,
+    sans-serif;
+  opacity: 0.78;
+  letter-spacing: 0;
+}
+.o .pr,
+.t .pr {
+  font-size: 13px;
+}
+.cloth {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1180px;
+}
+.b.gr {
+  background: #1b7a4b;
+}
+.b.sm {
+  min-height: 46px;
+  font-size: 16px;
+  width: auto;
+  display: inline-block;
+}

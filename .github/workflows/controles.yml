@@ -1,0 +1,45 @@
+# Tous les contrôles. Lancé sur chaque proposition de changement, et avant chaque mise en ligne.
+name: Contrôles
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      ref: { type: string, default: '' }
+permissions:
+  contents: read
+jobs:
+  chemin:
+    # dev → preprod → prod : on ne saute pas d'étape (sauf correction urgente, branche urgence/…)
+    name: Chemin respecté
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - env: { VERS: '${{ github.base_ref }}', DEPUIS: '${{ github.head_ref }}', MEME: '${{ github.event.pull_request.head.repo.full_name == github.repository }}' }
+        run: |
+          case "$VERS" in
+            prod)    [ "$MEME" = true ] && [[ "$DEPUIS" == preprod || "$DEPUIS" == urgence/* ]] ;;
+            preprod) [ "$MEME" = true ] && [[ "$DEPUIS" == dev || "$DEPUIS" == urgence/* ]] ;;
+          esac || { echo "::error::prod n'accepte que preprod, et preprod n'accepte que dev."; exit 1; }
+      - if: github.base_ref == 'prod'
+        uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - if: github.base_ref == 'prod'
+        run: |
+          V=v$(cat VERSION)
+          if git rev-parse -q --verify "refs/tags/$V" >/dev/null; then echo "::error file=VERSION::$V existe déjà : augmente le numéro dans VERSION."; exit 1; fi
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: npm ci
+      - run: npm run lint
+      - run: pip install playwright==1.63.0 && playwright install --with-deps chromium
+      - run: python3 tests/tout.py
+        env: { CHROME: '' }
+      - name: Fabriquer l'application Android d'essai
+        run: python3 outils/construire.py --android && bash outils/apk.sh

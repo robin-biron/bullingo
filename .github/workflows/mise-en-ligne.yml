@@ -1,0 +1,22 @@
+# dev → site d'essai, preprod → répétition générale, prod → vrai site (après ton accord).
+name: Mise en ligne
+on:
+  push:
+    branches: [dev, preprod, prod]
+permissions:
+  contents: read
+concurrency:
+  group: mise-en-ligne-${{ github.ref_name }}
+  cancel-in-progress: ${{ github.ref_name != 'prod' }}
+jobs:
+  controles:
+    uses: ./.github/workflows/controles.yml
+  deposer:
+    needs: controles
+    uses: ./.github/workflows/deposer.yml
+    permissions: { contents: write, pages: write, id-token: write }
+    with:
+      ref: ${{ github.sha }}
+      environnement: ${{ github.ref_name }}
+      publier: ${{ github.ref_name == 'prod' }}
+    secrets: inherit

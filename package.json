@@ -1,0 +1,16 @@
+{
+  "name": "bullingo",
+  "private": true,
+  "description": "Jeu de langues gratuit, à partager en famille",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 outils/construire.py",
+    "lint": "prettier --check \"src/*.js\" \"src/*.css\"",
+    "test": "python3 tests/tout.py"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "firebase": "13.5.1",
+    "prettier": "3.6.2"
+  }
+}
