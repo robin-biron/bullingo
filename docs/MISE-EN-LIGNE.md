@@ -31,6 +31,7 @@ On ne peut pas sauter d'étape. Pour une urgence, une branche `urgence/…` peut
 | Firefox et Safari | l'essentiel dans les autres navigateurs, dont la taille d'un iPhone |
 | Boutons Android et mises à jour | retour de Google, partage, paquets falsifiés refusés |
 | Vrai Android | l'application installée dans un téléphone virtuel, fermée de force, puis mise à jour par-dessus |
+| Guide suivi sur un Mac | un inconnu copie le code, crée sa famille, son site et son application Android |
 | Aucun bouton oublié | si un nouveau bouton n'a pas son test, c'est refusé |
 
 Ce que les tests ne peuvent pas juger : la beauté d'une voix, et un vrai micro avec une vraie personne. Essaie toujours `preprod` toi-même.

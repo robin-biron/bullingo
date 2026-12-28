@@ -12,6 +12,13 @@
 <img src="docs/images/animaux.png" width="30%" alt="On choisit son animal et sa couleur"> <img src="docs/images/lecon.png" width="30%" alt="Une leçon où il faut parler"> <img src="docs/images/oral.png" width="30%" alt="L’oral corrigé mot par mot">
 </div>
 
+> [!NOTE]
+> **Ce que tu lances ici est une démo.** Le code est libre et gratuit (licence MIT), et chacun installe sa propre version.
+>
+> **Pour y jouer en famille**, demande au plus geek de la tribu, celui qu'on appelle quand la box ne marche plus. Sa mission : cloner ce dépôt, [créer votre base de données et fabriquer votre application Android](docs/CREER-SA-BASE.md). Tout reste entre vous. Les autres reçoivent juste un lien ou l'application. Salaire conseillé : une grosse part de gâteau.
+>
+> Le service après-vente, c'est lui.
+
 ## Ce que tu peux faire
 
 - Apprendre l'**anglais, l'allemand, le suédois, l'italien, le turc ou le thaï**, du niveau A1 au niveau C1.
@@ -83,6 +90,6 @@ Une idée ou un bug ? Ouvre une [*issue*](https://github.com/robin-biron/keskidi
 
 ## Licence
 
-Code et cours sous licence [MIT](LICENSE). Voix, musiques et polices : [crédits](CREDITS.md).
+Code et cours sous licence [MIT](LICENSE). Voix et polices : [crédits](CREDITS.md).
 
 Projet personnel, sans lien avec Duolingo.

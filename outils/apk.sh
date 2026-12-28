@@ -21,7 +21,7 @@ fi
 openssl pkcs12 -in "$CLE" -passin "file:$MDP" -nokeys 2>/dev/null | openssl x509 -pubkey -noout | grep -v -- ---- | tr -d '\n' > dist/android/assets/cle.txt
 SITE=$(python3 -c "import sys;sys.path.insert(0,'outils');import construire;print(construire.reglages()['site'])")
 cp -r android/java $O/java
-sed -i "s#@SITE@#$SITE#g" $O/java/fr/tablee/app/MainActivity.java
+sed "s#@SITE@#$SITE#g" android/java/fr/tablee/app/MainActivity.java > $O/java/fr/tablee/app/MainActivity.java  # sans « -i », différent sur Mac
 "$AAPT2" compile --dir android/res -o $O/res.zip
 "$AAPT2" link $O/res.zip -I "$ANDROID_JAR" --manifest android/AndroidManifest.xml -A dist/android/assets --java $O/gen \
   --min-sdk-version 26 --target-sdk-version 34 --version-code "$NUMERO" --version-name "$VN" -o $O/u.apk
