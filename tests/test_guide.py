@@ -4,7 +4,7 @@ import shutil
 from playwright.sync_api import sync_playwright
 from commun import *
 
-for hote in ('mon-essai-default-rtdb.europe-west1.firebasedatabase.app', 'mon-essai-default-rtdb.firebaseio.com'):  # Europe ou Asie, puis États-Unis
+for hote in ('mon-projet-default-rtdb.europe-west1.firebasedatabase.app', 'mon-projet-default-rtdb.firebaseio.com'):  # Europe ou Asie, puis États-Unis
     d = pathlib.Path(tempfile.mkdtemp(prefix='keskidi-guide-')) / 'keskidi'
     for f in subprocess.check_output(['git', 'ls-files'], cwd=R, text=True).splitlines():
         if not (R / f).is_file(): continue
@@ -12,8 +12,8 @@ for hote in ('mon-essai-default-rtdb.europe-west1.firebasedatabase.app', 'mon-es
     (d / 'node_modules').symlink_to(R / 'node_modules')
     env = {k: v for k, v in os.environ.items() if not k.startswith('KESKIDI_')}
     lance = lambda *a, **k: subprocess.run(a, cwd=d, env=env, check=True, capture_output=True, text=True, **k).stdout
-    dit = lance(sys.executable, 'outils/creer_famille.py', input=f'https://mon-essai.web.app\nhttps://{hote}\nessai\nmon-essai\nCamille\n')
-    code, cle = re.search(r'https://mon-essai\.web\.app/#([a-z0-9]{28})\.([\w-]{43})\s', dit).groups()
+    dit = lance(sys.executable, 'outils/creer_famille.py', input=f'https://mon-projet.web.app\nhttps://{hote}\nessai\nmon-projet\nCamille\n')
+    code, cle = re.search(r'https://mon-projet\.web\.app/#([a-z0-9]{28})\.([\w-]{43})\s', dit).groups()
     regles = (d / 'firebase/regles.json').read_text(); verifie(code in regles and 'CODE_DE_TA_FAMILLE' not in regles, 'le lien et les règles de la base sont créés')
     lance(sys.executable, 'outils/construire.py', '--android')
     page_web = (d / 'dist/web/public/index.html').read_text(); verifie(code not in page_web and cle not in page_web, 'le site public ne contient ni le code ni la clé')
