@@ -14,7 +14,7 @@ if c.get('famille') and '--remplacer' not in sys.argv:
     sys.exit('Une famille existe déjà dans config.local.json. Ajoute --remplacer pour en créer une autre (l’ancienne ne sera plus accessible).')
 demande = lambda k, t: c.get(k) or input(t + ' : ').strip().rstrip('/')
 c['site'] = demande('site', 'Adresse de ton site (https://mon-projet.web.app)')
-c['base'] = demande('base', 'Adresse de ta Realtime Database (https://….firebasedatabase.app)')
+c['base'] = demande('base', 'Adresse de ta Realtime Database (https://….firebasedatabase.app ou https://….firebaseio.com)')
 c['cleApi'] = demande('cleApi', 'Clé API web (Paramètres du projet Firebase)')
 c['projet'] = demande('projet', 'Identifiant du projet Firebase')
 c['contact'] = demande('contact', 'Ton prénom, affiché à ceux qui n’ont pas de lien')

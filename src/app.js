@@ -418,11 +418,14 @@
     tts = null,
     delAsk = false;
   const snd = Object.assign({ acc: 'nat', fx: true, mus: 1 }, store.get('sons'));
+  if (snd.mus && !Son.titres[snd.mus]) snd.mus = 1; // sa musique a été retirée
   Son.set({ fx: snd.fx, mus: snd.mus });
-  Son.sur(
-    (t) => toast(t),
-    () => FAM.replace(/\/$/, ''),
-  );
+  // sans base familiale : on dit que c'est une démo, et qui appeler pour la version de la maison
+  const DEPOT = 'https://github.com/robin-biron/keskidi';
+  const demo = () =>
+    FAM || BASE_
+      ? ''
+      : `<section class="demo"><h2>Ici, c’est juste la démo</h2><p>Joue autant que tu veux. Ta progression reste sur cet appareil, et nulle part ailleurs.</p><p><b>Tu veux y jouer en famille ?</b> Trouve le plus geek de la tribu, celui qu’on appelle quand la box ne marche plus. Sa mission : cloner le projet, créer votre base de données et fabriquer votre application Android. Tout reste entre vous. Salaire conseillé : une grosse part de gâteau.</p><p>Le code est libre et gratuit (licence MIT). Le service après-vente, c’est ton geek !</p><p>${WEB ? `<a href="${DEPOT}" target="_blank" rel="noopener">Le projet à cloner, sur GitHub</a>` : `Le projet à cloner : <b>${DEPOT.slice(8)}</b>`}</p></section>`;
   const alive = () => Object.entries(P).filter(([, p]) => !p.del),
     me = () => (P[S.me]?.del ? undefined : P[S.me]);
   if (me()) S.v = 'path';
@@ -1390,7 +1393,7 @@
     },
     who() {
       const l = alive();
-      return `<div class="page"><div class="hero"><div class="w"><button class="moo" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BETE()}</button><h1>Keskidi</h1><p>Apprends une langue en jouant, avec toute la famille.</p></div></div><div class="w sp" style="width:100%;padding-block:20px">${btn('new', l.length ? 'Je suis nouveau : créer mon profil' : 'C’est parti ! Je crée mon profil', 'gr', '', 'style="min-height:66px;font-size:21px"')}${bG('Continuer avec Google')}${l.length ? `<h2 style="margin-top:8px">J’ai déjà un profil</h2><div>${l.map(([id, p]) => `<button class="row" data-a="pick" data-v="${esc(id)}">${av(p)}<b>${esc(p.name)}</b><span class="k">${coins(p)}</span>${PC}</button>`).join('')}</div>` : ''}<button class="lk" data-a="go" data-v="sav">Restaurer une sauvegarde</button></div></div>`;
+      return `<div class="page"><div class="hero"><div class="w"><button class="moo" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BETE()}</button><h1>Keskidi</h1><p>Apprends une langue en jouant, avec toute la famille.</p></div></div><div class="w sp" style="width:100%;padding-block:20px">${btn('new', l.length ? 'Je suis nouveau : créer mon profil' : 'C’est parti ! Je crée mon profil', 'gr', '', 'style="min-height:66px;font-size:21px"')}${bG('Continuer avec Google')}${l.length ? `<h2 style="margin-top:8px">J’ai déjà un profil</h2><div>${l.map(([id, p]) => `<button class="row" data-a="pick" data-v="${esc(id)}">${av(p)}<b>${esc(p.name)}</b><span class="k">${coins(p)}</span>${PC}</button>`).join('')}</div>` : ''}<button class="lk" data-a="go" data-v="sav">Restaurer une sauvegarde</button>${demo()}</div></div>`;
     },
     new() {
       const w = W(),
@@ -1522,7 +1525,7 @@
     },
     sav() {
       const p = me();
-      return `<div class="page"><div class="top"><div class="w"><h1 style="padding:8px">Sauvegarde et famille</h1></div></div><div class="w sp" style="width:100%;padding-block:20px"><p>Chaque réponse est enregistrée aussitôt sur ${AN ? 'ce téléphone' : 'cet appareil'}.</p><p id="net"><b>${netTxt()}</b></p>
+      return `<div class="page"><div class="top"><div class="w"><h1 style="padding:8px">Sauvegarde et famille</h1></div></div><div class="w sp" style="width:100%;padding-block:20px"><p>Chaque réponse est enregistrée aussitôt sur ${AN ? 'ce téléphone' : 'cet appareil'}.</p><p id="net"><b>${netTxt()}</b></p>${demo()}
 ${AN || PC_ || WEB ? `<h2>Base familiale</h2>${FAM ? `<p>Ce lien donne accès à toute la progression. Gardez-le en famille.</p>${btn('invite', 'Partager le lien familial')}<button class="lk" data-a="leave">Quitter la base familiale</button>` : `<p>Colle le lien familial reçu.</p><input type="text" id="fam" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://…">${btn('join', 'Connecter')}`}` : ''}
 ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour retrouver ${esc(p.name)} sur un autre téléphone.</p>${AN ? btn('export', 'Envoyer ma sauvegarde', 'g') : `<textarea id="out" readonly aria-label="Texte de sauvegarde">${pack()}</textarea>${btn('copy', 'Copier ma sauvegarde', 'g')}`}` : ''}
 <h2>Restaurer</h2><textarea id="imp" aria-label="Texte de sauvegarde à restaurer" placeholder="Colle le texte qui commence par KESKIDI1:"></textarea>${btn('import', 'Restaurer', 'g')}<p id="er" role="alert" style="color:var(--ko);font-weight:600"></p>${btn('go', 'Terminé', '', p ? 'edit' : 'who')}</div></div>`;
@@ -1570,7 +1573,7 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
         )}</ul><div class="wds">${U.w.map((x) => `<span>${x.e ? x.e + ' ' : ''}${c.l === 'th' ? esc(x.b) + tx(x.a, 'th') : esc(x.a) + ' : ' + esc(x.b)}</span>`).join('')}</div>${btn('close', 'Fermer', 'g')}`;
     },
     snd() {
-      return `<h2>Musique d’ambiance</h2><p class="mut">Elle s’arrête pendant les leçons.</p><div class="g2">${['Aucune', ...Son.titres.slice(1)].map((t, i) => (Son.prive(i) && !FAM ? '' : `<button class="o" data-a="smus" data-v="${i}" aria-pressed="${snd.mus === i}">${t}</button>`)).join('')}</div><p class="mut" style="font-size:13px">Miserere mei, Deus (Allegri) : Ensamble Escénico Vocal, CC BY 3.0. Rorate Caeli : Inritter, CC BY-SA 4.0. Piano : Relaxing piano, Clavier Music (Pixabay). Fichiers de Wikimedia Commons, volume adapté ; licences sur creativecommons.org. Chaque morceau se télécharge à la première écoute (2 à 8 Mo). L’air de Tetris est « Korobeïniki », une chanson russe de 1861, jouée ici par Keskidi. Voix de synthèse : Supertonic 3 (Supertone) pour l’anglais, l’allemand et l’accent français, MakHamTTS Paradee (PyThaiNLP) pour le thaï, Piper (NST, Paola, Fahrettin) pour le suédois, l’italien et le turc.</p><h2>Bruitages</h2><div class="g2">${[
+      return `<h2>Musique d’ambiance</h2><p class="mut">Elle s’arrête pendant les leçons.</p><div class="g2">${['Aucune', ...Son.titres.slice(1)].map((t, i) => (t ? `<button class="o" data-a="smus" data-v="${i}" aria-pressed="${snd.mus === i}">${t}</button>` : '')).join('')}</div><p class="mut" style="font-size:13px">Voix de synthèse : Supertonic 3 (Supertone) pour l’anglais, l’allemand et l’accent français, MakHamTTS Paradee (PyThaiNLP) pour le thaï, Piper (NST, Paola, Fahrettin) pour le suédois, l’italien et le turc.</p><h2>Bruitages</h2><div class="g2">${[
         ['1', 'Avec'],
         ['', 'Sans'],
       ]
