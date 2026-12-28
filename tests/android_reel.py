@@ -1,0 +1,51 @@
+"""Vraie application Android dans un téléphone virtuel : installation, profil, fermeture brutale, mise à jour par-dessus.
+Lancé par GitHub (il faut un téléphone branché ou un émulateur, et les deux fichiers dist/essai-1.apk et dist/essai-2.apk)."""
+import html, pathlib, re, subprocess, sys, time
+
+R = pathlib.Path(__file__).resolve().parent.parent
+APP = 'fr.tablee.app'
+adb = lambda *a, **k: subprocess.run(['adb', *a], capture_output=True, text=True, timeout=120, **k).stdout
+
+
+def noeuds():
+    for _ in range(4):
+        adb('shell', 'uiautomator', 'dump', '/sdcard/u.xml'); x = adb('shell', 'cat', '/sdcard/u.xml')
+        if '<node' in x: break
+        time.sleep(1)
+    return [(html.unescape(t or d), [int(n) for n in re.findall(r'\d+', b)]) for t, d, b in re.findall(r'<node[^>]*? text="([^"]*)"[^>]*? content-desc="([^"]*)"[^>]*? bounds="([^"]*)"', x)]
+
+
+def attend(motif, t=40):
+    fin = time.time() + t
+    while time.time() < fin:
+        for texte, b in noeuds():
+            if re.search(motif, texte) and b[2] > b[0] and b[3] > b[1]: return b
+        time.sleep(1)
+    photo('echec'); print([t for t, _ in noeuds() if t][:40]); print(adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'chromium:I')[-3000:]); sys.exit(f'  RATÉ « {motif} » introuvable à l’écran')
+
+
+def touche(motif):
+    b = attend(motif); adb('shell', 'input', 'tap', str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); time.sleep(1.2)
+
+
+def photo(n):
+    (R / 'dist' / f'ecran-{n}.png').write_bytes(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
+
+
+def installe(f):
+    r = subprocess.run(['adb', 'install', '-r', str(R / 'dist' / f)], capture_output=True, text=True); print('  ', (r.stdout + r.stderr).strip().splitlines()[-1])
+    if r.returncode: sys.exit('  RATÉ installation de ' + f)
+
+
+ouvre = lambda: (adb('shell', 'am', 'start', '-W', '-n', f'{APP}/.MainActivity'), time.sleep(3))
+ok = lambda t: print('  ok   ' + t, flush=True)
+adb('shell', 'settings', 'put', 'secure', 'show_ime_with_hard_keyboard', '0'); adb('logcat', '-c')
+installe('essai-1.apk'); ouvre(); attend('crée mon profil'); photo('1-accueil'); ok('l’application s’installe et s’ouvre')
+touche('crée mon profil'); touche('Ton prénom|Comment tu'); b = attend('Ton prénom') if any('Ton prénom' in t for t, _ in noeuds()) else None
+if b: adb('shell', 'input', 'tap', str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); time.sleep(1)
+adb('shell', 'input', 'text', 'Zoe'); time.sleep(1); adb('shell', 'input', 'keyevent', '66'); time.sleep(1)
+touche('^Anglais$|Anglais'); touche('Continuer|Suivant'); touche('Niveau A1|A1'); touche('Commencer|C’est parti|Continuer|Suivant|Terminer'); attend('Leçons'); photo('2-chemin'); ok('un profil se crée')
+adb('shell', 'am', 'force-stop', APP); ouvre(); attend('Leçons'); ok('fermée brutalement : le profil est toujours là')
+installe('essai-2.apk'); ouvre(); attend('Leçons'); photo('3-apres-mise-a-jour'); ok('mise à jour installée par-dessus : le profil est toujours là')
+if 'essai-2' and APP in adb('logcat', '-d', '-s', 'AndroidRuntime:E'): sys.exit('  RATÉ : l’application a planté')
+ok('aucun plantage')

@@ -40,6 +40,10 @@
   color: #33172f;
   white-space: nowrap;
 }
+button.chip {
+  min-width: 44px;
+  justify-content: center;
+}
 .chip svg {
   flex: none;
 }
@@ -569,6 +573,7 @@ textarea {
   gap: 8px;
 }
 .toast {
+  pointer-events: none;
   position: fixed;
   left: 50%;
   top: 68px;

@@ -1,12 +1,16 @@
-# Tous les contrôles. Lancé sur chaque proposition de changement, et avant chaque mise en ligne.
+# Tous les contrôles, sur chaque proposition de changement et avant chaque mise en ligne.
+# « Tests » : partout. « Parcours complet » : obligatoire pour entrer dans preprod et dans prod.
 name: Contrôles
 on:
   pull_request:
   workflow_call:
     inputs:
       ref: { type: string, default: '' }
+      complet: { type: boolean, default: false }
 permissions:
   contents: read
+env:
+  FORCE_COLOR: '0'
 jobs:
   chemin:
     # dev → preprod → prod : on ne saute pas d'étape (sauf correction urgente, branche urgence/…)
@@ -27,6 +31,7 @@ jobs:
         run: |
           V=v$(cat VERSION)
           if git rev-parse -q --verify "refs/tags/$V" >/dev/null; then echo "::error file=VERSION::$V existe déjà : augmente le numéro dans VERSION."; exit 1; fi
+
   tests:
     name: Tests
     runs-on: ubuntu-latest
@@ -34,12 +39,92 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with: { ref: '${{ inputs.ref }}', persist-credentials: false }
-      - uses: actions/setup-python@v7
-        with: { python-version: '3.13' }
-      - run: npm ci
+      - uses: ./.github/actions/preparer
       - run: npm run lint
-      - run: pip install playwright==1.63.0 && playwright install --with-deps chromium
-      - run: python3 tests/tout.py
-        env: { CHROME: '' }
+      - run: python3 tests/tout.py rapide
       - name: Fabriquer l'application Android d'essai
         run: python3 outils/construire.py --android && bash outils/apk.sh
+
+  ui:
+    name: ${{ matrix.nom }}
+    if: inputs.complet || github.base_ref == 'preprod' || github.base_ref == 'prod'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: joueur, nom: Parcours d'un joueur, commande: python3 -u test_ui_utilisateur.py }
+          - { id: android, nom: Boutons Android et mises à jour, commande: python3 -u test_android.py }
+          - { id: navigateurs, nom: Firefox et Safari, commande: python3 -u test_ui_navigateurs.py, navigateurs: firefox webkit }
+          - { id: famille, nom: Synchronisation et comptes (vrai Firebase), firebase: oui }
+          - { id: e320, nom: Écrans petit téléphone, commande: python3 -u test_ui_ecrans.py 320 }
+          - { id: e390, nom: Écrans téléphone clair et sombre, commande: python3 -u test_ui_ecrans.py 390 }
+          - { id: e844, nom: Écrans téléphone couché, commande: python3 -u test_ui_ecrans.py 844 }
+          - { id: e768, nom: Écrans tablette, commande: python3 -u test_ui_ecrans.py 768 }
+          - { id: e1440, nom: Écrans ordinateur, commande: python3 -u test_ui_ecrans.py 1440 }
+    env:
+      BULLINGO_VUS: ${{ github.workspace }}/boutons-${{ matrix.id }}.txt
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: ./.github/actions/preparer
+        with: { navigateurs: '${{ matrix.navigateurs }}' }
+      - if: matrix.commande
+        working-directory: tests
+        run: ${{ matrix.commande }}
+      - if: matrix.firebase
+        uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '21' }
+      - name: Émulateurs Firebase
+        if: matrix.firebase
+        run: |
+          sed 's/CODE_DE_TA_FAMILLE/essaiessaiessaiessai1/' firebase/regles.exemple.json > firebase/regles.essai.json
+          npx --yes firebase-tools@16.0.1 emulators:exec --only database,auth --project demo-bullingo --config firebase/emulateurs.json \
+            "cd $GITHUB_WORKSPACE/tests && python3 -u test_regles.py && python3 -u test_ui_famille.py"
+      - uses: actions/upload-artifact@v7
+        with: { name: 'boutons-${{ matrix.id }}', path: 'boutons-*.txt', if-no-files-found: ignore, retention-days: 3 }
+
+  telephone:
+    name: Vrai Android (téléphone virtuel)
+    if: inputs.complet || github.base_ref == 'preprod' || github.base_ref == 'prod'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: ./.github/actions/preparer
+      - name: Fabriquer deux versions successives
+        run: |
+          python3 outils/construire.py --android
+          NUMERO=100 bash outils/apk.sh && mv dist/Bullingo.apk dist/essai-1.apk
+          NUMERO=101 bash outils/apk.sh && mv dist/Bullingo.apk dist/essai-2.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: python3 -u tests/android_reel.py
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: ecrans-android, path: 'dist/ecran-*.png', if-no-files-found: ignore, retention-days: 7 }
+
+  complet:
+    name: Parcours complet
+    needs: [tests, ui, telephone]
+    if: always() && (inputs.complet || github.base_ref == 'preprod' || github.base_ref == 'prod')
+    runs-on: ubuntu-latest
+    steps:
+      - env: { R: '${{ needs.tests.result }} ${{ needs.ui.result }} ${{ needs.telephone.result }}' }
+        run: '[ "$R" = "success success success" ] || { echo "::error::Un contrôle a échoué ($R)."; exit 1; }'
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: actions/download-artifact@v8
+        with: { pattern: 'boutons-*', path: vus, merge-multiple: true }
+      - name: Aucun bouton oublié
+        run: cat vus/*.txt > tous.txt && BULLINGO_VUS=$PWD/tous.txt python3 tests/test_zz_boutons.py

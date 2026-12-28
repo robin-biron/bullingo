@@ -6,14 +6,15 @@ Les téléphones n'acceptent un paquet que s'il est signé par la clé de leur a
 import base64, gzip, json, os, pathlib, subprocess, sys
 
 R = pathlib.Path(__file__).resolve().parent.parent
-A = R / 'dist/android/assets'
+DIST = pathlib.Path(os.environ.get('BULLINGO_DIST') or R / 'dist')
+A = DIST / 'android/assets'
 v, cle, mdp = int(sys.argv[1]), sys.argv[2], sys.argv[3]
 o = b''
 for n in ['index.html', 'content.js', 'content2.js', 'a1.js', 'a2.js', 'b1.js', 'b2.js', 'c1.js', 'th.js', 'de1.js', 'de2.js', 'voix.js', 'son.js']:
     d = (A / n).read_bytes()
     o += f'{n}\t{len(d)}\n'.encode() + d
 z = base64.b64encode(gzip.compress(o, 9, mtime=0)).decode()
-pem = R / 'dist/cle/k.pem'
+pem = DIST / 'cle/k.pem'
 pem.parent.mkdir(parents=True, exist_ok=True)
 pem.touch(mode=0o600)
 try:
@@ -22,5 +23,5 @@ try:
     s = subprocess.run(['openssl', 'dgst', '-sha256', '-sign', str(pem)], input=f'{v}|{z}'.encode(), capture_output=True, check=True).stdout
 finally:
     os.remove(pem)
-(R / 'dist/maj.json').write_text(json.dumps({'v': v, 's': base64.b64encode(s).decode(), 'z': z}))
+(DIST / 'maj.json').write_text(json.dumps({'v': v, 's': base64.b64encode(s).decode(), 'z': z}))
 print('Mise à jour à distance n°', v, len(z) // 1024, 'Ko')

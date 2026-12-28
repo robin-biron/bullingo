@@ -73,6 +73,10 @@ h3,
 h1 {
   font-size: 34px;
 }
+h1,
+h2 {
+  overflow-wrap: anywhere;
+}
 h2 {
   font-size: 24px;
 }

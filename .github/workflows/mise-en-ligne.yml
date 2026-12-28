@@ -11,6 +11,7 @@ concurrency:
 jobs:
   controles:
     uses: ./.github/workflows/controles.yml
+    with: { complet: "${{ github.ref_name != 'dev' }}" }
   deposer:
     needs: controles
     uses: ./.github/workflows/deposer.yml

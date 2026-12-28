@@ -1569,7 +1569,7 @@
       const p = me();
       return (
         head(p) +
-        `<div class="w sp grow" style="padding-block:18px;width:100%"><div style="display:flex;align-items:center;gap:14px"><button class="moo" style="width:110px;flex:none" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BULLI(S.l || p.langs[0], 0, p.col)}</button><div><h1>${esc(p.name)}</h1><p>${pl(coins(p), 'pièce')}, série de ${pl(streak(p), 'jour')}</p></div></div>${p.langs
+        `<div class="w sp grow" style="padding-block:18px;width:100%"><div style="display:flex;align-items:center;gap:14px"><button class="moo" style="width:110px;flex:none" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BULLI(S.l || p.langs[0], 0, p.col)}</button><div style="min-width:0"><h1>${esc(p.name)}</h1><p>${pl(coins(p), 'pièce')}, série de ${pl(streak(p), 'jour')}</p></div></div>${p.langs
           .map(
             (l) =>
               `<div class="sp" style="border-top:2px solid var(--line);padding-top:12px"><h2>${LA[l]}, niveau ${course(cur(l)).from}</h2>${skills(
