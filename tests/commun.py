@@ -4,14 +4,14 @@ import functools, http.server, json, os, pathlib, re, subprocess, sys, tempfile,
 R = pathlib.Path(__file__).resolve().parent.parent
 BASE = 'https://essai-default-rtdb.europe-west1.firebasedatabase.app'
 CODE, CLE = 'essaiessaiessaiessai1', 'k' * 43
-AVEC_BASE = dict(BULLINGO_SITE='https://essai.web.app', BULLINGO_BASE=BASE, BULLINGO_CLE_API='essai', BULLINGO_PROJET='essai')
+AVEC_BASE = dict(KESKIDI_SITE='https://essai.web.app', KESKIDI_BASE=BASE, KESKIDI_CLE_API='essai', KESKIDI_PROJET='essai')
 
 
 @functools.lru_cache(None)
 def fabrique(avec_base):
-    d = tempfile.mkdtemp(prefix='bullingo-')
-    env = {k: v for k, v in os.environ.items() if not k.startswith('BULLINGO_')}
-    env.update(BULLINGO_DIST=d + '/dist', **(AVEC_BASE if avec_base else {}))
+    d = tempfile.mkdtemp(prefix='keskidi-')
+    env = {k: v for k, v in os.environ.items() if not k.startswith('KESKIDI_')}
+    env.update(KESKIDI_DIST=d + '/dist', **(AVEC_BASE if avec_base else {}))
     subprocess.run([sys.executable, str(R / 'outils/construire.py'), '--android'], env=env, check=True, capture_output=True)
     return pathlib.Path(d) / 'dist'
 
@@ -52,7 +52,7 @@ def chrome(p, options=()):
     return p.chromium.launch(executable_path=x, args=['--autoplay-policy=no-user-gesture-required', *options])
 
 
-VUS = pathlib.Path(os.environ.get('BULLINGO_VUS') or tempfile.gettempdir() + '/bullingo-boutons.txt')
+VUS = pathlib.Path(os.environ.get('KESKIDI_VUS') or tempfile.gettempdir() + '/keskidi-boutons.txt')
 NOTE_CLICS = """addEventListener('click',e=>{const a=e.target.closest?.('[data-a]');if(a&&!a.disabled)window.__vu?.(a.dataset.a)},true)"""
 
 

@@ -2,7 +2,7 @@
 """Télécharge les voix indiquées dans voix.json et vérifie leur empreinte : python3 outils/voix.py <dossier>
 
 Les voix pèsent 276 Mo : elles sont dans une « release » GitHub, pas dans le code. voix.json dit laquelle utiliser,
-donc revenir à une ancienne version de Bullingo ramène aussi ses voix.
+donc revenir à une ancienne version de Keskidi ramène aussi ses voix.
 """
 import hashlib, json, os, pathlib, re, subprocess, sys, tarfile, urllib.request
 

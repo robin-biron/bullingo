@@ -16,7 +16,7 @@ with sync_playwright() as p:
         g.goto((d / 'android/assets/index.html').as_uri()); g.wait_for_timeout(700); return g
     g = tel(); verifie(g.evaluate('PRET') == 1, 'l’application signale qu’elle a bien démarré (sinon Android revient à la version d’avant)')
     verifie(g.evaluate('MAJ') == f'{BASE}/familles/{CODE}/app', 'elle cherche les mises à jour de la famille')
-    va(g, 'edit'); va(g, 'sav'); clic(g, 'export'); verifie('BULLINGO1:' in g.evaluate('PARTAGE'), 'envoyer ma sauvegarde')
+    va(g, 'edit'); va(g, 'sav'); clic(g, 'export'); verifie('KESKIDI1:' in g.evaluate('PARTAGE'), 'envoyer ma sauvegarde')
     clic(g, 'invite'); verifie(f'#{CODE}.{CLE}' in g.evaluate('PARTAGE'), 'partager le lien familial')
     clic(g, 'go', 'edit'); clic(g, 'protege'); clic(g, 'google'); u = g.evaluate('PARTI'); verifie(u.startswith('https://essai.web.app/?app=a'), 'Google s’ouvre dans le navigateur')
     g.evaluate("()=>{RETOUR='a'+'0'.repeat(30)+'|x.y.z';__google()}"); g.wait_for_timeout(200); verifie(not g.evaluate('window.POST'), 'un retour inattendu est ignoré')
@@ -30,6 +30,6 @@ mdp.write_text('motdepasse'); run = lambda *a, **k: subprocess.run([str(x) for x
 run('keytool', '-genkeypair', '-storetype', 'PKCS12', '-keystore', cle, '-alias', 'tablee', '-keyalg', 'RSA', '-keysize', '3072', '-dname', 'CN=Essai', '-storepass', 'motdepasse')
 certificat = run('openssl', 'pkcs12', '-in', cle, '-passin', f'file:{mdp}', '-nokeys').stdout
 (t / 'cle.txt').write_text(''.join(l for l in run('openssl', 'x509', '-pubkey', '-noout', input=certificat).stdout.decode().splitlines() if '----' not in l))
-run(sys.executable, R / 'outils/paquet.py', '50', cle, mdp, env={**os.environ, 'BULLINGO_DIST': str(d)})
+run(sys.executable, R / 'outils/paquet.py', '50', cle, mdp, env={**os.environ, 'KESKIDI_DIST': str(d)})
 run('javac', '-d', t / 'cls', R / 'android/java/fr/tablee/app/Maj.java', R / 'tests/java/fr/tablee/app/EssaiMaj.java')
 sys.exit(subprocess.run(['java', '-cp', str(t / 'cls'), 'fr.tablee.app.EssaiMaj', str(d / 'maj.json'), str(t / 'cle.txt')]).returncode)

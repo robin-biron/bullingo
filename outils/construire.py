@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fabrique Bullingo : dist/web (site), dist/android (pages de l'application) et dist/maj.json (mise à jour à distance).
+"""Fabrique Keskidi : dist/web (site), dist/android (pages de l'application) et dist/maj.json (mise à jour à distance).
 
 Les réglages viennent des variables d'environnement, ou de config.local.json (jamais envoyé sur GitHub).
-Sans aucun réglage, Bullingo fonctionne sans base de données : la progression reste sur l'appareil.
+Sans aucun réglage, Keskidi fonctionne sans base de données : la progression reste sur l'appareil.
 
   python3 outils/construire.py            site seul
   python3 outils/construire.py --android  site + pages Android
@@ -11,17 +11,17 @@ Sans aucun réglage, Bullingo fonctionne sans base de données : la progression 
 import base64, gzip, hashlib, json, os, pathlib, re, shutil, subprocess, sys
 
 R = pathlib.Path(__file__).resolve().parent.parent
-SRC, DIST = R / 'src', pathlib.Path(os.environ.get('BULLINGO_DIST') or R / 'dist')
+SRC, DIST = R / 'src', pathlib.Path(os.environ.get('KESKIDI_DIST') or R / 'dist')
 COURS = ['content', 'content2', 'a1', 'a2', 'b1', 'b2', 'c1', 'th', 'de1', 'de2']
 NOMS = {
-    'site': 'BULLINGO_SITE',        # https://mon-projet.web.app
-    'base': 'BULLINGO_BASE',        # https://mon-projet-default-rtdb.europe-west1.firebasedatabase.app
-    'cleApi': 'BULLINGO_CLE_API',   # clé web de Firebase
-    'projet': 'BULLINGO_PROJET',    # identifiant du projet Firebase
-    'contact': 'BULLINGO_CONTACT',  # qui donne les liens familiaux : « Camille »
-    'voix': 'BULLINGO_VOIX',        # adresse du dossier voix2, si elle n'est pas sur le site
-    'famille': 'BULLINGO_FAMILLE',  # code secret de la famille (Android seulement)
-    'cle': 'BULLINGO_CLE',          # clé de chiffrement de la famille (Android seulement)
+    'site': 'KESKIDI_SITE',        # https://mon-projet.web.app
+    'base': 'KESKIDI_BASE',        # https://mon-projet-default-rtdb.europe-west1.firebasedatabase.app
+    'cleApi': 'KESKIDI_CLE_API',   # clé web de Firebase
+    'projet': 'KESKIDI_PROJET',    # identifiant du projet Firebase
+    'contact': 'KESKIDI_CONTACT',  # qui donne les liens familiaux : « Camille »
+    'voix': 'KESKIDI_VOIX',        # adresse du dossier voix2, si elle n'est pas sur le site
+    'famille': 'KESKIDI_FAMILLE',  # code secret de la famille (Android seulement)
+    'cle': 'KESKIDI_CLE',          # clé de chiffrement de la famille (Android seulement)
 }
 SECRETS = ('famille', 'cle')
 
@@ -143,7 +143,7 @@ def main():
             b = f.read_bytes()
             for k in SECRETS:
                 assert not c[k] or c[k].encode() not in b, f'{f.name} contient le secret « {k} »'
-    print('Bullingo', version, '— base de données :', 'oui' if c['base'] else 'non (progression sur l’appareil)')
+    print('Keskidi', version, '— base de données :', 'oui' if c['base'] else 'non (progression sur l’appareil)')
 
 
 if __name__ == '__main__':

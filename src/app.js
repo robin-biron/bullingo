@@ -533,6 +533,7 @@
    Format : v1.base64(iv 12 octets + gzip chiffré + sceau). Le nom du profil est scellé avec : impossible d'échanger deux profils. */
   let KEY = store.get('cle') ?? ((store.get('fam') ?? window.FAMILLE) === window.FAMILLE ? window.CLE : '') ?? '',
     bad_ = false;
+  /* ne pas changer : les profils déjà enregistrés sont chiffrés avec ce mot */
   const AAD = (id) => 'bullingo|' + id,
     E8 = new TextEncoder(),
     u8 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)),
@@ -817,7 +818,7 @@
       : netS === 'cle'
         ? KEY
           ? 'Ce lien familial ne correspond pas à la base. Demande à ' + CONTACT + ' de te renvoyer le lien complet.'
-          : 'Installe la nouvelle version de Bullingo que ' +
+          : 'Installe la nouvelle version de Keskidi que ' +
             CONTACT +
             ' t’a envoyée : elle contient la clé qui protège la famille. Tes leçons restent sur cet appareil et reviendront toutes seules.'
         : netS === 'ok'
@@ -892,9 +893,9 @@
       () => toast('Connexion à la famille interrompue'),
     );
   }
-  const pack = () => 'BULLINGO1:' + btoa(unescape(encodeURIComponent(JSON.stringify({ id: S.me, p: me() }))));
+  const pack = () => 'KESKIDI1:' + btoa(unescape(encodeURIComponent(JSON.stringify({ id: S.me, p: me() }))));
   const unpack = (s) => {
-    const m = s.match(/(?:TABLEE|BULLINGO)1:([A-Za-z0-9+/=\s]+)/);
+    const m = s.match(/(?:TABLEE|BULLINGO|KESKIDI)1:([A-Za-z0-9+/=\s]+)/);
     const d = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s/g, '')))));
     if (!okP(d.p) || !IDOK.test(d.id)) throw 0;
     return d;
@@ -1338,7 +1339,7 @@
   /* --- écrans --- */
   const tcol = (c, u) => PAL[(PAL.indexOf(c.color) + u) % 6];
   const head = (p) =>
-    `<div class="page" style="--c:${S.l ? course(cur(S.l)).color : '#c2264b'}"><div class="top"><div class="w"><button class="m" data-a="go" data-v="edit" aria-label="Mon profil">${BETE(p, S.l || p.langs[0])}<span>Bullingo</span></button><span class="chip" aria-label="Série de ${streak(p)} jours">${FL}${streak(p)}</span><button class="chip" data-a="sheet" data-v="nrj" aria-label="Énergie ${energy(p)} sur ${EN}">${BO}${energy(p)}/${EN}</button><button class="chip" data-a="go" data-v="rank" aria-label="${coins(p)} pièces">${PC}${coins(p)}</button><button class="chip" data-a="sheet" data-v="snd" aria-label="Sons et musique">${NOTE}</button></div></div>`;
+    `<div class="page" style="--c:${S.l ? course(cur(S.l)).color : '#c2264b'}"><div class="top"><div class="w"><button class="m" data-a="go" data-v="edit" aria-label="Mon profil">${BETE(p, S.l || p.langs[0])}<span>Keskidi</span></button><span class="chip" aria-label="Série de ${streak(p)} jours">${FL}${streak(p)}</span><button class="chip" data-a="sheet" data-v="nrj" aria-label="Énergie ${energy(p)} sur ${EN}">${BO}${energy(p)}/${EN}</button><button class="chip" data-a="go" data-v="rank" aria-label="${coins(p)} pièces">${PC}${coins(p)}</button><button class="chip" data-a="sheet" data-v="snd" aria-label="Sons et musique">${NOTE}</button></div></div>`;
   const nav = (v) =>
     `<div class="grow"></div><nav class="nav"><div class="w">${[
       ['path', 'Leçons'],
@@ -1374,22 +1375,22 @@
   const V = {
     mdp() {
       const p = P[S.k];
-      return `<div class="page"><div class="top"><div class="w"><button class="x" data-a="who" aria-label="Retour" style="color:inherit">‹</button><h1 style="padding:8px">Profil de ${esc(p.name)}</h1></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><div style="width:150px;margin:auto">${BETE(p)}</div><p>Ce profil est protégé. Écris le mot de passe Bullingo de ${esc(p.name)} pour l’ouvrir ici.</p>${gOk() ? bG('Continuer avec Google') + '<div class="ou">ou</div>' : ''}<input type="password" id="pw" autocomplete="off" placeholder="Mot de passe Bullingo" aria-label="Mot de passe Bullingo" enterkeyhint="go"><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('ouvrir', 'Ouvrir le profil', 'gr', '', 'id="wn"')}<button class="lk" data-a="oubli">Mot de passe oublié</button></div></div>`;
+      return `<div class="page"><div class="top"><div class="w"><button class="x" data-a="who" aria-label="Retour" style="color:inherit">‹</button><h1 style="padding:8px">Profil de ${esc(p.name)}</h1></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><div style="width:150px;margin:auto">${BETE(p)}</div><p>Ce profil est protégé. Écris le mot de passe Keskidi de ${esc(p.name)} pour l’ouvrir ici.</p>${gOk() ? bG('Continuer avec Google') + '<div class="ou">ou</div>' : ''}<input type="password" id="pw" autocomplete="off" placeholder="Mot de passe Keskidi" aria-label="Mot de passe Keskidi" enterkeyhint="go"><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('ouvrir', 'Ouvrir le profil', 'gr', '', 'id="wn"')}<button class="lk" data-a="oubli">Mot de passe oublié</button></div></div>`;
     },
     compte() {
       const p = me(),
         c = p.compte;
-      return `<div class="page"><div class="top"><div class="w"><button class="x" data-a="go" data-v="${c ? 'edit' : 'path'}" aria-label="Retour" style="color:inherit">‹</button><h1 style="padding:8px">${c ? 'Mon mot de passe' : 'Protège ton profil'}</h1></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px">${c ? `<p>Ton profil est protégé avec ${c.g ? 'ton compte Google' : 'l’adresse'} <b>${esc(c.mail)}</b>.</p>${btn('oubli', 'Changer mon mot de passe par email', 'y')}<h2>Changer d’adresse</h2>` : '<p>Le mot de passe sera demandé seulement si quelqu’un veut ouvrir ton profil depuis un autre profil ou un autre appareil. Toi, tu continues à jouer sans rien taper.</p>'}${gOk() ? bG('Continuer avec Google') + '<div class="ou">ou avec un mot de passe</div>' : ''}<label for="ml" class="mut">Ton adresse email, pour retrouver ton mot de passe si tu l’oublies</label><input type="email" id="ml" autocomplete="email" autocapitalize="none" placeholder="prenom@exemple.com"><label for="pw" class="mut">Invente un mot de passe pour Bullingo, au moins 6 caractères. Ne mets pas celui de ta boîte mail ou de Google.</label><input type="password" id="pw" autocomplete="new-password" placeholder="Mot de passe Bullingo"><button type="button" class="lk" data-a="voir">Afficher le mot de passe</button><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('proteger', 'Enregistrer', 'gr', '', 'id="wn"')}<p class="mut">L’adresse et le mot de passe sont gardés par Google Firebase. La famille ne voit pas ton mot de passe.</p></div></div>`;
+      return `<div class="page"><div class="top"><div class="w"><button class="x" data-a="go" data-v="${c ? 'edit' : 'path'}" aria-label="Retour" style="color:inherit">‹</button><h1 style="padding:8px">${c ? 'Mon mot de passe' : 'Protège ton profil'}</h1></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px">${c ? `<p>Ton profil est protégé avec ${c.g ? 'ton compte Google' : 'l’adresse'} <b>${esc(c.mail)}</b>.</p>${btn('oubli', 'Changer mon mot de passe par email', 'y')}<h2>Changer d’adresse</h2>` : '<p>Le mot de passe sera demandé seulement si quelqu’un veut ouvrir ton profil depuis un autre profil ou un autre appareil. Toi, tu continues à jouer sans rien taper.</p>'}${gOk() ? bG('Continuer avec Google') + '<div class="ou">ou avec un mot de passe</div>' : ''}<label for="ml" class="mut">Ton adresse email, pour retrouver ton mot de passe si tu l’oublies</label><input type="email" id="ml" autocomplete="email" autocapitalize="none" placeholder="prenom@exemple.com"><label for="pw" class="mut">Invente un mot de passe pour Keskidi, au moins 6 caractères. Ne mets pas celui de ta boîte mail ou de Google.</label><input type="password" id="pw" autocomplete="new-password" placeholder="Mot de passe Keskidi"><button type="button" class="lk" data-a="voir">Afficher le mot de passe</button><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('proteger', 'Enregistrer', 'gr', '', 'id="wn"')}<p class="mut">L’adresse et le mot de passe sont gardés par Google Firebase. La famille ne voit pas ton mot de passe.</p></div></div>`;
     },
     appg() {
-      return `<div class="page"><div class="hero"><div class="w"><div class="moo">${BETE()}</div><h1>Bullingo</h1><p>Connexion Google pour l’application Android.</p></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><p>Choisis ton compte Google. Bullingo reçoit seulement ton adresse email, puis te ramène dans l’application.</p><button class="b goo" id="gog" data-a="appG">${GO}<span>Continuer avec Google</span></button><a class="b gr" id="ret" hidden style="text-align:center;text-decoration:none">Revenir dans Bullingo</a><p id="er" role="alert" style="font-weight:600;margin:0"></p></div></div>`;
+      return `<div class="page"><div class="hero"><div class="w"><div class="moo">${BETE()}</div><h1>Keskidi</h1><p>Connexion Google pour l’application Android.</p></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><p>Choisis ton compte Google. Keskidi reçoit seulement ton adresse email, puis te ramène dans l’application.</p><button class="b goo" id="gog" data-a="appG">${GO}<span>Continuer avec Google</span></button><a class="b gr" id="ret" hidden style="text-align:center;text-decoration:none">Revenir dans Keskidi</a><p id="er" role="alert" style="font-weight:600;margin:0"></p></div></div>`;
     },
     porte() {
-      return `<div class="page"><div class="hero"><div class="w"><button class="moo" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BETE()}</button><h1>Bullingo</h1><p>Le jeu de langues à partager en famille.</p></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><h2>Il te faut un lien familial</h2><p>Demande-le à ${esc(CONTACT)}, puis ouvre-le ou colle-le ici.</p><input type="text" id="fam" autocomplete="off" placeholder="${SITE}/#…" aria-label="Lien familial"><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('join', 'Entrer', 'gr')}<p class="mut">Bullingo est un jeu gratuit et privé. Il ne demande jamais de paiement ni de mot de passe d’un autre site.</p></div></div>`;
+      return `<div class="page"><div class="hero"><div class="w"><button class="moo" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BETE()}</button><h1>Keskidi</h1><p>Le jeu de langues à partager en famille.</p></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><h2>Il te faut un lien familial</h2><p>Demande-le à ${esc(CONTACT)}, puis ouvre-le ou colle-le ici.</p><input type="text" id="fam" autocomplete="off" placeholder="${SITE}/#…" aria-label="Lien familial"><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('join', 'Entrer', 'gr')}<p class="mut">Keskidi est un jeu gratuit et privé. Il ne demande jamais de paiement ni de mot de passe d’un autre site.</p></div></div>`;
     },
     who() {
       const l = alive();
-      return `<div class="page"><div class="hero"><div class="w"><button class="moo" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BETE()}</button><h1>Bullingo</h1><p>Apprends une langue en jouant, avec toute la famille.</p></div></div><div class="w sp" style="width:100%;padding-block:20px">${btn('new', l.length ? 'Je suis nouveau : créer mon profil' : 'C’est parti ! Je crée mon profil', 'gr', '', 'style="min-height:66px;font-size:21px"')}${bG('Continuer avec Google')}${l.length ? `<h2 style="margin-top:8px">J’ai déjà un profil</h2><div>${l.map(([id, p]) => `<button class="row" data-a="pick" data-v="${esc(id)}">${av(p)}<b>${esc(p.name)}</b><span class="k">${coins(p)}</span>${PC}</button>`).join('')}</div>` : ''}<button class="lk" data-a="go" data-v="sav">Restaurer une sauvegarde</button></div></div>`;
+      return `<div class="page"><div class="hero"><div class="w"><button class="moo" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BETE()}</button><h1>Keskidi</h1><p>Apprends une langue en jouant, avec toute la famille.</p></div></div><div class="w sp" style="width:100%;padding-block:20px">${btn('new', l.length ? 'Je suis nouveau : créer mon profil' : 'C’est parti ! Je crée mon profil', 'gr', '', 'style="min-height:66px;font-size:21px"')}${bG('Continuer avec Google')}${l.length ? `<h2 style="margin-top:8px">J’ai déjà un profil</h2><div>${l.map(([id, p]) => `<button class="row" data-a="pick" data-v="${esc(id)}">${av(p)}<b>${esc(p.name)}</b><span class="k">${coins(p)}</span>${PC}</button>`).join('')}</div>` : ''}<button class="lk" data-a="go" data-v="sav">Restaurer une sauvegarde</button></div></div>`;
     },
     new() {
       const w = W(),
@@ -1425,7 +1426,7 @@
           )
           .join(
             '',
-          )}<label for="sc" class="mut">Tu as un score Duolingo ? Écris-le, Bullingo choisit pour toi.</label><input type="number" inputmode="numeric" min="0" max="160" id="sc" placeholder="Score, par exemple 45">`;
+          )}<label for="sc" class="mut">Tu as un score sur 160 dans une autre application ? Écris-le, Keskidi choisit pour toi.</label><input type="number" inputmode="numeric" min="0" max="160" id="sc" placeholder="Score, par exemple 45">`;
       const ok = w.step === 0 ? w.name.trim() : w.step === 1 ? w.langs.length : w.start[l];
       return `<div class="les"><div class="w lt"><button class="x" data-a="wback" aria-label="Retour">‹</button><div class="dots" style="flex:1">${Array.from({ length: Math.max(3, n) }, (_, i) => `<i class="${i <= w.step ? 'a' : ''}"></i>`).join('')}</div><span style="width:46px"></span></div><div class="mid"><div class="w sp">${h}</div></div><div class="ft"><div class="w">${btn('wnext', w.step >= n - 1 && w.step > 1 ? 'Commencer !' : 'Continuer', 'gr', '', `id="wn" ${ok ? '' : 'disabled'}`)}</div></div></div>`;
     },
@@ -1515,7 +1516,7 @@
           )
           .join(
             '',
-          )}${btn('modif', 'Changer mon prénom ou mes langues', 'y')}${FAM ? btn('protege', p.compte ? 'Mon mot de passe' : 'Protéger mon profil', p.compte ? 'g' : 'y') : ''}${btn('sheet', 'Sons et musique', 'g', 'snd')}${btn('go', 'Sauvegarde et famille', 'g', 'sav')}${btn('who', 'Changer de joueur', 'g')}<button class="lk" data-a="del">${delAsk ? 'Confirmer : supprimer ce profil et sa progression' : 'Supprimer ce profil'}</button><p class="mut" style="text-align:center">Bullingo ${VERSION}</p></div>` +
+          )}${btn('modif', 'Changer mon prénom ou mes langues', 'y')}${FAM ? btn('protege', p.compte ? 'Mon mot de passe' : 'Protéger mon profil', p.compte ? 'g' : 'y') : ''}${btn('sheet', 'Sons et musique', 'g', 'snd')}${btn('go', 'Sauvegarde et famille', 'g', 'sav')}${btn('who', 'Changer de joueur', 'g')}<button class="lk" data-a="del">${delAsk ? 'Confirmer : supprimer ce profil et sa progression' : 'Supprimer ce profil'}</button><p class="mut" style="text-align:center">Keskidi ${VERSION}</p></div>` +
         nav('edit')
       );
     },
@@ -1524,7 +1525,7 @@
       return `<div class="page"><div class="top"><div class="w"><h1 style="padding:8px">Sauvegarde et famille</h1></div></div><div class="w sp" style="width:100%;padding-block:20px"><p>Chaque réponse est enregistrée aussitôt sur ${AN ? 'ce téléphone' : 'cet appareil'}.</p><p id="net"><b>${netTxt()}</b></p>
 ${AN || PC_ || WEB ? `<h2>Base familiale</h2>${FAM ? `<p>Ce lien donne accès à toute la progression. Gardez-le en famille.</p>${btn('invite', 'Partager le lien familial')}<button class="lk" data-a="leave">Quitter la base familiale</button>` : `<p>Colle le lien familial reçu.</p><input type="text" id="fam" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://…">${btn('join', 'Connecter')}`}` : ''}
 ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour retrouver ${esc(p.name)} sur un autre téléphone.</p>${AN ? btn('export', 'Envoyer ma sauvegarde', 'g') : `<textarea id="out" readonly aria-label="Texte de sauvegarde">${pack()}</textarea>${btn('copy', 'Copier ma sauvegarde', 'g')}`}` : ''}
-<h2>Restaurer</h2><textarea id="imp" aria-label="Texte de sauvegarde à restaurer" placeholder="Colle le texte qui commence par BULLINGO1:"></textarea>${btn('import', 'Restaurer', 'g')}<p id="er" role="alert" style="color:var(--ko);font-weight:600"></p>${btn('go', 'Terminé', '', p ? 'edit' : 'who')}</div></div>`;
+<h2>Restaurer</h2><textarea id="imp" aria-label="Texte de sauvegarde à restaurer" placeholder="Colle le texte qui commence par KESKIDI1:"></textarea>${btn('import', 'Restaurer', 'g')}<p id="er" role="alert" style="color:var(--ko);font-weight:600"></p>${btn('go', 'Terminé', '', p ? 'edit' : 'who')}</div></div>`;
     },
     end() {
       const nx = E.exam && !E.lost && blocks(lg(E.c))[idx(E.c) + 1],
@@ -1569,7 +1570,7 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
         )}</ul><div class="wds">${U.w.map((x) => `<span>${x.e ? x.e + ' ' : ''}${c.l === 'th' ? esc(x.b) + tx(x.a, 'th') : esc(x.a) + ' : ' + esc(x.b)}</span>`).join('')}</div>${btn('close', 'Fermer', 'g')}`;
     },
     snd() {
-      return `<h2>Musique d’ambiance</h2><p class="mut">Elle s’arrête pendant les leçons.</p><div class="g2">${['Aucune', ...Son.titres.slice(1)].map((t, i) => (Son.prive(i) && !FAM ? '' : `<button class="o" data-a="smus" data-v="${i}" aria-pressed="${snd.mus === i}">${t}</button>`)).join('')}</div><p class="mut" style="font-size:13px">Miserere mei, Deus (Allegri) : Ensamble Escénico Vocal, CC BY 3.0. Rorate Caeli : Inritter, CC BY-SA 4.0. Piano : Relaxing piano, Clavier Music (Pixabay). Fichiers de Wikimedia Commons, volume adapté ; licences sur creativecommons.org. Chaque morceau se télécharge à la première écoute (2 à 8 Mo). L’air de Tetris est « Korobeïniki », une chanson russe de 1861, jouée ici par Bullingo. Voix de synthèse : Supertonic 3 (Supertone) pour l’anglais, l’allemand et l’accent français, MakHamTTS Paradee (PyThaiNLP) pour le thaï, Piper (NST, Paola, Fahrettin) pour le suédois, l’italien et le turc.</p><h2>Bruitages</h2><div class="g2">${[
+      return `<h2>Musique d’ambiance</h2><p class="mut">Elle s’arrête pendant les leçons.</p><div class="g2">${['Aucune', ...Son.titres.slice(1)].map((t, i) => (Son.prive(i) && !FAM ? '' : `<button class="o" data-a="smus" data-v="${i}" aria-pressed="${snd.mus === i}">${t}</button>`)).join('')}</div><p class="mut" style="font-size:13px">Miserere mei, Deus (Allegri) : Ensamble Escénico Vocal, CC BY 3.0. Rorate Caeli : Inritter, CC BY-SA 4.0. Piano : Relaxing piano, Clavier Music (Pixabay). Fichiers de Wikimedia Commons, volume adapté ; licences sur creativecommons.org. Chaque morceau se télécharge à la première écoute (2 à 8 Mo). L’air de Tetris est « Korobeïniki », une chanson russe de 1861, jouée ici par Keskidi. Voix de synthèse : Supertonic 3 (Supertone) pour l’anglais, l’allemand et l’accent français, MakHamTTS Paradee (PyThaiNLP) pour le thaï, Piper (NST, Paola, Fahrettin) pour le suédois, l’italien et le turc.</p><h2>Bruitages</h2><div class="g2">${[
         ['1', 'Avec'],
         ['', 'Sans'],
       ]
@@ -2430,20 +2431,20 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
     invite() {
       partage(
         FAM.startsWith(BASE_) && KEY
-          ? 'Joue à Bullingo avec la famille. Ouvre ce lien sur un ordinateur ou un téléphone, et garde-le pour toi : ' +
+          ? 'Joue à Keskidi avec la famille. Ouvre ce lien sur un ordinateur ou un téléphone, et garde-le pour toi : ' +
               SITE +
               '/#' +
               FAM.slice(BASE_.length) +
               '.' +
               KEY
-          : 'Notre base familiale Bullingo. Dans l’application : Profil, Sauvegarde et famille, puis colle ce lien : ' +
+          : 'Notre base familiale Keskidi. Dans l’application : Profil, Sauvegarde et famille, puis colle ce lien : ' +
               FAM +
               (KEY ? '#' + KEY : ''),
       );
       return 1;
     },
     export() {
-      partage('Ma sauvegarde Bullingo :\n' + pack());
+      partage('Ma sauvegarde Keskidi :\n' + pack());
       return 1;
     },
     async copy() {

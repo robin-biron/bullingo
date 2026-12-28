@@ -1,4 +1,4 @@
-// Voix natives et accent français, fabriquées pour Bullingo. Un paquet par thème, gardé sur l'appareil après la première écoute.
+// Voix natives et accent français, fabriquées pour Keskidi. Un paquet par thème, gardé sur l'appareil après la première écoute.
 // Paquet : longueur de l'index sur 4 octets, index JSON {texte:[début,longueur]}, puis les sons à la suite.
 window.Voix = (() => {
   const Q = {},

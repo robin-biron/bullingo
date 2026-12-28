@@ -6,7 +6,7 @@ Les téléphones n'acceptent un paquet que s'il est signé par la clé de leur a
 import base64, gzip, json, os, pathlib, subprocess, sys
 
 R = pathlib.Path(__file__).resolve().parent.parent
-DIST = pathlib.Path(os.environ.get('BULLINGO_DIST') or R / 'dist')
+DIST = pathlib.Path(os.environ.get('KESKIDI_DIST') or R / 'dist')
 A = DIST / 'android/assets'
 v, cle, mdp = int(sys.argv[1]), sys.argv[2], sys.argv[3]
 o = b''

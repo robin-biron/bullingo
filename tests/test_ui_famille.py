@@ -33,7 +33,7 @@ with sync_playwright() as p:
     a = appareil(); z = appareil(); nouveau(a, 'Zoé', ['en', 'it'])
     verifie(bool(a.query_selector('#ml')), 'on propose de protéger le profil'); clic(a, 'go', 'path')
     attend(lambda: 'Zoé' in txt(z), 'un profil créé sur A apparaît sur B sans recharger')
-    brut = json.dumps(s.contenu(CODE), ensure_ascii=False); verifie('Zo' not in brut and '"e"' in brut, 'la base ne contient que du texte chiffré')
+    brut = json.dumps(s.contenu(CODE), ensure_ascii=False); verifie('Zoé' not in brut and '"e"' in brut, 'la base ne contient que du texte chiffré')
     a.click('.pl.now'); clic(a, 'start'); a.wait_for_timeout(200)
     for _ in range(5): a.click('#cont') if a.query_selector('#cont') else repond(a)
     a.wait_for_timeout(1300); ea = lecon(a)

@@ -18,11 +18,11 @@ jobs:
     env:
       PROJET: ${{ vars.FIREBASE_PROJET }}
       ENVIRONNEMENT: ${{ inputs.environnement }}
-      BULLINGO_SITE: ${{ vars.BULLINGO_SITE }}
-      BULLINGO_BASE: ${{ vars.BULLINGO_BASE }}
-      BULLINGO_CLE_API: ${{ secrets.BULLINGO_CLE_API }}
-      BULLINGO_PROJET: ${{ vars.FIREBASE_PROJET }}
-      BULLINGO_CONTACT: ${{ vars.BULLINGO_CONTACT }}
+      KESKIDI_SITE: ${{ vars.KESKIDI_SITE }}
+      KESKIDI_BASE: ${{ vars.KESKIDI_BASE }}
+      KESKIDI_CLE_API: ${{ secrets.KESKIDI_CLE_API }}
+      KESKIDI_PROJET: ${{ vars.FIREBASE_PROJET }}
+      KESKIDI_CONTACT: ${{ vars.KESKIDI_CONTACT }}
     steps:
       - uses: actions/checkout@v7
         with: { ref: '${{ inputs.ref }}', persist-credentials: false }
@@ -54,15 +54,15 @@ jobs:
           python3 outils/fumee.py "$URL"
           if [ "$ENVIRONNEMENT" = prod ]; then
             fb hosting:clone "$PROJET:candidat" "$PROJET:live"
-            python3 outils/fumee.py "$BULLINGO_SITE"
-            URL=$BULLINGO_SITE
+            python3 outils/fumee.py "$KESKIDI_SITE"
+            URL=$KESKIDI_SITE
           fi
           echo "Version $(cat VERSION) en ligne ($ENVIRONNEMENT) : $URL" >> "$GITHUB_STEP_SUMMARY"
       - name: Mettre à jour les téléphones à distance
         if: env.PROJET != '' && inputs.environnement == 'prod' && vars.TELEPHONES == 'oui'
         env:
           COMPTE: ${{ secrets.FIREBASE_COMPTE_DE_SERVICE }}
-          FAMILLE: ${{ secrets.BULLINGO_FAMILLE }}
+          FAMILLE: ${{ secrets.KESKIDI_FAMILLE }}
           P12: ${{ secrets.CLE_ANDROID_P12 }}
           MDP: ${{ secrets.CLE_ANDROID_MDP }}
         run: |
@@ -117,7 +117,7 @@ jobs:
         env:
           P12: ${{ secrets.CLE_DEMO_P12 }}
           MDP: ${{ secrets.CLE_DEMO_MDP }}
-          BULLINGO_VOIX: ${{ vars.DEMO_VOIX }}
+          KESKIDI_VOIX: ${{ vars.DEMO_VOIX }}
         run: |
           set -euo pipefail
           umask 077
@@ -130,5 +130,5 @@ jobs:
       - env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           V=$(cat VERSION)
-          cp dist/Bullingo.apk Bullingo-demo.apk
-          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" Bullingo-demo.apk --target "$(git rev-parse HEAD)" --title "Bullingo $V" --generate-notes
+          cp dist/Keskidi.apk Keskidi-demo.apk
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" Keskidi-demo.apk --target "$(git rev-parse HEAD)" --title "Keskidi $V" --generate-notes

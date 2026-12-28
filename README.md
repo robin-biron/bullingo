@@ -1,13 +1,15 @@
 <div align="center">
-<img src="src/icone.svg" width="110" alt="Bulli, une petite vache Highland">
+<img src="src/icone.svg" width="110" alt="Bulli, la petite vache Highland de Keskidi">
 
-# Bullingo
+# Keskidi ?
+
+*« Qu'est-ce qu'il dit ? »*
 
 **Apprends une langue en jouant, seul ou en famille. Gratuit, sans publicité.**
 
-[**Essayer dans le navigateur**](https://robin-biron.github.io/bullingo/) · [**Télécharger pour Android**](https://github.com/robin-biron/bullingo/releases/latest) · [Créer sa base familiale](docs/CREER-SA-BASE.md)
+[**Essayer dans le navigateur**](https://robin-biron.github.io/keskidi/) · [**Télécharger pour Android**](https://github.com/robin-biron/keskidi/releases/latest) · [Créer sa base familiale](docs/CREER-SA-BASE.md)
 
-<img src="docs/images/chemin.png" width="30%" alt="Le chemin des leçons"> <img src="docs/images/lecon.png" width="30%" alt="Une leçon où il faut parler"> <img src="docs/images/oral.png" width="30%" alt="L’oral corrigé mot par mot">
+<img src="docs/images/animaux.png" width="30%" alt="On choisit son animal et sa couleur"> <img src="docs/images/lecon.png" width="30%" alt="Une leçon où il faut parler"> <img src="docs/images/oral.png" width="30%" alt="L’oral corrigé mot par mot">
 </div>
 
 ## Ce que tu peux faire
@@ -20,11 +22,11 @@
 
 ## Commencer
 
-**Sur ordinateur** : ouvre [la page de Bullingo](https://robin-biron.github.io/bullingo/) dans Chrome ou Edge, les plus sûrs pour les leçons où l'on parle.
+**Sur ordinateur** : ouvre [la page de Keskidi](https://robin-biron.github.io/keskidi/) dans Chrome ou Edge, les plus sûrs pour les leçons où l'on parle.
 
 **Sur Android** :
 
-1. Télécharge `Bullingo-demo.apk` dans [la dernière version](https://github.com/robin-biron/bullingo/releases/latest).
+1. Télécharge `Keskidi-demo.apk` dans [la dernière version](https://github.com/robin-biron/keskidi/releases/latest).
 2. Ouvre le fichier. Android demande d'autoriser l'installation : c'est normal pour une application hors Play Store.
 
 **Puis crée ton profil** :
@@ -34,7 +36,7 @@
 3. Choisis une ou plusieurs langues, et ton niveau.
 4. Touche la bulle entourée de jaune : c'est ta première leçon.
 
-Tu peux t'arrêter quand tu veux. Bullingo reprend exactement où tu en étais.
+Tu peux t'arrêter quand tu veux. Keskidi reprend exactement où tu en étais.
 
 ## Où va ma progression ?
 
@@ -72,7 +74,7 @@ python3 tests/tout.py             # lance tous les contrôles
 
 Chaque changement passe par `dev`, puis `preprod`, puis `prod`, avec des tests à chaque étape et un retour arrière possible : [comment ça marche](docs/MISE-EN-LIGNE.md).
 
-Une idée ou un bug ? Ouvre une [*issue*](https://github.com/robin-biron/bullingo/issues).
+Une idée ou un bug ? Ouvre une [*issue*](https://github.com/robin-biron/keskidi/issues).
 
 ## Licence
 

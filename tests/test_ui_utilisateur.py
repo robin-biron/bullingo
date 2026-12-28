@@ -160,7 +160,7 @@ with sync_playwright() as p:
 
     print(' sauvegarde')
     g = ouvre(profiles=profil(['en'], g=77, done={'en-a1': {'0': 5}}), me='p1abc'); va(g, 'edit'); va(g, 'sav'); clic(g, 'copy'); g.wait_for_timeout(100)
-    t = g.evaluate('navigator.clipboard.readText()'); verifie(t.startswith('BULLINGO1:'), 'sauvegarde copiée')
+    t = g.evaluate('navigator.clipboard.readText()'); verifie(t.startswith('KESKIDI1:'), 'sauvegarde copiée')
     g = ouvre(); clic(g, 'go', 'sav'); g.fill('#imp', t[:60]); clic(g, 'import'); verifie('incomplet' in g.inner_text('#er') and not range_(g, 'profiles'), 'sauvegarde abîmée refusée')
     g.fill('#imp', 'Ma sauvegarde :\n' + t); clic(g, 'import'); g.wait_for_timeout(150); verifie(moi(g)['g'] == 77 and moi(g)['done']['en-a1']['0'] == 5, 'sauvegarde restaurée sur un autre appareil')
     verifie(not err, f'aucune erreur {err[:2]}')

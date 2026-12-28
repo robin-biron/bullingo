@@ -1,4 +1,4 @@
-"""Les services en ligne de Bullingo, en local et en HTTPS : base de données (lecture, écriture, flux en direct) et comptes.
+"""Les services en ligne de Keskidi, en local et en HTTPS : base de données (lecture, écriture, flux en direct) et comptes.
 
 Deux modes, avec les mêmes tests :
 - par défaut, une imitation en mémoire, rapide ;
@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HOTE_BASE = 'essai-default-rtdb.europe-west1.firebasedatabase.app'
 HOTE_COMPTES = 'identitytoolkit.googleapis.com'
 EMU_BASE, EMU_COMPTES = os.environ.get('FIREBASE_DATABASE_EMULATOR_HOST'), os.environ.get('FIREBASE_AUTH_EMULATOR_HOST')
-ESPACE = os.environ.get('GCLOUD_PROJECT', 'demo-bullingo') + '-default-rtdb'
+ESPACE = os.environ.get('GCLOUD_PROJECT', 'demo-keskidi') + '-default-rtdb'
 CORS = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*'}
 
 

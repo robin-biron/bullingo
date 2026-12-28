@@ -64,7 +64,7 @@ jobs:
           - { id: e768, nom: Écrans tablette, commande: python3 -u test_ui_ecrans.py 768 }
           - { id: e1440, nom: Écrans ordinateur, commande: python3 -u test_ui_ecrans.py 1440 }
     env:
-      BULLINGO_VUS: ${{ github.workspace }}/boutons-${{ matrix.id }}.txt
+      KESKIDI_VUS: ${{ github.workspace }}/boutons-${{ matrix.id }}.txt
     steps:
       - uses: actions/checkout@v7
         with: { ref: '${{ inputs.ref }}', persist-credentials: false }
@@ -80,7 +80,7 @@ jobs:
         if: matrix.firebase
         run: |
           sed 's/CODE_DE_TA_FAMILLE/essaiessaiessaiessai1/' firebase/regles.exemple.json > firebase/regles.essai.json
-          npx --yes firebase-tools@16.0.1 emulators:exec --only database,auth --project demo-bullingo --config firebase/emulateurs.json \
+          npx --yes firebase-tools@16.0.1 emulators:exec --only database,auth --project demo-keskidi --config firebase/emulateurs.json \
             "cd $GITHUB_WORKSPACE/tests && python3 -u test_regles.py && python3 -u test_ui_famille.py"
       - uses: actions/upload-artifact@v7
         with: { name: 'boutons-${{ matrix.id }}', path: 'boutons-*.txt', if-no-files-found: ignore, retention-days: 3 }
@@ -97,8 +97,8 @@ jobs:
       - name: Fabriquer deux versions successives
         run: |
           python3 outils/construire.py --android
-          NUMERO=100 bash outils/apk.sh && mv dist/Bullingo.apk dist/essai-1.apk
-          NUMERO=101 bash outils/apk.sh && mv dist/Bullingo.apk dist/essai-2.apk
+          NUMERO=100 bash outils/apk.sh && mv dist/Keskidi.apk dist/essai-1.apk
+          NUMERO=101 bash outils/apk.sh && mv dist/Keskidi.apk dist/essai-2.apk
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
@@ -127,4 +127,4 @@ jobs:
       - uses: actions/download-artifact@v8
         with: { pattern: 'boutons-*', path: vus, merge-multiple: true }
       - name: Aucun bouton oublié
-        run: cat vus/*.txt > tous.txt && BULLINGO_VUS=$PWD/tous.txt python3 tests/test_zz_boutons.py
+        run: cat vus/*.txt > tous.txt && KESKIDI_VUS=$PWD/tous.txt python3 tests/test_zz_boutons.py

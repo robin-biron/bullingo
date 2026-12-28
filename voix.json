@@ -1,6 +1,6 @@
 {
   "version": "voix-1",
-  "adresse": "https://github.com/robin-biron/bullingo/releases/download/voix-1/bullingo-voix-1.tar",
+  "adresse": "https://github.com/robin-biron/keskidi/releases/download/voix-1/bullingo-voix-1.tar",
   "sha256": "7b71692c048e57fb6342cfff1b7dd1f65ec35331d39c1f88f4407478e8349926",
   "paquets": 3411
 }

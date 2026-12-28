@@ -1,4 +1,4 @@
-# Faire évoluer Bullingo sans casser la version en ligne
+# Faire évoluer Keskidi sans casser la version en ligne
 
 ## Le chemin d'un changement
 
@@ -58,11 +58,11 @@ Puis dans **Settings > Environments > prod** :
 | Nom | Type | À quoi ça sert |
 |---|---|---|
 | `FIREBASE_PROJET` | variable | identifiant du projet. Sans lui, rien n'est déposé |
-| `BULLINGO_SITE`, `BULLINGO_BASE`, `BULLINGO_CONTACT` | variables | voir `config.exemple.json` |
-| `BULLINGO_CLE_API` | secret | clé web Firebase |
+| `KESKIDI_SITE`, `KESKIDI_BASE`, `KESKIDI_CONTACT` | variables | voir `config.exemple.json` |
+| `KESKIDI_CLE_API` | secret | clé web Firebase |
 | `FIREBASE_COMPTE_DE_SERVICE` | secret | fichier JSON d'un compte de service, limité à Hosting (et à la base si `TELEPHONES`) |
 | `TELEPHONES` | variable `oui` | envoie aussi la mise à jour aux téléphones |
-| `BULLINGO_FAMILLE`, `CLE_ANDROID_P12`, `CLE_ANDROID_MDP` | secrets | seulement avec `TELEPHONES` (`base64` du fichier `.p12`) |
+| `KESKIDI_FAMILLE`, `CLE_ANDROID_P12`, `CLE_ANDROID_MDP` | secrets | seulement avec `TELEPHONES` (`base64` du fichier `.p12`) |
 
 Pour avoir des sites d'essai, ajoute `FIREBASE_PROJET` et `FIREBASE_COMPTE_DE_SERVICE` dans `dev` et `preprod`. **N'y mets pas ta vraie base** : ces versions d'essai marchent sans.
 

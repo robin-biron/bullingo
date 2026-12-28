@@ -17,4 +17,4 @@ Le code, les cours, les dessins et les six animaux sont sous licence [MIT](LICEN
 | Air de Tetris | Korobeïniki, chanson russe de 1861, arrangement original | domaine public |
 | Polices Fredoka et Figtree | Google Fonts | SIL OFL 1.1 |
 
-Bullingo est un projet personnel gratuit, sans lien avec Duolingo.
+Keskidi est un projet personnel gratuit, sans lien avec Duolingo.

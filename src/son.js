@@ -278,7 +278,7 @@ window.Son = (() => {
       url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/5/57/Relaxing-piano-music-351844.wav/Relaxing-piano-music-351844.wav.mp3',
       son: 0.3,
     },
-    // Korobeïniki, chanson populaire russe de 1861 (domaine public), l'air rendu célèbre par Tetris. Arrangement de Bullingo.
+    // Korobeïniki, chanson populaire russe de 1861 (domaine public), l'air rendu célèbre par Tetris. Arrangement de Keskidi.
     {
       nom: 'Air de Tetris',
       bpm: 144,

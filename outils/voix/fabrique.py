@@ -1,4 +1,4 @@
-# Fabrique les voix de Bullingo : python3 fabrique.py <sortie>
+# Fabrique les voix de Keskidi : python3 fabrique.py <sortie>
 # Trois paquets par thème : -n natif, -l natif lent, -f accent français. Reprend où il s'est arrêté.
 # Voix : Supertonic 3 (en, de, accent français), Paradee (th), Piper (sv, it, tr). Modèles : voir LISEZ-MOI.md.
 import sys,os,struct,json,time,io,re,types

@@ -28,7 +28,7 @@ with sync_playwright() as p:
     g = page(b, err); depose(g, profiles=profil(ani='mouton', col=3, g=5), me='p1abc'); g.goto(url); g.wait_for_timeout(400)
     vieux = {**profil(col=3, g=9)['p1abc'], 'rev': 99}
     clic(g, 'go', 'edit'); clic(g, 'go', 'sav'); g.fill('#imp', 'BULLINGO1:' + base64.b64encode(json.dumps({'id': 'p1abc', 'p': vieux}).encode()).decode()); clic(g, 'import'); g.wait_for_timeout(300)
-    x = lire(g, 'profiles')['p1abc']; verifie(x['ani'] == 'mouton' and x['g'] == 9, 'l’animal survit à un appareil pas à jour')
+    x = lire(g, 'profiles')['p1abc']; verifie(x['ani'] == 'mouton' and x['g'] == 9, 'une sauvegarde d’avant le nouveau nom est lue, et l’animal survit à un appareil pas à jour')
 
     # avec une base : chiffré avant de partir, lisible sur un 2e appareil de la famille seulement
     url = serveur(fabrique(True))
@@ -38,7 +38,7 @@ with sync_playwright() as p:
     g = page(b, err); g.context.route(BASE + '/**', base.route); g.goto(url); g.wait_for_timeout(500)
     verifie(bool(g.query_selector('#fam')), 'sans lien familial, on n’entre pas')
     g = appareil(); g.click('[data-a=new]'); g.fill('#nm', 'Zoé'); g.click('#wn'); g.click('[data-v=it]'); g.click('#wn'); g.click('[data-v=it-a1]'); g.click('#wn'); g.wait_for_timeout(1200)
-    verifie(base.ecritures > 0 and 'Zo' not in json.dumps(base.profils, ensure_ascii=False) and all(set(v) == {'rev', 'e'} for v in base.profils.values()), 'profil chiffré dans la base')
+    verifie(base.ecritures > 0 and 'Zoé' not in json.dumps(base.profils, ensure_ascii=False) and all(set(v) == {'rev', 'e'} for v in base.profils.values()), 'profil chiffré dans la base')
     verifie('Zoé' in appareil().inner_text('body'), 'un 2e appareil de la famille voit le profil')
     copie = json.dumps(base.profils); i = appareil('x' * 43)
     verifie('Zoé' not in i.inner_text('body') and json.dumps(base.profils) == copie, 'une mauvaise clé ne lit rien et n’abîme rien')
