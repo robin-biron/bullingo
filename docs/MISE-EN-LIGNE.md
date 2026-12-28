@@ -17,15 +17,23 @@ flowchart LR
 
 On ne peut pas sauter d'étape. Pour une urgence, une branche `urgence/…` peut aller directement vers `prod`, mais les tests restent obligatoires.
 
-## Ce qui est vérifié à chaque fois
+## Ce qui est vérifié
 
-- aucun secret dans le code ;
-- les 6 langues et leurs 5 niveaux sont complets ;
-- l'oral accepte toutes les phrases justes et refuse les fausses ;
-- un robot joue des leçons et un test dans chaque langue ;
-- les anciens profils gardent leurs leçons, et les données partent chiffrées ;
-- les voix se lisent, en ligne et hors ligne ;
-- l'application Android se fabrique.
+**Partout, même sur `dev` (5 minutes)** : aucun secret dans le code, cours complets, correction de l'oral sur toutes les phrases, un robot qui joue des leçons dans chaque langue, sauvegarde et voix, fabrication de l'application Android.
+
+**Obligatoire pour entrer dans `preprod` et `prod` (« Parcours complet », 10 minutes)** :
+
+| Contrôle | Ce qui est testé |
+|---|---|
+| Parcours d'un joueur | profil, 11 sortes d'exercices, aide, erreurs, cœurs, énergie, coffres, tests de niveau, réglages, sauvegarde, et 6 façons de quitter puis reprendre au même endroit |
+| Synchronisation et comptes | plusieurs appareils en direct, hors ligne, mots de passe, Google, suppression, avec les vrais services Firebase et les vraies règles |
+| Écrans | chaque écran sur 5 tailles, en clair et en sombre : rien ne dépasse, tout est lisible et atteignable |
+| Firefox et Safari | l'essentiel dans les autres navigateurs, dont la taille d'un iPhone |
+| Boutons Android et mises à jour | retour de Google, partage, paquets falsifiés refusés |
+| Vrai Android | l'application installée dans un téléphone virtuel, fermée de force, puis mise à jour par-dessus |
+| Aucun bouton oublié | si un nouveau bouton n'a pas son test, c'est refusé |
+
+Ce que les tests ne peuvent pas juger : la beauté d'une voix, et un vrai micro avec une vraie personne. Essaie toujours `preprod` toi-même.
 
 En prod, la nouvelle version est d'abord déposée à part et vérifiée. Elle remplace le vrai site seulement si tout va bien.
 
