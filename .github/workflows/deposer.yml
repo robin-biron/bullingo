@@ -30,9 +30,11 @@ jobs:
         with: { python-version: '3.13' }
       - run: npm ci
       - run: python3 outils/construire.py --android
-      - uses: actions/cache@v6
+      - if: env.PROJET != ''
+        uses: actions/cache@v6
         with: { path: ~/voix, key: "voix-${{ hashFiles('voix.json') }}" }
-      - run: python3 outils/voix.py dist/web/public/voix2
+      - if: env.PROJET != ''
+        run: python3 outils/voix.py dist/web/public/voix2
         env: { VOIX_CACHE: /home/runner/voix, GH_TOKEN: '${{ github.token }}' }
       - if: env.PROJET == ''
         run: |
