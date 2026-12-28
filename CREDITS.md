@@ -11,7 +11,7 @@ Le code, les cours, les dessins et les six animaux sont sous licence [MIT](LICEN
 | Voix suédoise | Piper NST, KBLab | données CC0 |
 | Voix turque | Piper Fahrettin, NabuCasa | données CC0 |
 | Voix italienne | Piper Paola | voir le jeu de données d'origine avant un usage commercial |
-| Musiques | composées et jouées par Keskidi | MIT |
+| Musiques | composées par Keskidi, ou airs du domaine public (Offenbach, Beethoven, Greensleeves, Grieg, Mozart) arrangés par Keskidi | MIT |
 | Polices Fredoka et Figtree | Google Fonts | SIL OFL 1.1 |
 
 Keskidi est un projet personnel gratuit, sans lien avec Duolingo.
