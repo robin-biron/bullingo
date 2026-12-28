@@ -47,6 +47,7 @@ def page(c, version):
     public = {k: v for k, v in c.items() if k not in SECRETS and v}
     js = lire('app.js')
     for repere, valeur in (
+        ('/*@ANIMAUX@*/', lire('animaux.js')),
         ('/*@JUGE@*/', lire('homophones.js') + lire('juge.js')),
         ('@CFG@', json.dumps(public, ensure_ascii=False).replace('\\', '\\\\').replace("'", "\\'").replace('<', '\\x3c')),
         ('@VN@', '.'.join(version.split('.')[:2]) if version.endswith('.0') else version),

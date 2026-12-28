@@ -23,6 +23,13 @@ with sync_playwright() as p:
     apres = lire(g, 'cours')['L']
     verifie(bool(g.query_selector('.les')) and apres['q'] == avant['q'] and apres['i'] == avant['i'], 'leçon reprise au même endroit après fermeture')
 
+    # un appareil pas encore à jour ne connaît pas les animaux : son retour ne doit pas effacer le choix
+    import base64
+    g = page(b, err); depose(g, profiles=profil(ani='mouton', col=3, g=5), me='p1abc'); g.goto(url); g.wait_for_timeout(400)
+    vieux = {**profil(col=3, g=9)['p1abc'], 'rev': 99}
+    clic(g, 'go', 'edit'); clic(g, 'go', 'sav'); g.fill('#imp', 'BULLINGO1:' + base64.b64encode(json.dumps({'id': 'p1abc', 'p': vieux}).encode()).decode()); clic(g, 'import'); g.wait_for_timeout(300)
+    x = lire(g, 'profiles')['p1abc']; verifie(x['ani'] == 'mouton' and x['g'] == 9, 'l’animal survit à un appareil pas à jour')
+
     # avec une base : chiffré avant de partir, lisible sur un 2e appareil de la famille seulement
     url = serveur(fabrique(True))
     def appareil(cle=CLE):

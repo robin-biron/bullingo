@@ -14,19 +14,23 @@ with sync_playwright() as p:
     g = ouvre()
     clic(g, 'nop'); clic(g, 'new')
     verifie(g.is_disabled('#wn'), 'un prénom est obligatoire')
-    g.fill('#nm', '  Zoé <b>x</b> '); clic(g, 'wcol', 2); g.click('#wn')
+    g.fill('#nm', '  Zoé <b>x</b> '); 
+    for a in ('cheval', 'vache', 'poule', 'dindon', 'mouton', 'cochon'):
+        clic(g, 'wani', a); verifie(g.get_attribute('[data-a=wani][aria-pressed=true]', 'data-v') == a and g.input_value('#nm').strip() == 'Zoé <b>x</b>', f'choisir l’animal : {a}')
+    clic(g, 'wani', 'dindon'); clic(g, 'wcol', 2)
+    verifie(g.locator('[data-a=wcol]').count() == 6 and '#6d4a7f' in g.inner_html('[data-v=dindon]'), 'la couleur choisie se voit sur l’animal'); g.click('#wn')
     verifie(g.is_disabled('#wn'), 'une langue est obligatoire')
     clic(g, 'wlang', 'en'); clic(g, 'wlang', 'de'); clic(g, 'wlang', 'de'); clic(g, 'wlang', 'it'); clic(g, 'wback')
     verifie(g.input_value('#nm').strip() == 'Zoé <b>x</b>', 'retour sans perdre la saisie')
     g.click('#wn'); g.click('#wn'); clic(g, 'wlev', 'en-a1'); g.click('#wn'); g.fill('#sc', '75'); g.press('#sc', 'Enter'); g.wait_for_timeout(200)
     m = moi(g)
-    verifie(m['langs'] == ['en', 'it'] and m['col'] == 2 and m['start']['it'] == 'it-b1', 'deux langues, couleur et niveau selon un score')
-    va(g, 'edit'); verifie(not g.query_selector('h1 b') and '<b>x</b>' in g.inner_text('body'), 'un prénom bizarre est affiché sans danger')
-    clic(g, 'modif'); g.fill('#nm', 'Zoé'); g.press('#nm', 'Enter'); clic(g, 'wlang', 'th'); g.click('#wn')
+    verifie(m['langs'] == ['en', 'it'] and m['ani'] == 'dindon' and m['col'] == 2 and m['start']['it'] == 'it-b1', 'deux langues, animal, couleur et niveau selon un score')
+    va(g, 'edit'); verifie(g.locator('[data-a=nop][data-s=glou]').count() == 1, 'mon animal est sur mon profil'); verifie(not g.query_selector('h1 b') and '<b>x</b>' in g.inner_text('body'), 'un prénom bizarre est affiché sans danger')
+    clic(g, 'modif'); verifie(g.get_attribute('[data-a=wani][aria-pressed=true]', 'data-v') == 'dindon', 'mon animal est gardé'); clic(g, 'wani', 'poule'); g.fill('#nm', 'Zoé'); g.press('#nm', 'Enter'); clic(g, 'wlang', 'th'); g.click('#wn')
     while g.query_selector('#wn'):
         if g.is_disabled('#wn'): g.locator('[data-a=wlev]').first.click()
         g.click('#wn'); g.wait_for_timeout(60)
-    verifie(moi(g)['name'] == 'Zoé' and 'th' in moi(g)['langs'] and len(range_(g, 'profiles')) == 1, 'prénom et langues modifiés, sans doublon')
+    verifie(moi(g)['name'] == 'Zoé' and moi(g)['ani'] == 'poule' and 'th' in moi(g)['langs'] and len(range_(g, 'profiles')) == 1, 'prénom, animal et langues modifiés, sans doublon')
 
     print(' chemin')
     va(g, 'path') if g.query_selector('[data-a=go][data-v=path]') else None

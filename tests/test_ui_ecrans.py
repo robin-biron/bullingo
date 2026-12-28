@@ -14,6 +14,7 @@ EXAMEN = r"""()=>{
     if(e.tagName==='BUTTON'&&(r.height<36||r.width<36))ko.push('trop petit ('+Math.round(r.width)+'×'+Math.round(r.height)+') : '+nom(e));
     if(e.scrollWidth>e.clientWidth+2&&e.tagName==='BUTTON'&&getComputedStyle(e).overflow!=='visible')ko.push('texte coupé : '+nom(e));
     if(!(e.innerText||'').trim()&&!e.getAttribute('aria-label')&&!e.placeholder&&!e.labels?.length&&!e.closest('[aria-hidden=true]'))ko.push('sans nom : '+nom(e));
+    for(const d of e.querySelectorAll('svg')){const q=d.getBoundingClientRect();if(q.width&&getComputedStyle(d).visibility!=='hidden'&&(q.left<r.left-2||q.right>r.right+2))ko.push('dessin qui dépasse du bouton : '+nom(e))}
     if(e.disabled||e.tagName!=='BUTTON')continue;
     e.scrollIntoView({block:'center',inline:'center',behavior:'instant'});r=e.getBoundingClientRect();
     const t=document.elementFromPoint(Math.min(w-1,r.left+r.width/2),Math.min(innerHeight-1,Math.max(0,r.top+r.height/2)));

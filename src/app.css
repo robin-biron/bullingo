@@ -285,6 +285,34 @@ button.chip {
   width: 44px;
   height: 46px;
 }
+.g2.g3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.g3 .o {
+  padding-inline: 2px;
+}
+.g3 .o svg {
+  max-width: 100%;
+}
+
+.pal {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  justify-items: center;
+}
+.pal button {
+  width: 100%;
+  max-width: 52px;
+  aspect-ratio: 1;
+  border: 3px solid var(--line);
+  border-radius: 50%;
+  padding: 0;
+}
+.pal button[aria-pressed='true'] {
+  border-color: #fff;
+  box-shadow: 0 0 0 4px var(--ink, #33172f);
+}
 .moo {
   border: 0;
   background: none;
@@ -713,5 +741,5 @@ textarea {
   background: var(--line);
 }
 .dots i.a {
-  background: var(--plum);
+  background: var(--ink);
 }

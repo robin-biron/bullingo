@@ -30,8 +30,9 @@
 **Puis crée ton profil** :
 
 1. Touche **C’est parti ! Je crée mon profil** et écris ton prénom.
-2. Choisis une ou plusieurs langues, et ton niveau.
-3. Touche la bulle entourée de jaune : c'est ta première leçon.
+2. Choisis ton animal (cheval, vache Highland, poule, dindon, mouton ou cochon) et sa couleur.
+3. Choisis une ou plusieurs langues, et ton niveau.
+4. Touche la bulle entourée de jaune : c'est ta première leçon.
 
 Tu peux t'arrêter quand tu veux. Bullingo reprend exactement où tu en étais.
 

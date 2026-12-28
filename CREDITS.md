@@ -1,6 +1,6 @@
 # Crédits
 
-Le code, les cours, les dessins et la mascotte Bulli sont sous licence [MIT](LICENSE). Le reste garde sa propre licence.
+Le code, les cours, les dessins et les six animaux sont sous licence [MIT](LICENSE). Le reste garde sa propre licence.
 
 **Toutes les voix sont synthétiques** : aucune vraie personne n'a enregistré ces phrases.
 
