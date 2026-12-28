@@ -22,7 +22,7 @@ def attend(motif, t=40):
         for texte, b in noeuds():
             if re.search(motif, texte) and b[2] > b[0] and b[3] > b[1]: return b
         time.sleep(1)
-    photo('echec'); print([t for t, _ in noeuds() if t][:40]); print(adb('logcat', '-d', '-s', 'AndroidRuntime:E', 'chromium:I')[-3000:]); sys.exit(f'  RATÉ « {motif} » introuvable à l’écran')
+    photo('echec'); print([t for t, _ in noeuds() if t][:40]); print('\n'.join([l for l in adb('logcat', '-d').splitlines() if APP in l or 'AndroidRuntime' in l][-40:])); sys.exit(f'  RATÉ « {motif} » introuvable à l’écran')
 
 
 def touche(motif):
@@ -46,6 +46,10 @@ touche('crée mon profil'); touche('^CHAMP')
 adb('shell', 'input', 'text', 'Zoe'); time.sleep(1); adb('shell', 'input', 'keyevent', '66'); time.sleep(1.5)
 touche('Anglais'); touche('^Continuer'); touche('Niveau A1'); touche('^Commencer'); attend('Leçons'); photo('2-chemin'); ok('un profil se crée')
 adb('shell', 'am', 'force-stop', APP); ouvre(); attend('Leçons'); ok('fermée brutalement : le profil est toujours là')
-installe('essai-2.apk'); ouvre(); attend('Leçons'); photo('3-apres-mise-a-jour'); ok('mise à jour installée par-dessus : le profil est toujours là')
+for tour, f in enumerate(['essai-2.apk'] + ['essai-2.apk'] * 3):  # la même version réinstallée passe par le même chemin qu'une mise à jour
+    installe(f); ouvre(); attend('Leçons')
+    if not tour: photo('3-apres-mise-a-jour')
+    time.sleep(3); attend('Leçons', 5)  # toujours ouverte un peu plus tard
+ok('mise à jour installée par-dessus : le profil est toujours là, et l’application reste ouverte')
 if APP in adb('logcat', '-d', '-s', 'AndroidRuntime:E'): sys.exit('  RATÉ : l’application a planté')
 ok('aucun plantage')
