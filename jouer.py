@@ -16,9 +16,9 @@ def main():
         public = dist / 'web/public'
         env = dict(os.environ, KESKIDI_DIST=str(dist))
         subprocess.run([sys.executable, 'outils/construire.py'], cwd=ROOT, env=env, check=True)
-        if '--voix' in sys.argv:
-            subprocess.run([sys.executable, 'outils/voix.py', str(public / 'voix2'),
-                            '--facultatif'], cwd=ROOT, check=True)
+        if '--leger' not in sys.argv:
+            subprocess.run([sys.executable, 'outils/voix.py', str(public / 'voix2')],
+                           cwd=ROOT, env=dict(env, VOIX_CACHE=tmp), check=True)
         else:
             with (public / 'config.js').open('a') as f:
                 f.write('window.voixAppareil=true;\n')

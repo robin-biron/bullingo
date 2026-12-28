@@ -45,7 +45,7 @@ La progression des joueurs n'est pas touchée.
 
 ## Changer les voix
 
-Les voix sont dans une release à part, et `voix.json` indique laquelle utiliser. Pour en changer, crée une nouvelle release (`voix-2`, `voix-3`…) et modifie `voix.json`. N'écrase jamais une ancienne : le retour arrière en a besoin. La méthode est dans [outils/voix](../outils/voix/LISEZ-MOI.md).
+Les voix sont dans une branche à part, `voix-1`, et `voix.json` indique où les prendre. Pour en changer, crée une nouvelle branche (`voix-2`, `voix-3`…) et modifie `voix.json`. N'écrase jamais une ancienne : le retour arrière en a besoin. La méthode est dans [outils/voix](../outils/voix/LISEZ-MOI.md).
 
 Il faut aussi que les appareils oublient les anciennes voix : augmente le `@2` dans `src/voix.js`, et change le nom du dossier `voix2` partout où il apparaît.
 

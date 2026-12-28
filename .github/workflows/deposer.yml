@@ -35,7 +35,7 @@ jobs:
         with: { path: ~/voix, key: "voix-${{ hashFiles('voix.json') }}" }
       - if: env.PROJET != ''
         run: python3 outils/voix.py dist/web/public/voix2
-        env: { VOIX_CACHE: /home/runner/voix, GH_TOKEN: '${{ github.token }}' }
+        env: { VOIX_CACHE: /home/runner/voix }
       - if: env.PROJET == ''
         run: |
           echo "::notice::Aucun projet Firebase pour « $ENVIRONNEMENT » (variable FIREBASE_PROJET) : site fabriqué et testé, mais pas déposé."
@@ -92,8 +92,8 @@ jobs:
       - run: python3 outils/construire.py --pages
       - uses: actions/cache@v6
         with: { path: ~/voix, key: "voix-${{ hashFiles('voix.json') }}" }
-      - run: python3 outils/voix.py dist/web/public/voix2 --facultatif
-        env: { VOIX_CACHE: /home/runner/voix, GH_TOKEN: '${{ github.token }}' }
+      - run: python3 outils/voix.py dist/web/public/voix2
+        env: { VOIX_CACHE: /home/runner/voix }
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with: { path: dist/web/public }
