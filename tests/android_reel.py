@@ -12,7 +12,8 @@ def noeuds():
         adb('shell', 'uiautomator', 'dump', '/sdcard/u.xml'); x = adb('shell', 'cat', '/sdcard/u.xml')
         if '<node' in x: break
         time.sleep(1)
-    return [(html.unescape(t or d), [int(n) for n in re.findall(r'\d+', b)]) for t, d, b in re.findall(r'<node[^>]*? text="([^"]*)"[^>]*? content-desc="([^"]*)"[^>]*? bounds="([^"]*)"', x)]
+    return [(('CHAMP ' if 'EditText' in c else '') + html.unescape(t or d), [int(n) for n in re.findall(r'\d+', b)])
+            for t, c, d, b in re.findall(r'<node[^>]*? text="([^"]*)"[^>]*? class="([^"]*)"[^>]*? content-desc="([^"]*)"[^>]*? bounds="([^"]*)"', x)]
 
 
 def attend(motif, t=40):
@@ -41,11 +42,10 @@ ouvre = lambda: (adb('shell', 'am', 'start', '-W', '-n', f'{APP}/.MainActivity')
 ok = lambda t: print('  ok   ' + t, flush=True)
 adb('shell', 'settings', 'put', 'secure', 'show_ime_with_hard_keyboard', '0'); adb('logcat', '-c')
 installe('essai-1.apk'); ouvre(); attend('crée mon profil'); photo('1-accueil'); ok('l’application s’installe et s’ouvre')
-touche('crée mon profil'); touche('Ton prénom|Comment tu'); b = attend('Ton prénom') if any('Ton prénom' in t for t, _ in noeuds()) else None
-if b: adb('shell', 'input', 'tap', str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); time.sleep(1)
-adb('shell', 'input', 'text', 'Zoe'); time.sleep(1); adb('shell', 'input', 'keyevent', '66'); time.sleep(1)
-touche('^Anglais$|Anglais'); touche('Continuer|Suivant'); touche('Niveau A1|A1'); touche('Commencer|C’est parti|Continuer|Suivant|Terminer'); attend('Leçons'); photo('2-chemin'); ok('un profil se crée')
+touche('crée mon profil'); touche('^CHAMP')
+adb('shell', 'input', 'text', 'Zoe'); time.sleep(1); adb('shell', 'input', 'keyevent', '66'); time.sleep(1.5)
+touche('Anglais'); touche('^Continuer'); touche('Niveau A1'); touche('^Commencer'); attend('Leçons'); photo('2-chemin'); ok('un profil se crée')
 adb('shell', 'am', 'force-stop', APP); ouvre(); attend('Leçons'); ok('fermée brutalement : le profil est toujours là')
 installe('essai-2.apk'); ouvre(); attend('Leçons'); photo('3-apres-mise-a-jour'); ok('mise à jour installée par-dessus : le profil est toujours là')
-if 'essai-2' and APP in adb('logcat', '-d', '-s', 'AndroidRuntime:E'): sys.exit('  RATÉ : l’application a planté')
+if APP in adb('logcat', '-d', '-s', 'AndroidRuntime:E'): sys.exit('  RATÉ : l’application a planté')
 ok('aucun plantage')

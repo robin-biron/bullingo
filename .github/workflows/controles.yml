@@ -75,7 +75,7 @@ jobs:
         run: ${{ matrix.commande }}
       - if: matrix.firebase
         uses: actions/setup-java@v6
-        with: { distribution: temurin, java-version: '21' }
+        with: { distribution: temurin, java-version: '25' }
       - name: Émulateurs Firebase
         if: matrix.firebase
         run: |
