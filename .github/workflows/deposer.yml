@@ -92,7 +92,7 @@ jobs:
       - run: python3 outils/construire.py --pages
       - uses: actions/cache@v6
         with: { path: ~/voix, key: "voix-${{ hashFiles('voix.json') }}" }
-      - run: python3 outils/voix.py dist/web/public/voix2
+      - run: python3 outils/voix.py dist/web/public/voix2 --facultatif
         env: { VOIX_CACHE: /home/runner/voix, GH_TOKEN: '${{ github.token }}' }
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

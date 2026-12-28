@@ -7,7 +7,7 @@
 
 **Apprends une langue en jouant, seul ou en famille. Gratuit, sans publicité.**
 
-[**Essayer dans le navigateur**](https://robin-biron.github.io/keskidi/) · [**Télécharger pour Android**](https://github.com/robin-biron/keskidi/releases/latest) · [Créer sa base familiale](docs/CREER-SA-BASE.md)
+[**Jouer sur ordinateur**](#commencer) · [Créer sa base familiale](docs/CREER-SA-BASE.md)
 
 <img src="docs/images/animaux.png" width="30%" alt="On choisit son animal et sa couleur"> <img src="docs/images/lecon.png" width="30%" alt="Une leçon où il faut parler"> <img src="docs/images/oral.png" width="30%" alt="L’oral corrigé mot par mot">
 </div>
@@ -22,12 +22,17 @@
 
 ## Commencer
 
-**Sur ordinateur** : ouvre [la page de Keskidi](https://robin-biron.github.io/keskidi/) dans Chrome ou Edge, les plus sûrs pour les leçons où l'on parle.
+Avec Git et Python 3.11 ou plus récent, lance ces trois commandes dans un terminal.
 
-**Sur Android** :
+```bash
+git clone https://github.com/robin-biron/keskidi.git
+cd keskidi
+python3 jouer.py
+```
 
-1. Télécharge `Keskidi-demo.apk` dans [la dernière version](https://github.com/robin-biron/keskidi/releases/latest).
-2. Ouvre le fichier. Android demande d'autoriser l'installation : c'est normal pour une application hors Play Store.
+Sous Windows, remplace `python3` par `py`. Ouvre [le jeu local](http://127.0.0.1:8765/) et laisse le terminal ouvert. Pour rejouer, relance la dernière commande dans le même dossier et utilise le même navigateur. Aucun compte, fichier de configuration ou paquet npm nécessaire.
+
+Le jeu utilise les voix disponibles dans ton navigateur. Si une langue manque, les exercices d’écoute passent à l’écrit. Pour essayer les voix supplémentaires (276 Mo), lance `python3 jouer.py --voix`. Si l’archive est absente sur GitHub, le jeu conserve les voix de l’appareil.
 
 **Puis crée ton profil** :
 
