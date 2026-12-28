@@ -61,7 +61,8 @@ window.Voix = (() => {
   return {
     ok: true,
     init(C, url, raw, toast) {
-      base = url;
+      base = window.voixAppareil ? '' : url;
+      if (window.voixAppareil) this.ok = false;
       net = raw;
       dire = toast;
       for (const c of C)
