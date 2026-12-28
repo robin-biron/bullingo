@@ -17,7 +17,7 @@ Chacun utilise la sienne. Voici comment faire avec Firebase, qui a une offre gra
 Il te faut [Git](https://git-scm.com), [Node.js](https://nodejs.org) et [Python 3.12 ou plus](https://www.python.org).
 
 ```bash
-git clone https://github.com/robin-biron/keskidi.git
+git clone --single-branch https://github.com/robin-biron/keskidi.git
 cd keskidi
 npm ci
 python3 outils/creer_famille.py
