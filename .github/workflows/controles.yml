@@ -45,6 +45,16 @@ jobs:
       - name: Fabriquer l'application Android d'essai
         run: python3 outils/construire.py --android && bash outils/apk.sh
 
+  guide:
+    name: Guide suivi sur un Mac
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: ./.github/actions/preparer
+      - run: python3 -u tests/test_guide.py apk
+
   ui:
     name: ${{ matrix.nom }}
     if: inputs.complet || github.base_ref == 'preprod' || github.base_ref == 'prod'
@@ -116,12 +126,12 @@ jobs:
 
   complet:
     name: Parcours complet
-    needs: [tests, ui, telephone]
+    needs: [tests, guide, ui, telephone]
     if: always() && (inputs.complet || github.base_ref == 'preprod' || github.base_ref == 'prod')
     runs-on: ubuntu-latest
     steps:
-      - env: { R: '${{ needs.tests.result }} ${{ needs.ui.result }} ${{ needs.telephone.result }}' }
-        run: '[ "$R" = "success success success" ] || { echo "::error::Un contrôle a échoué ($R)."; exit 1; }'
+      - env: { R: '${{ needs.tests.result }} ${{ needs.guide.result }} ${{ needs.ui.result }} ${{ needs.telephone.result }}' }
+        run: '[ "$R" = "success success success success" ] || { echo "::error::Un contrôle a échoué ($R)."; exit 1; }'
       - uses: actions/checkout@v7
         with: { ref: '${{ inputs.ref }}', persist-credentials: false }
       - uses: actions/download-artifact@v8

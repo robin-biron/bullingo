@@ -41,9 +41,10 @@ C'est prêt : ouvre ton lien familial et crée le premier profil.
 
 ## 4. L'application Android de ta famille (facultatif)
 
-Avec le [SDK Android](https://developer.android.com/studio) installé :
+Il te faut le [SDK Android](https://developer.android.com/studio) (plateforme 34 et « build-tools » 34 ou plus) et Java 17 ou plus. Sous Windows, lance ces commandes dans WSL, avec `zip` et `openssl`. `ANDROID_HOME` est le dossier du SDK, par exemple `~/Library/Android/sdk` sur Mac.
 
 ```bash
+export ANDROID_HOME=~/Library/Android/sdk
 python3 outils/construire.py --android
 bash outils/apk.sh
 ```
@@ -51,6 +52,13 @@ bash outils/apk.sh
 Le fichier `dist/Keskidi.apk` contient ta clé familiale : **ne l'envoie qu'à ta famille**.
 
 Garde aussi `dist/cle/essai.p12` et `dist/cle/essai.txt` en lieu sûr : sans eux, tu ne pourras plus mettre à jour l'application déjà installée.
+
+## Ce que reçoit chaque membre
+
+- **Sur ordinateur** : seulement le lien familial.
+- **Sur Android** : le fichier `Keskidi.apk`, qui contient déjà le lien.
+
+Personne d'autre que toi n'a besoin de compte Firebase, de Git ou de Python. On ne peut pas retirer l'accès à une seule personne : si le lien fuit, il faut créer une nouvelle famille.
 
 ## Ce qui protège ta famille
 

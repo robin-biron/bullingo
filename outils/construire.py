@@ -68,7 +68,7 @@ def empreintes(t):
 def csp_web(t):
     return ("default-src 'none'; script-src 'self' https://apis.google.com " + empreintes(t) +
             "; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src blob: data:; "
-            "connect-src 'self' https://*.firebasedatabase.app https://upload.wikimedia.org https://identitytoolkit.googleapis.com "
+            "connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://upload.wikimedia.org https://identitytoolkit.googleapis.com "
             "https://securetoken.googleapis.com; frame-src 'self'; base-uri 'none'; form-action 'none'")
 
 
