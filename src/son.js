@@ -345,6 +345,172 @@ window.Son = (() => {
       ],
       bas: [0, 0, 45, 52, 52, 52, 45, 52, 52, 52, 45, 52, 45, 52, 45, 52, 52, 52, 40, 52, 52, 52, 40, 52, 52, 52, 40, 52, 47, 47, 40, 0],
     },
+    // morceaux rythmés, joués par groove()
+    // Morceau original
+    {
+      nom: 'Néon',
+      bpm: 124,
+      pompe: 1,
+      creux: 1,
+      k: 'x...x...x...x...',
+      s: '....x.......x...',
+      h: '..o...o...o...o.',
+      b: '..0...0...0...00',
+      a: 'x.....x.....x...',
+      al: 4,
+      acc: [
+        [45, 48, 52],
+        [41, 45, 48],
+        [48, 52, 55],
+        [43, 47, 50],
+      ],
+      w: 'square',
+      v: 0.045,
+      duo: 1,
+      mel: [
+        76, 0, 0, 76, 0, 0, 74, 0, 72, 0, 74, 0, 76, 0, 0, 0, 72, 0, 0, 72, 0, 0, 69, 0, 72, 0, 0, 0, 74, 0, 0, 0, 76, 0, 0, 76, 0, 0, 79,
+        0, 76, 0, 74, 0, 72, 0, 0, 0, 74, 0, 0, 71, 0, 0, 74, 0, 79, 0, 0, 0, 0, 0, 0, 0,
+      ],
+    },
+    // D’après Grieg, 1875
+    {
+      nom: 'Le roi de la montagne, électro',
+      bpm: 128,
+      k: 'x...x...x...x...',
+      s: '....x.......x...',
+      h: '..o...o...o...o.',
+      b: '0.8.0.8.0.8.0.8.',
+      bl: 1.2,
+      acc: [
+        [47, 50, 54],
+        [47, 50, 54],
+        [47, 50, 54],
+        [50, 54, 57],
+        [47, 50, 54],
+        [47, 50, 54],
+        [47, 50, 54],
+        [50, 54, 57],
+        [42, 46, 49],
+        [42, 46, 49],
+        [42, 46, 49],
+        [42, 46, 49],
+        [42, 46, 49],
+        [42, 46, 49],
+        [42, 46, 49],
+        [42, 46, 49],
+      ],
+      w: 'square',
+      v: 0.055,
+      lmax: 2,
+      mel: [
+        59, 0, 61, 0, 62, 0, 64, 0, 66, 0, 62, 0, 66, 0, 0, 0, 65, 0, 61, 0, 65, 0, 0, 0, 64, 0, 60, 0, 64, 0, 0, 0, 59, 0, 61, 0, 62, 0,
+        64, 0, 66, 0, 62, 0, 66, 0, 71, 0, 69, 0, 66, 0, 62, 0, 66, 0, 69, 0, 0, 0, 0, 0, 0, 0, 59, 0, 61, 0, 62, 0, 64, 0, 66, 0, 62, 0,
+        66, 0, 0, 0, 65, 0, 61, 0, 65, 0, 0, 0, 64, 0, 60, 0, 64, 0, 0, 0, 59, 0, 61, 0, 62, 0, 64, 0, 66, 0, 62, 0, 66, 0, 71, 0, 69, 0,
+        66, 0, 62, 0, 66, 0, 69, 0, 0, 0, 0, 0, 0, 0, 66, 0, 68, 0, 70, 0, 71, 0, 73, 0, 70, 0, 73, 0, 0, 0, 74, 0, 70, 0, 74, 0, 0, 0, 73,
+        0, 70, 0, 73, 0, 0, 0, 66, 0, 68, 0, 70, 0, 71, 0, 73, 0, 70, 0, 73, 0, 0, 0, 74, 0, 70, 0, 74, 0, 0, 0, 73, 0, 0, 0, 0, 0, 0, 0,
+        66, 0, 68, 0, 70, 0, 71, 0, 73, 0, 70, 0, 73, 0, 0, 0, 74, 0, 70, 0, 74, 0, 0, 0, 73, 0, 70, 0, 73, 0, 0, 0, 66, 0, 68, 0, 70, 0,
+        71, 0, 73, 0, 70, 0, 73, 0, 0, 0, 74, 0, 70, 0, 74, 0, 0, 0, 73, 0, 0, 0, 0, 0, 0, 0,
+      ],
+    },
+    // Morceau original
+    {
+      nom: 'Fusée',
+      bpm: 172,
+      k: 'x.........x.....',
+      s: '....x.......x...',
+      h: 'x.x.x.xxx.x.x.x.',
+      b: '0.....0...8.0...',
+      bl: 3,
+      a: 'x...............',
+      al: 15,
+      av: 0.02,
+      acc: [
+        [45, 48, 52],
+        [45, 48, 52],
+        [41, 45, 48],
+        [43, 47, 50],
+      ],
+      w: 'triangle',
+      v: 0.13,
+      echo: 0.4,
+      mel: [
+        81, 0, 0, 0, 0, 0, 79, 0, 0, 0, 76, 0, 0, 0, 0, 0, 0, 0, 0, 0, 72, 0, 74, 0, 76, 0, 0, 0, 0, 0, 0, 0, 81, 0, 0, 0, 0, 0, 84, 0, 0,
+        0, 81, 0, 0, 0, 0, 0, 79, 0, 0, 0, 74, 0, 0, 0, 76, 0, 0, 0, 0, 0, 0, 0,
+      ],
+    },
+    // Morceau original
+    {
+      nom: 'Garage',
+      bpm: 128,
+      sat: 1,
+      k: 'x.....x.x.x.....',
+      s: '....x.......x...',
+      h: 'x.x.x.x.x.x.x.x.',
+      b: '0.0.0.0.0.0.0.0.',
+      bw: 'triangle',
+      bv: 0.2,
+      g: 'o..x..o...x.o...',
+      acc: [[52], [52], [55], [57], [52], [52], [48], [50]],
+      w: 'sawtooth',
+      v: 0.1,
+      mel: [
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 76, 0, 0, 0, 79, 0, 76, 0, 74, 0, 71, 0, 74, 0, 0, 0, 76, 0, 0, 0, 79,
+        0, 81, 0, 83, 0, 0, 0, 0, 0, 0, 0, 84, 0, 0, 0, 83, 0, 79, 0, 76, 0, 0, 0, 79, 0, 0, 0, 81, 0, 0, 0, 78, 0, 74, 0, 78, 0, 0, 0, 0,
+        0, 0, 0,
+      ],
+    },
+    // Morceau original
+    {
+      nom: 'Tonnerre',
+      bpm: 158,
+      sat: 1,
+      gv: 0.12,
+      k: 'x.xxx.xxx.xxx.xx',
+      s: '....x.......x...',
+      h: 'x...x...x...x...',
+      b: '0.000.000.000.00',
+      bw: 'triangle',
+      bv: 0.2,
+      bl: 1.1,
+      g: 'x.xxx.xxx.xxx.xx',
+      acc: [[50], [50], [46], [48], [50], [50], [46], [45]],
+      w: 'sawtooth',
+      v: 0.12,
+      duo: 1,
+      mel: [
+        74, 0, 0, 0, 77, 0, 0, 0, 81, 0, 0, 0, 79, 0, 77, 0, 76, 0, 0, 0, 77, 0, 0, 0, 74, 0, 0, 0, 0, 0, 0, 0, 70, 0, 0, 0, 74, 0, 0, 0,
+        77, 0, 0, 0, 76, 0, 74, 0, 76, 0, 0, 0, 72, 0, 0, 0, 79, 0, 0, 0, 0, 0, 0, 0, 81, 0, 0, 0, 77, 0, 0, 0, 74, 0, 0, 0, 77, 0, 79, 0,
+        81, 0, 0, 0, 82, 0, 0, 0, 81, 0, 0, 0, 0, 0, 0, 0, 82, 0, 0, 0, 81, 0, 0, 0, 77, 0, 0, 0, 74, 0, 0, 0, 73, 0, 0, 0, 76, 0, 0, 0, 81,
+        0, 0, 0, 0, 0, 0, 0,
+      ],
+    },
+    // D’après Offenbach, 1858
+    {
+      nom: 'French cancan, punk',
+      bpm: 176,
+      pas: 8,
+      sat: 1,
+      gv: 0.11,
+      k: 'x..x..x.',
+      s: '....x...',
+      h: 'x.x.x.x.',
+      b: '0.0.0.0.',
+      bw: 'triangle',
+      bv: 0.2,
+      bl: 1.6,
+      g: 'x.x.x.x.',
+      acc: [[48], [55], [48], [48], [55], [55], [48], [55], [48], [55], [48], [48], [55], [55], [48], [55]],
+      w: 'square',
+      v: 0.13,
+      lmax: 3,
+      mel: [
+        72, 0, 0, 0, 0, 0, 0, 0, 74, 0, 77, 0, 76, 0, 74, 0, 79, 0, 0, 0, 79, 0, 0, 0, 79, 0, 81, 0, 76, 0, 77, 0, 74, 0, 0, 0, 74, 0, 0, 0,
+        74, 0, 77, 0, 76, 0, 74, 0, 72, 0, 84, 0, 83, 0, 81, 0, 79, 0, 77, 0, 76, 0, 74, 0, 72, 0, 0, 0, 0, 0, 0, 0, 74, 0, 77, 0, 76, 0,
+        74, 0, 79, 0, 0, 0, 79, 0, 0, 0, 79, 0, 81, 0, 76, 0, 77, 0, 74, 0, 0, 0, 74, 0, 0, 0, 74, 0, 77, 0, 76, 0, 74, 0, 72, 0, 0, 0, 79,
+        0, 0, 0, 74, 0, 0, 0, 76, 0, 0, 0,
+      ],
+    },
   ];
   // trance : grosse caisse à chaque temps, basse roulante, arpège filtré qui s'ouvre et se ferme, nappe
   let filtre;
@@ -377,10 +543,119 @@ window.Son = (() => {
       step++;
     }
   }
+  // morceaux rythmés : batterie, basse, accords, guitare saturée et mélodie, en doubles croches
+  let gr;
+  function tenu(m, t, d, type, vol, bus, ecart = 0) {
+    const o = ac.createOscillator(),
+      g = ac.createGain();
+    o.type = type;
+    o.frequency.value = hz(m);
+    o.detune.value = ecart;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol, t + 0.008);
+    g.gain.setValueAtTime(vol, t + Math.max(0.01, d - 0.03));
+    g.gain.linearRampToValueAtTime(0, t + d + 0.02);
+    o.connect(g).connect(bus);
+    o.start(t);
+    o.stop(t + d + 0.04);
+  }
+  function groove(m) {
+    const q = 15 / m.bpm;
+    if (next < ac.currentTime) next = ac.currentTime + 0.05;
+    if (!gr || gr.but !== piste) {
+      const pompe = ac.createGain(),
+        f = ac.createBiquadFilter(),
+        pre = ac.createGain(),
+        ws = ac.createWaveShaper(),
+        c = ac.createBiquadFilter(),
+        ap = ac.createGain();
+      f.type = 'lowpass';
+      f.frequency.value = 2600;
+      f.Q.value = 2;
+      f.connect(pompe).connect(piste);
+      pre.gain.value = 5;
+      ws.curve = Float32Array.from({ length: 1025 }, (_, i) => Math.tanh((i / 512 - 1) * 3));
+      ws.oversample = '2x';
+      c.type = 'lowpass';
+      c.frequency.value = 3400;
+      ap.gain.value = m.gv || 0.13;
+      pre.connect(ws).connect(c).connect(ap).connect(piste);
+      const ampli = () => {
+        const a = ac.createGain(),
+          w = ac.createWaveShaper(),
+          l = ac.createBiquadFilter(),
+          v = ac.createGain();
+        a.gain.value = 4;
+        w.curve = ws.curve;
+        w.oversample = '2x';
+        l.type = 'lowpass';
+        l.frequency.value = 4200;
+        v.gain.value = 0.1;
+        a.connect(w).connect(l).connect(v);
+        v.connect(piste);
+        v.connect(re);
+        return a;
+      };
+      const echo = ac.createDelay(1),
+        re = ac.createGain(),
+        chant = ac.createGain();
+      echo.delayTime.value = q * 3;
+      re.gain.value = m.echo ?? 0.28;
+      chant.connect(piste);
+      chant.connect(re).connect(echo).connect(piste);
+      gr = { but: piste, pompe, f, pre, chant, solo: m.sat && ampli() };
+    }
+    const X = (p, s) => (p ? p[s % p.length] : '.');
+    while (next < ac.currentTime + 0.35) {
+      const s = step,
+        t = next,
+        pas = m.pas || 16,
+        c = m.acc[((s / pas) | 0) % m.acc.length],
+        mes = ((s / 16) | 0) % 16,
+        creux = m.creux && mes >= 8 && mes < 12;
+      if (!creux && X(m.k, s) === 'x') {
+        note(50, t, 0.17, 'sine', 0.5, piste, 24);
+        if (m.pompe) {
+          const g = gr.pompe.gain;
+          g.setValueAtTime(0.25, t);
+          g.linearRampToValueAtTime(1, t + q * 3);
+        }
+      }
+      if (!creux && X(m.s, s) === 'x') {
+        hit(t, 0.14, 0.32, 1700, piste);
+        note(55, t, 0.08, 'triangle', 0.16, piste, 43);
+      }
+      if (creux && mes === 11) hit(t, 0.06, 0.05 + (s % 16) * 0.012, 1700, piste);
+      if (X(m.h, s) !== '.') hit(t, X(m.h, s) === 'o' ? 0.12 : 0.035, 0.09, 8500, piste);
+      const b = X(m.b, s);
+      if (b !== '.' && !creux)
+        note(c[0] - 12 + { 0: 0, 3: c[1] - c[0], 5: 7, 8: 12 }[b], t, q * (m.bl || 1.6), m.bw || 'sawtooth', m.bv || 0.13, piste);
+      if (X(m.a, s) === 'x')
+        for (const n of c) for (const e of [-7, 7]) tenu(n + 12, t, q * (m.al || 1.5), 'sawtooth', m.av || 0.028, gr.f, e);
+      const g = X(m.g, s);
+      if (g !== '.') {
+        let l = 1;
+        while (g === 'o' && l < 8 && X(m.g, s + l) === '.') l++;
+        for (const n of [0, 7, 12])
+          tenu(c[0] - 12 + n + (c[0] < 52 ? 12 : 0), t, q * (g === 'o' ? l * 0.97 : 0.55), 'sawtooth', 0.1, gr.pre);
+      }
+      const n = m.mel[s % m.mel.length];
+      if (n) {
+        let l = 1;
+        while (l < 12 && !m.mel[(s + l) % m.mel.length]) l++;
+        const d = q * Math.min(l, m.lmax || 12) * 0.92;
+        tenu(n, t, d, m.w, m.v, m.sat ? gr.solo : gr.chant);
+        if (m.duo) tenu(n, t, d, m.w, m.v, m.sat ? gr.solo : gr.chant, 9);
+      }
+      next += q;
+      step++;
+    }
+  }
   function tick() {
     const m = M[cur];
     if (!m || !ac) return;
     if (m.trance) return trance(m);
+    if (m.acc) return groove(m);
     const e = 30 / m.bpm;
     if (next < ac.currentTime) next = ac.currentTime + 0.05;
     while (next < ac.currentTime + 0.35) {
