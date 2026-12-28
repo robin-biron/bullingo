@@ -47,7 +47,7 @@ jobs:
 
   guide:
     name: Guide suivi sur un Mac
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7

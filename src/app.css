@@ -743,3 +743,6 @@ textarea {
 .dots i.a {
   background: var(--ink);
 }
+.demo{border:2px dashed var(--line);border-radius:18px;padding:14px 16px;display:grid;gap:8px;overflow-wrap:anywhere}
+.demo h2,.demo p{margin:0}
+.demo a{color:inherit;font-weight:700;display:inline-block;padding:12px 0}

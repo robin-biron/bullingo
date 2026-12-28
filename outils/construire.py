@@ -68,7 +68,7 @@ def empreintes(t):
 def csp_web(t):
     return ("default-src 'none'; script-src 'self' https://apis.google.com " + empreintes(t) +
             "; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src blob: data:; "
-            "connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://upload.wikimedia.org https://identitytoolkit.googleapis.com "
+            "connect-src 'self' https://*.firebasedatabase.app https://*.firebaseio.com https://identitytoolkit.googleapis.com "
             "https://securetoken.googleapis.com; frame-src 'self'; base-uri 'none'; form-action 'none'")
 
 
@@ -122,7 +122,7 @@ def android(c, t):
     (a / 'config.js').write_text(f"window.FAMILLE={json.dumps(famille)};\nwindow.CLE={json.dumps(c['cle'] if famille else '')};\n")
     hotes = ' '.join(sorted({re.match(r'https://[^/]+', u)[0] for u in (c['site'], c['voix']) if u}))
     regle = ("default-src 'none'; script-src 'unsafe-inline' file:; style-src 'unsafe-inline' file:; font-src file: data:; img-src data:; "
-             "media-src blob: data:; connect-src https://*.firebasedatabase.app https://*.firebaseio.com https://upload.wikimedia.org "
+             "media-src blob: data:; connect-src https://*.firebasedatabase.app https://*.firebaseio.com "
              f"https://identitytoolkit.googleapis.com {hotes}; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'")
     t = t.replace('<script src="content.js">', '<script src="config.js"></script><script src="content.js">', 1)
     t = t.replace('<meta charset="utf-8">', f'<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{regle}">', 1)

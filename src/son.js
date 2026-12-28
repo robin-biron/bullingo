@@ -1,10 +1,9 @@
-// Sons, musiques d'ambiance et accent français. Tout est synthétisé, sauf les vrais enregistrements de Wikimedia Commons (licences libres).
+// Sons, musiques d'ambiance et accent français. Tout est synthétisé : aucun enregistrement.
 window.Son = (() => {
   let ac,
     out,
     mus,
     piste,
-    salle,
     timer,
     cur = 0,
     step = 0,
@@ -197,102 +196,11 @@ window.Son = (() => {
       bv: 0.24,
       dr: 2,
     },
-    // d'après l'esprit du Miserere mei, Deus d'Allegri (XVIIe siècle, domaine public) : chœur, plain-chant, puis voix soliste
-    {
-      nom: 'Miserere',
-      url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/Allegri_-_Miserere_Mei%2C_Deus_-_Ensamble_Esc%C3%A9nico_Vocal_%28audio%29.ogg/Allegri_-_Miserere_Mei%2C_Deus_-_Ensamble_Esc%C3%A9nico_Vocal_%28audio%29.ogg.mp3',
-      son: 0.3,
-      bpm: 58,
-      choeur: [
-        [4, [43, 58, 62, 67, 74]],
-        [2, [43, 58, 62, 67, 74]],
-        [2, [39, 58, 63, 67, 75]],
-        [4, [38, 57, 62, 66, 74]],
-        [3, [43, 58, 62, 67, 70]],
-        [3, [41, 57, 60, 65, 72]],
-        [4, [46, 58, 62, 65, 74]],
-        [2, [39, 55, 58, 63, 70]],
-        [2, [36, 55, 60, 63, 67]],
-        [4, [38, 57, 62, 66, 69]],
-        [5, [43, 55, 62, 67, 71]],
-        [1, [50, 62]],
-        [1, [50, 62]],
-        [1, [50, 62]],
-        [1.5, [51, 63]],
-        [1, [50, 62]],
-        [1, [48, 60]],
-        [2, [50, 62]],
-        [1, [46, 58]],
-        [1, [48, 60]],
-        [1, [46, 58]],
-        [1.5, [45, 57]],
-        [3.5, [43, 55]],
-        [
-          4,
-          [43, 58, 62, 67],
-          [
-            [74, 0, 2],
-            [79, 2, 2],
-          ],
-        ],
-        [
-          4,
-          [39, 58, 63, 67],
-          [
-            [79, 0, 3],
-            [82, 3, 1],
-          ],
-        ],
-        [
-          5,
-          [36, 60, 63, 67],
-          [
-            [84, 0, 3.5],
-            [82, 3.5, 0.75],
-            [81, 4.25, 0.75],
-          ],
-        ],
-        [
-          4,
-          [38, 57, 62, 66],
-          [
-            [81, 0, 1.5],
-            [79, 1.5, 1],
-            [78, 2.5, 1.5],
-          ],
-        ],
-        [6, [43, 55, 62, 67], [[79, 0, 5.5]]],
-      ],
-    },
-  ];
-  M.push(
-    {
-      nom: 'Rorate Caeli',
-      url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f8/Rorate_Caeli_~_Gregorian_Chant.ogg/Rorate_Caeli_~_Gregorian_Chant.ogg.mp3',
-      son: 0.55,
-      bpm: 58,
-      choeur: M[4].choeur,
-    },
-    {
-      nom: 'Piano',
-      url: 'https://upload.wikimedia.org/wikipedia/commons/transcoded/5/57/Relaxing-piano-music-351844.wav/Relaxing-piano-music-351844.wav.mp3',
-      son: 0.3,
-    },
-    // Korobeïniki, chanson populaire russe de 1861 (domaine public), l'air rendu célèbre par Tetris. Arrangement de Keskidi.
-    {
-      nom: 'Air de Tetris',
-      bpm: 144,
-      w: 'square',
-      v: 0.055,
-      mel: [
-        76, 0, 71, 72, 74, 0, 72, 71, 69, 0, 69, 72, 76, 0, 74, 72, 71, 0, 0, 72, 74, 0, 76, 0, 72, 0, 69, 0, 69, 0, 0, 0, 74, 0, 0, 77, 81,
-        0, 79, 77, 76, 0, 0, 72, 76, 0, 74, 72, 71, 0, 71, 72, 74, 0, 76, 0, 72, 0, 69, 0, 69, 0, 0, 0,
-      ],
-      bas: [40, 52, 40, 52, 45, 57, 45, 57, 40, 52, 44, 52, 45, 57, 45, 47, 38, 50, 38, 50, 36, 48, 36, 48, 40, 52, 44, 52, 45, 57, 45, 45],
-      bw: 'triangle',
-      bv: 0.22,
-      dr: 1,
-    },
+    // emplacements 4 à 7 : anciennes musiques retirées. Ne pas décaler les suivantes, les réglages des joueurs gardent le numéro.
+    null,
+    null,
+    null,
+    null,
     {
       nom: 'Trance',
       bpm: 136,
@@ -342,167 +250,7 @@ window.Son = (() => {
       bv: 0.11,
       dr: 2,
     },
-  );
-  /* vrais enregistrements : téléchargés une fois, gardés sur l'appareil (IndexedDB), chœur synthétisé en secours */
-  let el,
-    elI = 0,
-    fondu,
-    dire = () => {},
-    famille = () => '';
-  const panne = {};
-  const base = () =>
-    new Promise((ok, ko) => {
-      const q = indexedDB.open('bullingo-sons', 1);
-      q.onupgradeneeded = () => q.result.createObjectStore('s');
-      q.onsuccess = () => ok(q.result);
-      q.onerror = ko;
-    });
-  async function disque(m) {
-    let d;
-    try {
-      d = await base();
-      const b = await new Promise((ok, ko) => {
-        const q = d.transaction('s').objectStore('s').get(m.url);
-        q.onsuccess = () => ok(q.result);
-        q.onerror = ko;
-      });
-      if (b) return b;
-    } catch {}
-    dire('Chargement de la musique, une seule fois…');
-    let b;
-    if (m.url.startsWith('fam:')) {
-      const f = famille();
-      if (!f) throw 0;
-      const x = await fetch(f + '/sons/' + m.url.slice(4) + '.json');
-      if (!x.ok) throw 0;
-      const s = await x.json();
-      if (typeof s !== 'string') throw 0;
-      b = new Blob([Uint8Array.from(atob(s), (c) => c.charCodeAt(0))], { type: 'audio/mpeg' });
-    } else {
-      const x = await fetch(m.url);
-      if (!x.ok) throw 0;
-      b = await x.blob();
-    }
-    if (b.size < 1e4) throw 0;
-    try {
-      d.transaction('s', 'readwrite').objectStore('s').put(b, m.url);
-    } catch {}
-    return b;
-  }
-  function vers(a, v, fin) {
-    clearInterval(fondu);
-    fondu = setInterval(() => {
-      const n = a.volume + Math.sign(v - a.volume) * 0.03;
-      if (Math.abs(v - a.volume) <= 0.03) {
-        a.volume = v;
-        clearInterval(fondu);
-        fin && fin();
-      } else a.volume = Math.max(0, Math.min(1, n));
-    }, 50);
-  }
-  function taire(net) {
-    if (!el) return;
-    const a = el;
-    if (net) {
-      clearInterval(fondu);
-      a.pause();
-      a.volume = 0;
-    } else vers(a, 0, () => a.pause());
-  }
-  async function joue(i) {
-    try {
-      if (!el || elI !== i) {
-        taire(true);
-        el = null;
-        elI = i;
-        const b = await disque(M[i]);
-        if (elI !== i || el) return;
-        el = new Audio(URL.createObjectURL(b));
-        el.loop = true;
-        el.volume = 0;
-      }
-      if (cur !== i) return;
-      await el.play();
-      if (cur !== i) return taire(true);
-      vers(el, M[i].son);
-    } catch (e) {
-      if (elI === i && !el) elI = 0;
-      if (cur !== i) return;
-      cur = 0;
-      if (e?.name !== 'NotAllowedError') {
-        panne[i] = Date.now();
-        dire('Pas d’Internet : musique de secours en attendant');
-        music(true);
-      }
-    }
-  }
-  // voix chantée : deux timbres légèrement désaccordés, filtre « ah », léger vibrato, entrée et sortie douces
-  function voix(m, t, d, vol, bus) {
-    const g = ac.createGain(),
-      f = ac.createBiquadFilter(),
-      k = ac.createBiquadFilter(),
-      v = ac.createOscillator(),
-      vg = ac.createGain(),
-      fin = t + d + 0.9;
-    f.type = 'lowpass';
-    f.frequency.value = Math.min(2600, 700 + hz(m) * 1.3);
-    k.type = 'peaking';
-    k.frequency.value = 850;
-    k.Q.value = 1.1;
-    k.gain.value = 7;
-    v.frequency.value = 4.8;
-    vg.gain.value = 7;
-    v.connect(vg);
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(vol, t + Math.min(0.55, d * 0.45));
-    g.gain.setValueAtTime(vol, t + d - 0.05);
-    g.gain.linearRampToValueAtTime(0, t + d + 0.8);
-    for (const [w, c, a] of [
-      ['sawtooth', -6, 0.35],
-      ['triangle', 5, 0.8],
-    ]) {
-      const o = ac.createOscillator(),
-        x = ac.createGain();
-      o.type = w;
-      o.frequency.value = hz(m);
-      o.detune.value = c;
-      vg.connect(o.detune);
-      x.gain.value = a;
-      o.connect(x).connect(f);
-      o.start(t);
-      o.stop(fin);
-    }
-    f.connect(k).connect(g).connect(bus);
-    v.start(t);
-    v.stop(fin);
-  }
-  function eglise() {
-    // réverbération longue, calculée une seule fois
-    if (salle) return salle;
-    const n = (ac.sampleRate * 3) | 0,
-      b = ac.createBuffer(2, n, ac.sampleRate);
-    for (let c = 0; c < 2; c++) {
-      const a = b.getChannelData(c);
-      let y = 0;
-      for (let i = 0; i < n; i++) {
-        y += (Math.random() * 2 - 1 - y) * 0.35;
-        a[i] = y * (1 - i / n) ** 2.6;
-      }
-    }
-    return (salle = b);
-  }
-  function chant(m) {
-    const q = 60 / m.bpm;
-    if (next < ac.currentTime) next = ac.currentTime + 0.1;
-    while (next < ac.currentTime + 0.6) {
-      const [d, ac1, solo] = m.choeur[step % m.choeur.length];
-      const seul = ac1.length < 3;
-      ac1.forEach((n, i) => voix(n, next, d * q, seul ? 0.075 : i === 0 ? 0.06 : 0.04, piste));
-      (solo || []).forEach(([n, a, l]) => voix(n, next + a * q, l * q, 0.05, piste));
-      next += d * q;
-      step++;
-    }
-  }
+  ];
   // trance : grosse caisse à chaque temps, basse roulante, arpège filtré qui s'ouvre et se ferme, nappe
   let filtre;
   function trance(m) {
@@ -535,10 +283,8 @@ window.Son = (() => {
     }
   }
   function tick() {
-    let m = M[cur];
+    const m = M[cur];
     if (!m || !ac) return;
-    if (!m.mel && !m.choeur && !m.trance) m = M[1];
-    if (m.choeur) return chant(m);
     if (m.trance) return trance(m);
     const e = 30 / m.bpm;
     if (next < ac.currentTime) next = ac.currentTime + 0.05;
@@ -574,29 +320,15 @@ window.Son = (() => {
       mus.gain.cancelScheduledValues(ac.currentTime);
       mus.gain.setTargetAtTime(want ? 0.55 : 0, ac.currentTime, 0.12);
     }
-    const vrai = want && M[want].url && !(Date.now() - panne[want] < 60000);
-    if (el && !(vrai && elI === want)) taire();
     if (piste) {
       const x = piste;
       piste = null;
       x.gain.setTargetAtTime(0, ac.currentTime, 0.15);
       setTimeout(() => x.disconnect(), 900);
     }
-    if (vrai) {
-      cur = want;
-      joue(want);
-      return;
-    }
     if (want) {
       piste = ac.createGain();
       piste.connect(mus);
-      if (M[want].choeur) {
-        const c = ac.createConvolver(),
-          w = ac.createGain();
-        c.buffer = eglise();
-        w.gain.value = 0.9;
-        piste.connect(c).connect(w).connect(mus);
-      }
       step = 0;
       next = ac.currentTime + 0.15;
       timer = setInterval(tick, 110);
@@ -664,6 +396,7 @@ window.Son = (() => {
     titres: M.map((m) => m?.nom),
     set(o) {
       Object.assign(on, o);
+      if (on.mus && !M[on.mus]) on.mus = 1; // musique retirée : on joue la première
       if ('mus' in o && cur) {
         const c = cur;
         cur = -1;
@@ -671,14 +404,8 @@ window.Son = (() => {
       }
     },
     unlock: () => ctx(),
-    sur(f, g) {
-      dire = f;
-      famille = g;
-    },
-    prive: (i) => !!M[i]?.url?.startsWith('fam:'),
     pause() {
       music(false);
-      taire(true);
       ac?.suspend?.().catch(() => {});
     },
   };

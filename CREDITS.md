@@ -11,10 +11,7 @@ Le code, les cours, les dessins et les six animaux sont sous licence [MIT](LICEN
 | Voix suédoise | Piper NST, KBLab | données CC0 |
 | Voix turque | Piper Fahrettin, NabuCasa | données CC0 |
 | Voix italienne | Piper Paola | voir le jeu de données d'origine avant un usage commercial |
-| Miserere (Allegri) | Ensamble Escénico Vocal, Wikimedia Commons | CC BY 3.0 |
-| Rorate Caeli | Inritter, Wikimedia Commons | CC BY-SA 4.0 |
-| Piano | Relaxing piano, Wikimedia Commons | voir la page du fichier |
-| Air de Tetris | Korobeïniki, chanson russe de 1861, arrangement original | domaine public |
+| Musiques | composées et jouées par Keskidi | MIT |
 | Polices Fredoka et Figtree | Google Fonts | SIL OFL 1.1 |
 
 Keskidi est un projet personnel gratuit, sans lien avec Duolingo.
