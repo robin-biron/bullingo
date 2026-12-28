@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fabrique dist/Bullingo.apk sans Gradle, avec les outils du SDK Android.
+# Fabrique dist/Keskidi.apk sans Gradle, avec les outils du SDK Android.
 # NUMERO : numéro de version Android, toujours plus grand que le précédent.
 # CLE_ANDROID / CLE_ANDROID_MDP : fichier .p12 (alias « tablee ») et fichier du mot de passe. Sans eux, une clé d'essai est créée.
 set -euo pipefail
@@ -16,7 +16,7 @@ CLE=${CLE_ANDROID:-dist/cle/essai.p12}; MDP=${CLE_ANDROID_MDP:-dist/cle/essai.tx
 if [ ! -f "$CLE" ]; then
   [ -z "${CLE_ANDROID:-}" ] || { echo "Clé introuvable : $CLE" >&2; exit 1; }
   openssl rand -hex 16 > "$MDP"
-  keytool -genkeypair -storetype PKCS12 -keystore "$CLE" -alias tablee -keyalg RSA -keysize 3072 -validity 12000 -dname CN=Bullingo -storepass "$(cat "$MDP")" 2>/dev/null
+  keytool -genkeypair -storetype PKCS12 -keystore "$CLE" -alias tablee -keyalg RSA -keysize 3072 -validity 12000 -dname CN=Keskidi -storepass "$(cat "$MDP")" 2>/dev/null
 fi
 openssl pkcs12 -in "$CLE" -passin "file:$MDP" -nokeys 2>/dev/null | openssl x509 -pubkey -noout | grep -v -- ---- | tr -d '\n' > dist/android/assets/cle.txt
 SITE=$(python3 -c "import sys;sys.path.insert(0,'outils');import construire;print(construire.reglages()['site'])")
@@ -30,5 +30,5 @@ if [ -n "${RETIRER_PARAMETRES:-}" ]; then javac -cp "$D8" -d $O android/Strip.ja
 java -cp "$D8" com.android.tools.r8.D8 --release --lib "$ANDROID_JAR" --min-api 26 --output $O/dex $(find $O/cls -name '*.class')
 (cd $O/dex && zip -q ../u.apk classes.dex)
 javac -cp "$APKSIG" -d $O android/Sign.java
-java -cp "$O:$APKSIG" Sign $O/u.apk dist/Bullingo.apk "$CLE" "$(cat "$MDP")"
+java -cp "$O:$APKSIG" Sign $O/u.apk dist/Keskidi.apk "$CLE" "$(cat "$MDP")"
 python3 outils/paquet.py "$NUMERO" "$CLE" "$MDP"

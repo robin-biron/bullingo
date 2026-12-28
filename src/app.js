@@ -324,6 +324,7 @@
           L: okL(c.L) ? c.L : null,
         }
       : undefined;
+  /*@ANIMAUX@*/
   const clean = (p) => {
     if (p.del) return { del: 1, rev: Math.min(num(p.rev), 4e12) };
     for (const k of ['g', 's', 'streak', 'col', 'rev']) p[k] = num(p[k]);
@@ -359,11 +360,13 @@
     if (p.cours) p.cours = okC(p.cours);
     p.col = Math.abs(p.col | 0) % 6;
     if (p.start && typeof p.start !== 'object') p.start = {};
-    const { v, name, langs, col, rev, streak, last, miss, en, cours } = p;
+    if (!Object.hasOwn(ANI, p.ani)) delete p.ani;
+    const { v, name, langs, ani, col, rev, streak, last, miss, en, cours } = p;
     return {
       v,
       name,
       langs,
+      ani,
       col,
       rev,
       streak,
@@ -444,6 +447,7 @@
     x.pass = { ...o.pass, ...x.pass };
     if ((o.compte?.t || 0) > (x.compte?.t || 0)) x.compte = o.compte;
     if ((o.cours?.t || 0) > (x.cours?.t || 0)) x.cours = o.cours;
+    if (!x.ani && o.ani) x.ani = o.ani; // un appareil pas encore à jour ne connaît pas les animaux
     x.g = Math.max(x.g || 0, o.g || 0);
     x.s = Math.max(x.s || 0, o.s || 0);
     x.log = x.log || {};
@@ -529,6 +533,7 @@
    Format : v1.base64(iv 12 octets + gzip chiffré + sceau). Le nom du profil est scellé avec : impossible d'échanger deux profils. */
   let KEY = store.get('cle') ?? ((store.get('fam') ?? window.FAMILLE) === window.FAMILLE ? window.CLE : '') ?? '',
     bad_ = false;
+  /* ne pas changer : les profils déjà enregistrés sont chiffrés avec ce mot */
   const AAD = (id) => 'bullingo|' + id,
     E8 = new TextEncoder(),
     u8 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)),
@@ -813,7 +818,7 @@
       : netS === 'cle'
         ? KEY
           ? 'Ce lien familial ne correspond pas à la base. Demande à ' + CONTACT + ' de te renvoyer le lien complet.'
-          : 'Installe la nouvelle version de Bullingo que ' +
+          : 'Installe la nouvelle version de Keskidi que ' +
             CONTACT +
             ' t’a envoyée : elle contient la clé qui protège la famille. Tes leçons restent sur cet appareil et reviendront toutes seules.'
         : netS === 'ok'
@@ -888,9 +893,9 @@
       () => toast('Connexion à la famille interrompue'),
     );
   }
-  const pack = () => 'BULLINGO1:' + btoa(unescape(encodeURIComponent(JSON.stringify({ id: S.me, p: me() }))));
+  const pack = () => 'KESKIDI1:' + btoa(unescape(encodeURIComponent(JSON.stringify({ id: S.me, p: me() }))));
   const unpack = (s) => {
-    const m = s.match(/(?:TABLEE|BULLINGO)1:([A-Za-z0-9+/=\s]+)/);
+    const m = s.match(/(?:TABLEE|BULLINGO|KESKIDI)1:([A-Za-z0-9+/=\s]+)/);
     const d = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s/g, '')))));
     if (!okP(d.p) || !IDOK.test(d.id)) throw 0;
     return d;
@@ -1304,90 +1309,6 @@
       f = st === 'lock' ? '#f1e9ef' : '#fff';
     return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="${d}" transform="translate(3 4)" fill="#0004"/><path d="${d}" fill="${f}" stroke="${st === 'now' ? '#ffc02e' : f}" stroke-width="6" stroke-linejoin="round"/>${st === 'done' ? `<path d="M31 46l13 13 25-28" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>` : `<g fill="none" stroke="${st === 'now' ? col : '#9b8798'}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">${SIGN[sk]}</g>`}</svg>`;
   };
-  const HAT = {
-    en: '<ellipse cx="102" cy="27" rx="46" ry="8" fill="#2a1730"/><path d="M72 26c0-30 60-30 60 0z" fill="#3d2347"/><path d="M72 25q30 9 60 0v-7q-30 8-60 0z" fill="#ffc02e"/>',
-    sv: '<path d="M62 32c0-38 80-38 80 0z" fill="#1f5fae"/><path d="M58 24h88v14q-44 10-88 0z" fill="#ffd766"/><path d="M58 34q44 10 88 0v4q-44 10-88 0z" fill="#d8930a"/><circle cx="102" cy="0" r="12" fill="#fff"/>',
-    it: '<ellipse cx="102" cy="28" rx="56" ry="9" fill="#e8b85a"/><path d="M74 27V9q28-8 56 0v18z" fill="#f4d083"/><path d="M74 26v-9q28 7 56 0v9q-28 7-56 0z" fill="#1b7a4b"/>',
-    tr: '<path d="M102 30V8" stroke="#1b7a4b" stroke-width="6"/><path d="M102 24q18-2 20-16-18 0-20 16" fill="#1b7a4b"/><path d="M86-12l9 8 7-13 7 13 9-8c5 26-4 30-16 30s-21-4-16-30z" fill="#f2712b"/><path d="M95-4l7-13 7 13c2 14-2 20-7 22-5-2-9-8-7-22z" fill="#ffa24d"/>',
-    th: '<path d="M40 36Q70 24 102-20q32 44 62 56-62 16-124 0z" fill="#e9bf6b"/><path d="M40 36Q70 24 102-20q-14 40-20 63-24-2-42-7z" fill="#d9a548"/><path d="M58 28q44 12 88 0M76 12q26 8 52 0" fill="none" stroke="#a9762a" stroke-width="3"/>',
-    de: '<path d="M34 34Q102 14 170 34Q160 48 102 46Q44 48 34 34z" fill="#3f7a4a"/><path d="M62 32Q64-6 92-8q10 8 20 0 28 2 30 40-40-8-80 0z" fill="#4c8f58"/><path d="M62 24q40-8 80 0v9q-40-8-80 0z" fill="#7a3f22"/><path d="M136 24Q140-14 162-26q6 26-20 52z" fill="#f4efe6"/><path d="M139 24q6-28 20-44" fill="none" stroke="#c2264b" stroke-width="2.5"/>',
-  };
-
-  const RGB = [
-    ['#dd7d3c', '#b95c23', '#7a3a13'],
-    ['#efc983', '#d3a052', '#8a6127'],
-    ['#92593a', '#6d3f27', '#432415'],
-    ['#575060', '#3b3542', '#1f1a24'],
-    ['#c4523c', '#993927', '#5f2015'],
-    ['#d8d2d8', '#aea6b0', '#6e6572'],
-  ];
-  /* tête : mêmes tracés pour la mascotte et pour l'icône. e = ellipse [cx,cy,rx,ry], p = tracé */
-  const TETE = (k, sad) => {
-    const [a, b, c] = RGB[(k | 0) % 6],
-      L = [];
-    const p = (f, d) => L.push([f, d]),
-      e = (f, x, y, r, s) => L.push([f, `M${x - r} ${y}a${r} ${s} 0 1 0 ${2 * r} 0a${r} ${s} 0 1 0 ${-2 * r} 0z`]);
-    // cornes de bébé
-    p('#f3e2c0', 'M62 46C44 48 30 38 27 17c-.5-5 5-6 7-2 6 12 17 16 32 15z');
-    p('#f3e2c0', 'M142 46c18 2 32-8 35-29 .5-5-5-6-7-2-6 12-17 16-32 15z');
-    p('#c9a878', 'M27 17c-.5-5 5-6 7-2 2 4 4 7 7 9l-9 6c-3-4-4-8-5-13z');
-    p('#c9a878', 'M177 17c.5-5-5-6-7-2-2 4-4 7-7 9l9 6c3-4 4-8 5-13z');
-    // oreilles touffues
-    const y = sad ? 14 : 0;
-    p(b, `M52 58C34 ${46 + y} 14 ${48 + y} 4 ${62 + y}l9 2-8 9 11 0-5 9 12-3c10 6 24 2 33-9z`);
-    p(b, `M152 58c18 ${-12 + y} 38 ${-10 + y} 48 ${4 + y}l-9 2 8 9-11 0 5 9-12-3c-10 6-24 2-33-9z`);
-    p('#f2a5a0', `M50 64C38 ${58 + y} 26 ${58 + y} 18 ${66 + y}c10 7 22 7 33 2z`);
-    p('#f2a5a0', `M154 64c12 ${-6 + y} 24 ${-6 + y} 32 ${2 + y}-10 7-22 7-33 2z`);
-    // visage ébouriffé
-    p(
-      a,
-      'M102 22c34 0 56 20 57 50l7 8-8 4 5 11-10 1 1 12-11-2-4 11-9-5C124 122 114 126 102 126s-22-4-28-14l-9 5-4-11-11 2 1-12-10-1 5-11-8-4 7-8c1-30 23-50 57-50z',
-    );
-    p(b, 'M159 72l7 8-8 4 5 11-10 1 1 12-11-2-4 11-9-5c-6 10-16 14-28 14 26-10 44-26 44-62 0-14-4-24-9-32 14 9 21 22 22 40z');
-    // museau
-    e('#f7cdb9', 102, 112, 37, 25);
-    p('#eab09c', 'M139 112c0 14-17 25-37 25s-35-10-37-22c8 9 21 14 37 14 17 0 31-6 37-17z');
-    e('#8d4a48', 87, 103, 5, 6.5);
-    e('#8d4a48', 117, 103, 5, 6.5);
-    // yeux
-    for (const x of [70, 134]) {
-      e('#2b1712', x, 86, 12.5, 14);
-      e('#fff', x + (sad ? -3 : 4), sad ? 84 : 81, 4.8, 5.2);
-      e('#fff', x - 4, sad ? 93 : 92, 2.4, 2.4);
-    }
-    e('#f58f7f', 51, 104, 8.5, 5);
-    e('#f58f7f', 153, 104, 8.5, 5);
-    // bouche
-    if (sad) p('#5a2320', 'M88 127c5-8 23-8 28 0l-4 2c-4-5-16-5-20 0z');
-    else {
-      p('#5a2320', 'M83 114c9 5 29 5 38 0 1 15-8 22-19 22s-20-7-19-22z');
-      p('#f58f7f', 'M91 128c5-6 17-6 22 0-3 5-7 8-11 8s-8-3-11-8z');
-    }
-    // frange : longues mèches souples, moitié gauche puis son miroir
-    const mi = (d) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => +(204 - x).toFixed(1) + ' ' + y),
-      dy = (d, n) => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => x + ' ' + +(+y + n).toFixed(1));
-    const G = 'M104 6C70 0 42 22 34 72Q45 72 51 60Q50 70 54 77Q62 68 65 54Q67 62 73 66Q79 58 81 48Q85 57 92 61Q103 50 106 38Z';
-    p(b, dy(G, 5));
-    p(b, mi(dy(G, 5)));
-    p(a, G);
-    p(a, mi(G));
-    p(b, 'M100 12Q86 40 92 60Q96 74 105 82Q108 72 112 64Q120 42 108 12Z');
-    p(a, 'M101 8Q89 36 95 56Q98 69 105 76Q106 67 109 60Q116 38 107 8Z');
-    p(a, 'M84 14Q88 0 101 -6Q99 2 105 4Q112 -6 123 -5Q117 3 120 14Z');
-    const R = 'M70 22Q52 36 47 58Q58 40 74 26ZM88 18Q72 36 70 50Q80 36 92 20Z';
-    p('#ffffff3d', R);
-    p('#ffffff3d', mi(R));
-    p('#ffffff3d', 'M102 18Q96 36 100 54Q104 36 106 18Z');
-    return L;
-  };
-  const BULLI = (l, sad, k = 0) => {
-    const [a, b, c] = RGB[(k | 0) % 6],
-      T = TETE(k, sad)
-        .map(([f, d]) => `<path fill="${f}" d="${d}"/>`)
-        .join('');
-    return `<svg viewBox="0 -22 204 212" aria-hidden="true"><ellipse cx="102" cy="183" rx="56" ry="6" fill="#00000026"/><path d="M146 146q26-4 22-30" fill="none" stroke="${b}" stroke-width="7" stroke-linecap="round"/><path d="M160 122l2-20 7 7 8-6 1 14-8 10z" fill="${c}"/><path d="M66 150h20v30H64zM118 150h20l2 30h-22z" fill="${b}"/><path d="M63 173h24v5q0 5-5 5H68q-5 0-5-5zM117 173h24v5q0 5-5 5h-14q-5 0-5-5z" fill="#3a2320"/><path d="M58 122h88q10 26 0 40l-7-5-6 9-8-7-7 9-8-8-8 9-8-9-8 8-7-9-8 7-6-9-7 5q-10-14 0-40z" fill="${a}"/><path d="M146 122q10 26 0 40l-7-5-6 9-8-7-7 9-8-8q24-14 24-38z" fill="${b}"/>${T}${HAT[l] ? `<g transform="${l === 'tr' ? 'translate(10 4) rotate(9 102 20)' : 'translate(0 -9)'}">${HAT[l]}</g>` : ''}</svg>`;
-  };
-
   const CH = [
     ['#9a6233', '#7a4a22', '#c9c3cc'],
     ['#aeb6c4', '#838da0', '#f3f5f9'],
@@ -1412,13 +1333,13 @@
       '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 26a12 11 0 0124 0z" fill="#fff"/><path d="M29 24c1-7 8-7 8-2s-4 5-9 5M10 26v5M25 26v5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>',
     MIC =
       '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="14" y="4" width="12" height="20" rx="6" fill="#fff"/><path d="M8 19a12 12 0 0024 0M20 31v6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>';
-  const av = (p) => `<span class="av">${BULLI('', 0, p.col)}</span>`;
+  const av = (p) => `<span class="av">${BETE(p)}</span>`;
   const btn = (a, t, c = '', v = '', d = '') => `<button type="button" class="b ${c}" data-a="${a}" data-v="${esc(v)}" ${d}>${t}</button>`;
 
   /* --- écrans --- */
   const tcol = (c, u) => PAL[(PAL.indexOf(c.color) + u) % 6];
   const head = (p) =>
-    `<div class="page" style="--c:${S.l ? course(cur(S.l)).color : '#c2264b'}"><div class="top"><div class="w"><button class="m" data-a="go" data-v="edit" aria-label="Mon profil">${BULLI(S.l || p.langs[0], 0, p.col)}<span>Bullingo</span></button><span class="chip" aria-label="Série de ${streak(p)} jours">${FL}${streak(p)}</span><button class="chip" data-a="sheet" data-v="nrj" aria-label="Énergie ${energy(p)} sur ${EN}">${BO}${energy(p)}/${EN}</button><button class="chip" data-a="go" data-v="rank" aria-label="${coins(p)} pièces">${PC}${coins(p)}</button><button class="chip" data-a="sheet" data-v="snd" aria-label="Sons et musique">${NOTE}</button></div></div>`;
+    `<div class="page" style="--c:${S.l ? course(cur(S.l)).color : '#c2264b'}"><div class="top"><div class="w"><button class="m" data-a="go" data-v="edit" aria-label="Mon profil">${BETE(p, S.l || p.langs[0])}<span>Keskidi</span></button><span class="chip" aria-label="Série de ${streak(p)} jours">${FL}${streak(p)}</span><button class="chip" data-a="sheet" data-v="nrj" aria-label="Énergie ${energy(p)} sur ${EN}">${BO}${energy(p)}/${EN}</button><button class="chip" data-a="go" data-v="rank" aria-label="${coins(p)} pièces">${PC}${coins(p)}</button><button class="chip" data-a="sheet" data-v="snd" aria-label="Sons et musique">${NOTE}</button></div></div>`;
   const nav = (v) =>
     `<div class="grow"></div><nav class="nav"><div class="w">${[
       ['path', 'Leçons'],
@@ -1454,22 +1375,22 @@
   const V = {
     mdp() {
       const p = P[S.k];
-      return `<div class="page"><div class="top"><div class="w"><button class="x" data-a="who" aria-label="Retour" style="color:inherit">‹</button><h1 style="padding:8px">Profil de ${esc(p.name)}</h1></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><div style="width:150px;margin:auto">${BULLI('', 0, p.col)}</div><p>Ce profil est protégé. Écris le mot de passe Bullingo de ${esc(p.name)} pour l’ouvrir ici.</p>${gOk() ? bG('Continuer avec Google') + '<div class="ou">ou</div>' : ''}<input type="password" id="pw" autocomplete="off" placeholder="Mot de passe Bullingo" aria-label="Mot de passe Bullingo" enterkeyhint="go"><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('ouvrir', 'Ouvrir le profil', 'gr', '', 'id="wn"')}<button class="lk" data-a="oubli">Mot de passe oublié</button></div></div>`;
+      return `<div class="page"><div class="top"><div class="w"><button class="x" data-a="who" aria-label="Retour" style="color:inherit">‹</button><h1 style="padding:8px">Profil de ${esc(p.name)}</h1></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><div style="width:150px;margin:auto">${BETE(p)}</div><p>Ce profil est protégé. Écris le mot de passe Keskidi de ${esc(p.name)} pour l’ouvrir ici.</p>${gOk() ? bG('Continuer avec Google') + '<div class="ou">ou</div>' : ''}<input type="password" id="pw" autocomplete="off" placeholder="Mot de passe Keskidi" aria-label="Mot de passe Keskidi" enterkeyhint="go"><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('ouvrir', 'Ouvrir le profil', 'gr', '', 'id="wn"')}<button class="lk" data-a="oubli">Mot de passe oublié</button></div></div>`;
     },
     compte() {
       const p = me(),
         c = p.compte;
-      return `<div class="page"><div class="top"><div class="w"><button class="x" data-a="go" data-v="${c ? 'edit' : 'path'}" aria-label="Retour" style="color:inherit">‹</button><h1 style="padding:8px">${c ? 'Mon mot de passe' : 'Protège ton profil'}</h1></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px">${c ? `<p>Ton profil est protégé avec ${c.g ? 'ton compte Google' : 'l’adresse'} <b>${esc(c.mail)}</b>.</p>${btn('oubli', 'Changer mon mot de passe par email', 'y')}<h2>Changer d’adresse</h2>` : '<p>Le mot de passe sera demandé seulement si quelqu’un veut ouvrir ton profil depuis un autre profil ou un autre appareil. Toi, tu continues à jouer sans rien taper.</p>'}${gOk() ? bG('Continuer avec Google') + '<div class="ou">ou avec un mot de passe</div>' : ''}<label for="ml" class="mut">Ton adresse email, pour retrouver ton mot de passe si tu l’oublies</label><input type="email" id="ml" autocomplete="email" autocapitalize="none" placeholder="prenom@exemple.com"><label for="pw" class="mut">Invente un mot de passe pour Bullingo, au moins 6 caractères. Ne mets pas celui de ta boîte mail ou de Google.</label><input type="password" id="pw" autocomplete="new-password" placeholder="Mot de passe Bullingo"><button type="button" class="lk" data-a="voir">Afficher le mot de passe</button><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('proteger', 'Enregistrer', 'gr', '', 'id="wn"')}<p class="mut">L’adresse et le mot de passe sont gardés par Google Firebase. La famille ne voit pas ton mot de passe.</p></div></div>`;
+      return `<div class="page"><div class="top"><div class="w"><button class="x" data-a="go" data-v="${c ? 'edit' : 'path'}" aria-label="Retour" style="color:inherit">‹</button><h1 style="padding:8px">${c ? 'Mon mot de passe' : 'Protège ton profil'}</h1></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px">${c ? `<p>Ton profil est protégé avec ${c.g ? 'ton compte Google' : 'l’adresse'} <b>${esc(c.mail)}</b>.</p>${btn('oubli', 'Changer mon mot de passe par email', 'y')}<h2>Changer d’adresse</h2>` : '<p>Le mot de passe sera demandé seulement si quelqu’un veut ouvrir ton profil depuis un autre profil ou un autre appareil. Toi, tu continues à jouer sans rien taper.</p>'}${gOk() ? bG('Continuer avec Google') + '<div class="ou">ou avec un mot de passe</div>' : ''}<label for="ml" class="mut">Ton adresse email, pour retrouver ton mot de passe si tu l’oublies</label><input type="email" id="ml" autocomplete="email" autocapitalize="none" placeholder="prenom@exemple.com"><label for="pw" class="mut">Invente un mot de passe pour Keskidi, au moins 6 caractères. Ne mets pas celui de ta boîte mail ou de Google.</label><input type="password" id="pw" autocomplete="new-password" placeholder="Mot de passe Keskidi"><button type="button" class="lk" data-a="voir">Afficher le mot de passe</button><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('proteger', 'Enregistrer', 'gr', '', 'id="wn"')}<p class="mut">L’adresse et le mot de passe sont gardés par Google Firebase. La famille ne voit pas ton mot de passe.</p></div></div>`;
     },
     appg() {
-      return `<div class="page"><div class="hero"><div class="w"><div class="moo">${BULLI()}</div><h1>Bullingo</h1><p>Connexion Google pour l’application Android.</p></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><p>Choisis ton compte Google. Bullingo reçoit seulement ton adresse email, puis te ramène dans l’application.</p><button class="b goo" id="gog" data-a="appG">${GO}<span>Continuer avec Google</span></button><a class="b gr" id="ret" hidden style="text-align:center;text-decoration:none">Revenir dans Bullingo</a><p id="er" role="alert" style="font-weight:600;margin:0"></p></div></div>`;
+      return `<div class="page"><div class="hero"><div class="w"><div class="moo">${BETE()}</div><h1>Keskidi</h1><p>Connexion Google pour l’application Android.</p></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><p>Choisis ton compte Google. Keskidi reçoit seulement ton adresse email, puis te ramène dans l’application.</p><button class="b goo" id="gog" data-a="appG">${GO}<span>Continuer avec Google</span></button><a class="b gr" id="ret" hidden style="text-align:center;text-decoration:none">Revenir dans Keskidi</a><p id="er" role="alert" style="font-weight:600;margin:0"></p></div></div>`;
     },
     porte() {
-      return `<div class="page"><div class="hero"><div class="w"><button class="moo" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BULLI()}</button><h1>Bullingo</h1><p>Le jeu de langues à partager en famille.</p></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><h2>Il te faut un lien familial</h2><p>Demande-le à ${esc(CONTACT)}, puis ouvre-le ou colle-le ici.</p><input type="text" id="fam" autocomplete="off" placeholder="${SITE}/#…" aria-label="Lien familial"><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('join', 'Entrer', 'gr')}<p class="mut">Bullingo est un jeu gratuit et privé. Il ne demande jamais de paiement ni de mot de passe d’un autre site.</p></div></div>`;
+      return `<div class="page"><div class="hero"><div class="w"><button class="moo" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BETE()}</button><h1>Keskidi</h1><p>Le jeu de langues à partager en famille.</p></div></div><div class="w sp" style="width:100%;padding-block:20px;max-width:560px"><h2>Il te faut un lien familial</h2><p>Demande-le à ${esc(CONTACT)}, puis ouvre-le ou colle-le ici.</p><input type="text" id="fam" autocomplete="off" placeholder="${SITE}/#…" aria-label="Lien familial"><p id="er" role="alert" style="color:var(--ko);font-weight:600;margin:0"></p>${btn('join', 'Entrer', 'gr')}<p class="mut">Keskidi est un jeu gratuit et privé. Il ne demande jamais de paiement ni de mot de passe d’un autre site.</p></div></div>`;
     },
     who() {
       const l = alive();
-      return `<div class="page"><div class="hero"><div class="w"><button class="moo" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BULLI()}</button><h1>Bullingo</h1><p>Apprends une langue en jouant, avec toute la famille.</p></div></div><div class="w sp" style="width:100%;padding-block:20px">${btn('new', l.length ? 'Je suis nouveau : créer mon profil' : 'C’est parti ! Je crée mon profil', 'gr', '', 'style="min-height:66px;font-size:21px"')}${bG('Continuer avec Google')}${l.length ? `<h2 style="margin-top:8px">J’ai déjà un profil</h2><div>${l.map(([id, p]) => `<button class="row" data-a="pick" data-v="${esc(id)}">${av(p)}<b>${esc(p.name)}</b><span class="k">${coins(p)}</span>${PC}</button>`).join('')}</div>` : ''}<button class="lk" data-a="go" data-v="sav">Restaurer une sauvegarde</button></div></div>`;
+      return `<div class="page"><div class="hero"><div class="w"><button class="moo" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BETE()}</button><h1>Keskidi</h1><p>Apprends une langue en jouant, avec toute la famille.</p></div></div><div class="w sp" style="width:100%;padding-block:20px">${btn('new', l.length ? 'Je suis nouveau : créer mon profil' : 'C’est parti ! Je crée mon profil', 'gr', '', 'style="min-height:66px;font-size:21px"')}${bG('Continuer avec Google')}${l.length ? `<h2 style="margin-top:8px">J’ai déjà un profil</h2><div>${l.map(([id, p]) => `<button class="row" data-a="pick" data-v="${esc(id)}">${av(p)}<b>${esc(p.name)}</b><span class="k">${coins(p)}</span>${PC}</button>`).join('')}</div>` : ''}<button class="lk" data-a="go" data-v="sav">Restaurer une sauvegarde</button></div></div>`;
     },
     new() {
       const w = W(),
@@ -1477,12 +1398,24 @@
         l = w.langs[w.step - 2];
       let h = '';
       if (w.step === 0)
-        h = `<h1>Comment tu t’appelles ?</h1><input type="text" id="nm" maxlength="24" autocomplete="off" placeholder="Ton prénom" value="${esc(w.name)}"><h2>Choisis ton Bulli</h2><div class="g2" style="grid-template-columns:repeat(3,minmax(0,1fr))">${RGB.map((_, i) => `<button type="button" class="o" data-a="wcol" data-v="${i}" aria-pressed="${w.col === i}" aria-label="Couleur ${i + 1}">${BULLI('', 0, i)}</button>`).join('')}</div>`;
+        h = `<h1>Comment tu t’appelles ?</h1><input type="text" id="nm" maxlength="24" autocomplete="off" placeholder="Ton prénom" value="${esc(w.name)}"><h2>Choisis ton animal</h2><div class="g2 g3">${Object.entries(
+          ANI,
+        )
+          .map(
+            ([k, x]) =>
+              `<button type="button" class="o" data-a="wani" data-v="${k}" data-s="${x.son}" aria-pressed="${w.ani === k}">${BETE({ ani: k, col: w.col })}<small>${x.nom}</small></button>`,
+          )
+          .join('')}</div><h2>Et sa couleur</h2><div class="pal">${ami(w)
+          .col.map(
+            ([a, b], i) =>
+              `<button type="button" data-a="wcol" data-v="${i}" aria-pressed="${w.col === i}" aria-label="Couleur ${i + 1}" style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></button>`,
+          )
+          .join('')}</div>`;
       else if (w.step === 1)
         h = `<h1>Quelle langue veux-tu apprendre ?</h1><p class="mut">Tu peux en choisir plusieurs.</p><div class="g2">${Object.keys(LA)
           .map(
             (k) =>
-              `<button type="button" class="o" data-a="wlang" data-v="${k}" aria-pressed="${w.langs.includes(k)}">${BULLI(k, 0, w.col)}<span class="k" style="font-size:20px">${LA[k]}</span></button>`,
+              `<button type="button" class="o" data-a="wlang" data-v="${k}" aria-pressed="${w.langs.includes(k)}">${BETE(w, k)}<span class="k" style="font-size:20px">${LA[k]}</span></button>`,
           )
           .join('')}</div>`;
       else
@@ -1493,7 +1426,7 @@
           )
           .join(
             '',
-          )}<label for="sc" class="mut">Tu as un score Duolingo ? Écris-le, Bullingo choisit pour toi.</label><input type="number" inputmode="numeric" min="0" max="160" id="sc" placeholder="Score, par exemple 45">`;
+          )}<label for="sc" class="mut">Tu as un score sur 160 dans une autre application ? Écris-le, Keskidi choisit pour toi.</label><input type="number" inputmode="numeric" min="0" max="160" id="sc" placeholder="Score, par exemple 45">`;
       const ok = w.step === 0 ? w.name.trim() : w.step === 1 ? w.langs.length : w.start[l];
       return `<div class="les"><div class="w lt"><button class="x" data-a="wback" aria-label="Retour">‹</button><div class="dots" style="flex:1">${Array.from({ length: Math.max(3, n) }, (_, i) => `<i class="${i <= w.step ? 'a' : ''}"></i>`).join('')}</div><span style="width:46px"></span></div><div class="mid"><div class="w sp">${h}</div></div><div class="ft"><div class="w">${btn('wnext', w.step >= n - 1 && w.step > 1 ? 'Commencer !' : 'Continuer', 'gr', '', `id="wn" ${ok ? '' : 'disabled'}`)}</div></div></div>`;
     },
@@ -1569,7 +1502,7 @@
       const p = me();
       return (
         head(p) +
-        `<div class="w sp grow" style="padding-block:18px;width:100%"><div style="display:flex;align-items:center;gap:14px"><button class="moo" style="width:110px;flex:none" data-a="nop" data-s="meuh" aria-label="Bulli dit meuh">${BULLI(S.l || p.langs[0], 0, p.col)}</button><div><h1>${esc(p.name)}</h1><p>${pl(coins(p), 'pièce')}, série de ${pl(streak(p), 'jour')}</p></div></div>${p.langs
+        `<div class="w sp grow" style="padding-block:18px;width:100%"><div style="display:flex;align-items:center;gap:14px"><button class="moo" style="width:110px;flex:none" data-a="nop" data-s="${ami(p).son}" aria-label="${ami(p).dit}">${BETE(p, S.l || p.langs[0])}</button><div style="min-width:0"><h1>${esc(p.name)}</h1><p>${pl(coins(p), 'pièce')}, série de ${pl(streak(p), 'jour')}</p></div></div>${p.langs
           .map(
             (l) =>
               `<div class="sp" style="border-top:2px solid var(--line);padding-top:12px"><h2>${LA[l]}, niveau ${course(cur(l)).from}</h2>${skills(
@@ -1583,7 +1516,7 @@
           )
           .join(
             '',
-          )}${btn('modif', 'Changer mon prénom ou mes langues', 'y')}${FAM ? btn('protege', p.compte ? 'Mon mot de passe' : 'Protéger mon profil', p.compte ? 'g' : 'y') : ''}${btn('sheet', 'Sons et musique', 'g', 'snd')}${btn('go', 'Sauvegarde et famille', 'g', 'sav')}${btn('who', 'Changer de joueur', 'g')}<button class="lk" data-a="del">${delAsk ? 'Confirmer : supprimer ce profil et sa progression' : 'Supprimer ce profil'}</button><p class="mut" style="text-align:center">Bullingo ${VERSION}</p></div>` +
+          )}${btn('modif', 'Changer mon prénom ou mes langues', 'y')}${FAM ? btn('protege', p.compte ? 'Mon mot de passe' : 'Protéger mon profil', p.compte ? 'g' : 'y') : ''}${btn('sheet', 'Sons et musique', 'g', 'snd')}${btn('go', 'Sauvegarde et famille', 'g', 'sav')}${btn('who', 'Changer de joueur', 'g')}<button class="lk" data-a="del">${delAsk ? 'Confirmer : supprimer ce profil et sa progression' : 'Supprimer ce profil'}</button><p class="mut" style="text-align:center">Keskidi ${VERSION}</p></div>` +
         nav('edit')
       );
     },
@@ -1592,14 +1525,14 @@
       return `<div class="page"><div class="top"><div class="w"><h1 style="padding:8px">Sauvegarde et famille</h1></div></div><div class="w sp" style="width:100%;padding-block:20px"><p>Chaque réponse est enregistrée aussitôt sur ${AN ? 'ce téléphone' : 'cet appareil'}.</p><p id="net"><b>${netTxt()}</b></p>
 ${AN || PC_ || WEB ? `<h2>Base familiale</h2>${FAM ? `<p>Ce lien donne accès à toute la progression. Gardez-le en famille.</p>${btn('invite', 'Partager le lien familial')}<button class="lk" data-a="leave">Quitter la base familiale</button>` : `<p>Colle le lien familial reçu.</p><input type="text" id="fam" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="https://…">${btn('join', 'Connecter')}`}` : ''}
 ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour retrouver ${esc(p.name)} sur un autre téléphone.</p>${AN ? btn('export', 'Envoyer ma sauvegarde', 'g') : `<textarea id="out" readonly aria-label="Texte de sauvegarde">${pack()}</textarea>${btn('copy', 'Copier ma sauvegarde', 'g')}`}` : ''}
-<h2>Restaurer</h2><textarea id="imp" aria-label="Texte de sauvegarde à restaurer" placeholder="Colle le texte qui commence par BULLINGO1:"></textarea>${btn('import', 'Restaurer', 'g')}<p id="er" role="alert" style="color:var(--ko);font-weight:600"></p>${btn('go', 'Terminé', '', p ? 'edit' : 'who')}</div></div>`;
+<h2>Restaurer</h2><textarea id="imp" aria-label="Texte de sauvegarde à restaurer" placeholder="Colle le texte qui commence par KESKIDI1:"></textarea>${btn('import', 'Restaurer', 'g')}<p id="er" role="alert" style="color:var(--ko);font-weight:600"></p>${btn('go', 'Terminé', '', p ? 'edit' : 'who')}</div></div>`;
     },
     end() {
       const nx = E.exam && !E.lost && blocks(lg(E.c))[idx(E.c) + 1],
         p = me(),
         t = E.err || E.aid ? (E.ratio >= 0.7 ? 1 : 0) : 2;
       if (E.lost)
-        return `<div class="page"><div class="hero" style="flex:1"><div class="w sp">${BULLI(lg(E.c), 1, p.col)}<h1>${E.exam ? 'Pas encore !' : 'Plus de cœurs !'}</h1><p>${E.exam ? 'Plus de quatre erreurs. Révise tes phrases ratées, puis réessaie.' : `La leçon t’a coûté 1 énergie. Il t’en reste ${energy(p)} sur ${EN}.`}</p>${E.exam ? '' : btn('again', 'Recommencer la leçon')}${btn('review', 'Réviser gratuitement', 'g', lg(E.c))}${btn('go', 'Retour aux leçons', 'g', 'path')}</div></div></div>`;
+        return `<div class="page"><div class="hero" style="flex:1"><div class="w sp">${BETE(p, lg(E.c), 1)}<h1>${E.exam ? 'Pas encore !' : 'Plus de cœurs !'}</h1><p>${E.exam ? 'Plus de quatre erreurs. Révise tes phrases ratées, puis réessaie.' : `La leçon t’a coûté 1 énergie. Il t’en reste ${energy(p)} sur ${EN}.`}</p>${E.exam ? '' : btn('again', 'Recommencer la leçon')}${btn('review', 'Réviser gratuitement', 'g', lg(E.c))}${btn('go', 'Retour aux leçons', 'g', 'path')}</div></div></div>`;
       return `<div class="page"><div class="hero win" style="flex:1"><div class="w sp"><h1>${E.exam ? (nx ? 'Niveau ' + nx.from + ' ouvert !' : 'Niveau terminé !') : E.err || E.aid ? 'Leçon terminée !' : 'Sans faute !'}</h1>${chest(t, E.open)}${E.open ? `<p class="big" aria-live="polite">+${E.g} pièces</p><p>${['Coffre en bois', 'Coffre en argent', 'Coffre en or : le trésor maximal !'][t]} Série de ${pl(streak(p), 'jour')}.</p>${E.can ? `<p><b>Tu sais maintenant ${esc(E.can)}.</b></p>` : ''}${E.up ? `<p>${E.up}</p>` : ''}${E.next ? btn('next', 'Leçon suivante', 'gr') : ''}${btn('go', 'Retour aux leçons', 'g', 'path')}` : btn('chest', 'Ouvrir mon coffre', '', '', 'style="min-height:66px;font-size:21px"')}</div></div></div>`;
     },
     lesson() {
@@ -1637,7 +1570,7 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
         )}</ul><div class="wds">${U.w.map((x) => `<span>${x.e ? x.e + ' ' : ''}${c.l === 'th' ? esc(x.b) + tx(x.a, 'th') : esc(x.a) + ' : ' + esc(x.b)}</span>`).join('')}</div>${btn('close', 'Fermer', 'g')}`;
     },
     snd() {
-      return `<h2>Musique d’ambiance</h2><p class="mut">Elle s’arrête pendant les leçons.</p><div class="g2">${['Aucune', ...Son.titres.slice(1)].map((t, i) => (Son.prive(i) && !FAM ? '' : `<button class="o" data-a="smus" data-v="${i}" aria-pressed="${snd.mus === i}">${t}</button>`)).join('')}</div><p class="mut" style="font-size:13px">Miserere mei, Deus (Allegri) : Ensamble Escénico Vocal, CC BY 3.0. Rorate Caeli : Inritter, CC BY-SA 4.0. Piano : Relaxing piano, Clavier Music (Pixabay). Fichiers de Wikimedia Commons, volume adapté ; licences sur creativecommons.org. Chaque morceau se télécharge à la première écoute (2 à 8 Mo). L’air de Tetris est « Korobeïniki », une chanson russe de 1861, jouée ici par Bullingo. Voix de synthèse : Supertonic 3 (Supertone) pour l’anglais, l’allemand et l’accent français, MakHamTTS Paradee (PyThaiNLP) pour le thaï, Piper (NST, Paola, Fahrettin) pour le suédois, l’italien et le turc.</p><h2>Bruitages</h2><div class="g2">${[
+      return `<h2>Musique d’ambiance</h2><p class="mut">Elle s’arrête pendant les leçons.</p><div class="g2">${['Aucune', ...Son.titres.slice(1)].map((t, i) => (Son.prive(i) && !FAM ? '' : `<button class="o" data-a="smus" data-v="${i}" aria-pressed="${snd.mus === i}">${t}</button>`)).join('')}</div><p class="mut" style="font-size:13px">Miserere mei, Deus (Allegri) : Ensamble Escénico Vocal, CC BY 3.0. Rorate Caeli : Inritter, CC BY-SA 4.0. Piano : Relaxing piano, Clavier Music (Pixabay). Fichiers de Wikimedia Commons, volume adapté ; licences sur creativecommons.org. Chaque morceau se télécharge à la première écoute (2 à 8 Mo). L’air de Tetris est « Korobeïniki », une chanson russe de 1861, jouée ici par Keskidi. Voix de synthèse : Supertonic 3 (Supertone) pour l’anglais, l’allemand et l’accent français, MakHamTTS Paradee (PyThaiNLP) pour le thaï, Piper (NST, Paola, Fahrettin) pour le suédois, l’italien et le turc.</p><h2>Bruitages</h2><div class="g2">${[
         ['1', 'Avec'],
         ['', 'Sans'],
       ]
@@ -2114,7 +2047,7 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
 
   /* --- actions --- */
   const SFX = {
-    wcol: 'meuh',
+    wcol: 'pose',
     tile: 'pose',
     un: 'retire',
     opt: '',
@@ -2144,7 +2077,8 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
   const wiz = (p) => ({
     step: 0,
     name: p?.name || '',
-    col: p ? p.col | 0 : alive().length % 6,
+    ani: p ? p.ani || 'vache' : Object.keys(ANI)[(alive().length + 1) % 6],
+    col: p ? p.col | 0 : 0,
     langs: [...(p?.langs || [])],
     start: { ...p?.start },
     score: {},
@@ -2332,6 +2266,9 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
     who() {
       S.v = 'who';
     },
+    wani(v) {
+      W().ani = v;
+    },
     wcol(v) {
       W().col = +v;
     },
@@ -2374,7 +2311,7 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
         }
       const gg = !w.id && S.gg;
       S.gg = null;
-      P[id] = clean({ ...o, compte: gg || o.compte, name: w.name.trim(), col: w.col, langs: w.langs, start: w.start, done: d });
+      P[id] = clean({ ...o, compte: gg || o.compte, name: w.name.trim(), ani: w.ani, col: w.col, langs: w.langs, start: w.start, done: d });
       S.me = id;
       store.set('me', id);
       S.l = w.langs[0];
@@ -2494,20 +2431,20 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
     invite() {
       partage(
         FAM.startsWith(BASE_) && KEY
-          ? 'Joue à Bullingo avec la famille. Ouvre ce lien sur un ordinateur ou un téléphone, et garde-le pour toi : ' +
+          ? 'Joue à Keskidi avec la famille. Ouvre ce lien sur un ordinateur ou un téléphone, et garde-le pour toi : ' +
               SITE +
               '/#' +
               FAM.slice(BASE_.length) +
               '.' +
               KEY
-          : 'Notre base familiale Bullingo. Dans l’application : Profil, Sauvegarde et famille, puis colle ce lien : ' +
+          : 'Notre base familiale Keskidi. Dans l’application : Profil, Sauvegarde et famille, puis colle ce lien : ' +
               FAM +
               (KEY ? '#' + KEY : ''),
       );
       return 1;
     },
     export() {
-      partage('Ma sauvegarde Bullingo :\n' + pack());
+      partage('Ma sauvegarde Keskidi :\n' + pack());
       return 1;
     },
     async copy() {

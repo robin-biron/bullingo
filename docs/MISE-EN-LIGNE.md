@@ -1,4 +1,4 @@
-# Faire évoluer Bullingo sans casser la version en ligne
+# Faire évoluer Keskidi sans casser la version en ligne
 
 ## Le chemin d'un changement
 
@@ -17,15 +17,23 @@ flowchart LR
 
 On ne peut pas sauter d'étape. Pour une urgence, une branche `urgence/…` peut aller directement vers `prod`, mais les tests restent obligatoires.
 
-## Ce qui est vérifié à chaque fois
+## Ce qui est vérifié
 
-- aucun secret dans le code ;
-- les 6 langues et leurs 5 niveaux sont complets ;
-- l'oral accepte toutes les phrases justes et refuse les fausses ;
-- un robot joue des leçons et un test dans chaque langue ;
-- les anciens profils gardent leurs leçons, et les données partent chiffrées ;
-- les voix se lisent, en ligne et hors ligne ;
-- l'application Android se fabrique.
+**Partout, même sur `dev` (5 minutes)** : aucun secret dans le code, cours complets, correction de l'oral sur toutes les phrases, un robot qui joue des leçons dans chaque langue, sauvegarde et voix, fabrication de l'application Android.
+
+**Obligatoire pour entrer dans `preprod` et `prod` (« Parcours complet », 10 minutes)** :
+
+| Contrôle | Ce qui est testé |
+|---|---|
+| Parcours d'un joueur | profil, 11 sortes d'exercices, aide, erreurs, cœurs, énergie, coffres, tests de niveau, réglages, sauvegarde, et 6 façons de quitter puis reprendre au même endroit |
+| Synchronisation et comptes | plusieurs appareils en direct, hors ligne, mots de passe, Google, suppression, avec les vrais services Firebase et les vraies règles |
+| Écrans | chaque écran sur 5 tailles, en clair et en sombre : rien ne dépasse, tout est lisible et atteignable |
+| Firefox et Safari | l'essentiel dans les autres navigateurs, dont la taille d'un iPhone |
+| Boutons Android et mises à jour | retour de Google, partage, paquets falsifiés refusés |
+| Vrai Android | l'application installée dans un téléphone virtuel, fermée de force, puis mise à jour par-dessus |
+| Aucun bouton oublié | si un nouveau bouton n'a pas son test, c'est refusé |
+
+Ce que les tests ne peuvent pas juger : la beauté d'une voix, et un vrai micro avec une vraie personne. Essaie toujours `preprod` toi-même.
 
 En prod, la nouvelle version est d'abord déposée à part et vérifiée. Elle remplace le vrai site seulement si tout va bien.
 
@@ -37,7 +45,7 @@ La progression des joueurs n'est pas touchée.
 
 ## Changer les voix
 
-Les voix sont dans une release à part, et `voix.json` indique laquelle utiliser. Pour en changer, crée une nouvelle release (`voix-2`, `voix-3`…) et modifie `voix.json`. N'écrase jamais une ancienne : le retour arrière en a besoin. La méthode est dans [outils/voix](../outils/voix/LISEZ-MOI.md).
+Les voix sont dans une branche à part, `voix-1`, et `voix.json` indique où les prendre. Pour en changer, crée une nouvelle branche (`voix-2`, `voix-3`…) et modifie `voix.json`. N'écrase jamais une ancienne : le retour arrière en a besoin. La méthode est dans [outils/voix](../outils/voix/LISEZ-MOI.md).
 
 Il faut aussi que les appareils oublient les anciennes voix : augmente le `@2` dans `src/voix.js`, et change le nom du dossier `voix2` partout où il apparaît.
 
@@ -50,11 +58,11 @@ Puis dans **Settings > Environments > prod** :
 | Nom | Type | À quoi ça sert |
 |---|---|---|
 | `FIREBASE_PROJET` | variable | identifiant du projet. Sans lui, rien n'est déposé |
-| `BULLINGO_SITE`, `BULLINGO_BASE`, `BULLINGO_CONTACT` | variables | voir `config.exemple.json` |
-| `BULLINGO_CLE_API` | secret | clé web Firebase |
+| `KESKIDI_SITE`, `KESKIDI_BASE`, `KESKIDI_CONTACT` | variables | voir `config.exemple.json` |
+| `KESKIDI_CLE_API` | secret | clé web Firebase |
 | `FIREBASE_COMPTE_DE_SERVICE` | secret | fichier JSON d'un compte de service, limité à Hosting (et à la base si `TELEPHONES`) |
 | `TELEPHONES` | variable `oui` | envoie aussi la mise à jour aux téléphones |
-| `BULLINGO_FAMILLE`, `CLE_ANDROID_P12`, `CLE_ANDROID_MDP` | secrets | seulement avec `TELEPHONES` (`base64` du fichier `.p12`) |
+| `KESKIDI_FAMILLE`, `CLE_ANDROID_P12`, `CLE_ANDROID_MDP` | secrets | seulement avec `TELEPHONES` (`base64` du fichier `.p12`) |
 
 Pour avoir des sites d'essai, ajoute `FIREBASE_PROJET` et `FIREBASE_COMPTE_DE_SERVICE` dans `dev` et `preprod`. **N'y mets pas ta vraie base** : ces versions d'essai marchent sans.
 

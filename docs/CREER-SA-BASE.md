@@ -1,6 +1,6 @@
 # Créer ta propre base de données
 
-Bullingo marche sans base : la progression reste alors sur l'appareil. Une base sert à **retrouver son profil sur plusieurs appareils** et à **jouer en famille avec un classement**.
+Keskidi marche sans base : la progression reste alors sur l'appareil. Une base sert à **retrouver son profil sur plusieurs appareils** et à **jouer en famille avec un classement**.
 
 Chacun utilise la sienne. Voici comment faire avec Firebase, qui a une offre gratuite largement suffisante pour une famille. Compte 20 minutes.
 
@@ -17,8 +17,8 @@ Chacun utilise la sienne. Voici comment faire avec Firebase, qui a une offre gra
 Il te faut [Git](https://git-scm.com), [Node.js](https://nodejs.org) et [Python 3.12 ou plus](https://www.python.org).
 
 ```bash
-git clone https://github.com/robin-biron/bullingo.git
-cd bullingo
+git clone --single-branch https://github.com/robin-biron/keskidi.git
+cd keskidi
 npm ci
 python3 outils/creer_famille.py
 ```
@@ -48,7 +48,7 @@ python3 outils/construire.py --android
 bash outils/apk.sh
 ```
 
-Le fichier `dist/Bullingo.apk` contient ta clé familiale : **ne l'envoie qu'à ta famille**.
+Le fichier `dist/Keskidi.apk` contient ta clé familiale : **ne l'envoie qu'à ta famille**.
 
 Garde aussi `dist/cle/essai.p12` et `dist/cle/essai.txt` en lieu sûr : sans eux, tu ne pourras plus mettre à jour l'application déjà installée.
 
@@ -60,4 +60,4 @@ Garde aussi `dist/cle/essai.p12` et `dist/cle/essai.txt` en lieu sûr : sans eux
 
 ## Utiliser autre chose que Firebase
 
-C'est possible, mais il faut programmer un peu. Bullingo a seulement besoin de lire et d'écrire du JSON à l'adresse `…/profils.json`, en direct si possible. Les fonctions à adapter sont `famUrl`, `push`, `pull` et `live` dans `src/app.js`, et les adresses autorisées dans `outils/construire.py` et `MainActivity.java`.
+C'est possible, mais il faut programmer un peu. Keskidi a seulement besoin de lire et d'écrire du JSON à l'adresse `…/profils.json`, en direct si possible. Les fonctions à adapter sont `famUrl`, `push`, `pull` et `live` dans `src/app.js`, et les adresses autorisées dans `outils/construire.py` et `MainActivity.java`.

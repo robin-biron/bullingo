@@ -6,7 +6,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 MOTIFS = {
     'clé Google / Firebase': r'AIza[\w-]{30,}',
     'compte de service': r'"private_key"\s*:|-----BEGIN [A-Z ]*PRIVATE KEY',
-    'lien ou code familial': r'familles/(?!CODE|essai)[a-z0-9]{20,60}',
+    'lien ou code familial': r'familles/(?!CODE|essai|autrefamille)[a-z0-9]{20,60}',
     'lien web familial': r'#[a-z0-9]{20,60}\.[\w-]{43}\b',
     'vraie base Firebase': r'https://(?!essai|mon-projet)[\w-]+\.(?:[\w-]+\.)?(?:firebasedatabase\.app|firebaseio\.com)',
     'vrai site Firebase': r'https://(?!essai|mon-projet)[\w-]+\.(?:web|firebaseapp)\.(?:app|com)',

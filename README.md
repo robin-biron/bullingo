@@ -1,13 +1,15 @@
 <div align="center">
-<img src="src/icone.svg" width="110" alt="Bulli, une petite vache Highland">
+<img src="src/icone.svg" width="110" alt="Bulli, la petite vache Highland de Keskidi">
 
-# Bullingo
+# Keskidi ?
+
+*« Qu'est-ce qu'il dit ? »*
 
 **Apprends une langue en jouant, seul ou en famille. Gratuit, sans publicité.**
 
-[**Essayer dans le navigateur**](https://robin-biron.github.io/bullingo/) · [**Télécharger pour Android**](https://github.com/robin-biron/bullingo/releases/latest) · [Créer sa base familiale](docs/CREER-SA-BASE.md)
+[**Jouer sur ordinateur**](#commencer) · [Créer sa base familiale](docs/CREER-SA-BASE.md)
 
-<img src="docs/images/chemin.png" width="30%" alt="Le chemin des leçons"> <img src="docs/images/lecon.png" width="30%" alt="Une leçon où il faut parler"> <img src="docs/images/oral.png" width="30%" alt="L’oral corrigé mot par mot">
+<img src="docs/images/animaux.png" width="30%" alt="On choisit son animal et sa couleur"> <img src="docs/images/lecon.png" width="30%" alt="Une leçon où il faut parler"> <img src="docs/images/oral.png" width="30%" alt="L’oral corrigé mot par mot">
 </div>
 
 ## Ce que tu peux faire
@@ -20,20 +22,26 @@
 
 ## Commencer
 
-**Sur ordinateur** : ouvre [la page de Bullingo](https://robin-biron.github.io/bullingo/) dans Chrome ou Edge, les plus sûrs pour les leçons où l'on parle.
+Avec Git et Python 3.12 ou plus récent, lance ces trois commandes dans un terminal.
 
-**Sur Android** :
+```bash
+git clone https://github.com/robin-biron/keskidi.git
+cd keskidi
+python3 jouer.py
+```
 
-1. Télécharge `Bullingo-demo.apk` dans [la dernière version](https://github.com/robin-biron/bullingo/releases/latest).
-2. Ouvre le fichier. Android demande d'autoriser l'installation : c'est normal pour une application hors Play Store.
+Sous Windows, remplace `python3` par `py`. Ouvre [le jeu local](http://127.0.0.1:8765/) et laisse le terminal ouvert. Pour rejouer, relance la dernière commande dans le même dossier et utilise le même navigateur. Aucun compte, fichier de configuration ou paquet npm nécessaire.
+
+Le clone standard inclut les voix (276 Mo). Le lanceur les vérifie et les prépare automatiquement. Avec un clone limité à une branche, il les télécharge. Pour utiliser uniquement les voix du navigateur, lance `python3 jouer.py --leger`. Dans ce mode, si une voix manque, les exercices d’écoute passent à l’écrit.
 
 **Puis crée ton profil** :
 
 1. Touche **C’est parti ! Je crée mon profil** et écris ton prénom.
-2. Choisis une ou plusieurs langues, et ton niveau.
-3. Touche la bulle entourée de jaune : c'est ta première leçon.
+2. Choisis ton animal (cheval, vache Highland, poule, dindon, mouton ou cochon) et sa couleur.
+3. Choisis une ou plusieurs langues, et ton niveau.
+4. Touche la bulle entourée de jaune : c'est ta première leçon.
 
-Tu peux t'arrêter quand tu veux. Bullingo reprend exactement où tu en étais.
+Tu peux t'arrêter quand tu veux. Keskidi reprend exactement où tu en étais.
 
 ## Où va ma progression ?
 
@@ -71,7 +79,7 @@ python3 tests/tout.py             # lance tous les contrôles
 
 Chaque changement passe par `dev`, puis `preprod`, puis `prod`, avec des tests à chaque étape et un retour arrière possible : [comment ça marche](docs/MISE-EN-LIGNE.md).
 
-Une idée ou un bug ? Ouvre une [*issue*](https://github.com/robin-biron/bullingo/issues).
+Une idée ou un bug ? Ouvre une [*issue*](https://github.com/robin-biron/keskidi/issues).
 
 ## Licence
 
