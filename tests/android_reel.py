@@ -4,7 +4,7 @@ import html, pathlib, re, subprocess, sys, time
 
 R = pathlib.Path(__file__).resolve().parent.parent
 APP = 'fr.tablee.app'
-adb = lambda *a, **k: subprocess.run(['adb', *a], capture_output=True, text=True, timeout=120, **k).stdout
+adb = lambda *a, **k: subprocess.run(['adb', *a], capture_output=True, text=True, errors='replace', timeout=120, **k).stdout
 
 
 def noeuds():
@@ -22,7 +22,7 @@ def attend(motif, t=40):
         for texte, b in noeuds():
             if re.search(motif, texte) and b[2] > b[0] and b[3] > b[1]: return b
         time.sleep(1)
-    photo('echec'); print([t for t, _ in noeuds() if t][:40]); print('\n'.join([l for l in adb('logcat', '-d').splitlines() if APP in l or 'FATAL' in l or 'ANR in' in l][-40:])); sys.exit(f'  RATÉ « {motif} » introuvable à l’écran')
+    photo('echec'); print([t for t, _ in noeuds() if t][:40]); print('\n'.join([l for l in adb('logcat', '-d').splitlines() if APP in l or 'FATAL' in l or 'ANR in' in l][-70:])); sys.exit(f'  RATÉ « {motif} » introuvable à l’écran')
 
 
 def touche(motif):
