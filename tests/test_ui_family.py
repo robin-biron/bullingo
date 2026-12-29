@@ -90,6 +90,10 @@ with sync_playwright() as p:
     va(d, 'rank'); d.wait_for_timeout(300); verifie(d.locator('.row').count() == 2, 'classement de toute la famille')
     va(d, 'edit'); va(d, 'sav'); clic(d, 'invite'); d.wait_for_timeout(200); verifie(f'#{CODE}.{CLE}' in d.evaluate('navigator.clipboard.readText()'), 'inviter : le lien complet est copié')
     n = len(s.contenu(CODE)); clic(d, 'leave'); d.wait_for_timeout(300); verifie(bool(d.query_selector('#fam')) and len(s.contenu(CODE)) == n, 'quitter la famille n’efface rien')
+    c2 = appareil(); c2.wait_for_timeout(500); nouveau(c2, 'Léo'); clic(c2, 'go', 'path'); c2.wait_for_timeout(1200)
+    y = appareil(); y.wait_for_timeout(500); y.locator('[data-a=pick]', has_text='Léo').click(); va(y, 'edit'); clic(y, 'modif')
+    va(c2, 'edit'); clic(c2, 'del'); clic(c2, 'del'); y.wait_for_timeout(1500); clic(y, 'wback'); y.wait_for_timeout(200)
+    verifie(bool(y.query_selector('[data-a=new]')) and 'Léo' not in txt(y), 'profile deleted elsewhere while editing it: back goes to the player list')
     va(c, 'edit'); clic(c, 'del'); clic(c, 'del'); attend(lambda: 'Max' not in txt(z) and not any(q.get('name') == 'Max' for q in range_(z, 'profiles').values()), 'un profil supprimé disparaît partout')
     verifie(any(q.get('name') == 'Zoé' for q in range_(z, 'profiles').values()), 'les autres profils restent')
 

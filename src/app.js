@@ -303,8 +303,9 @@
     c && typeof c.mail === 'string' && /^[^\s@<>"]{1,64}@[^\s@<>"]{3,120}$/.test(c.mail) && /^\w{10,64}$/.test(c.uid)
       ? { mail: c.mail, uid: c.uid, t: Math.min(num(c.t), 4e12), ...(c.g ? { g: 1 } : {}) }
       : undefined;
+  // a lesson in a language not offered here is ignored: reading it as "finished" would end the lesson in progress
   const okC = (c) =>
-    c && typeof c === 'object'
+    c && typeof c === 'object' && !(c.L && !Object.hasOwn(LA, lg(c.L.c)))
       ? {
           t: Math.min(num(c.t), 4e12),
           by: String(c.by || '')
@@ -2276,7 +2277,7 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
     },
     wback() {
       if (W().step) W().step--;
-      else S.v = W().id && langsOf(me()).length ? 'edit' : 'who';
+      else S.v = W().id && me() && langsOf(me()).length ? 'edit' : 'who';
     },
     wnext() {
       const w = W(),

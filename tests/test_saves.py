@@ -50,6 +50,13 @@ with sync_playwright() as p:
         verifie(x['done'][f'{code}-a1'] == {'0': 8, '1': 5} and code in x['langs'] and x['done']['en-a1'] == {'0': 4}, f'{name}: what an older device learnt is kept too')
     for code, name in (('sv', 'Suédois'), ('tr', 'Turc'), ('xx', 'Unknown')): check_hidden(code, name)
 
+    # an older device starts a lesson in a language that left: the lesson in progress here is not replaced by "finished"
+    g = page(b, err); depose(g, profiles=profil(('en', 'sv')), me='p1abc'); g.goto(url); g.wait_for_timeout(500)
+    g.click('.pl.now'); clic(g, 'start'); g.wait_for_timeout(900); g.click('.quit'); g.wait_for_timeout(200)
+    x = lire(g, 'profiles')['p1abc']; mine = x['cours']['L']; theirs = {**x, 'rev': 99, 'cours': {'t': x['cours']['t'] + 60000, 'by': 'older', 'L': {**mine, 'c': 'sv-a1'}}}
+    va(g, 'edit'); va(g, 'sav'); g.fill('#imp', 'BULLINGO1:' + base64.b64encode(json.dumps({'id': 'p1abc', 'p': theirs}).encode()).decode()); clic(g, 'import'); g.wait_for_timeout(300)
+    verifie(lire(g, 'profiles')['p1abc']['cours']['L'] == mine and bool(g.query_selector('[data-a=resume]')), 'a lesson in a language that left does not end the one in progress')
+
     # but anything that is not a language or a course is still thrown away
     g = page(b, err); bad = profil(('en',), done={'en-a1': {'0': 4}, 'sv-z9': {'0': 8}, '__proto__x': {'0': 1}, 'sv-a1': {'<b>': 8, '0': 99}}); bad['p1abc']['langs'] += ['<b>', 7, 'english']
     depose(g, profiles=bad, me='p1abc'); g.goto(url); g.wait_for_timeout(500); g.click('.pl.now'); clic(g, 'start'); g.wait_for_timeout(900)
