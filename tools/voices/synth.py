@@ -3,7 +3,7 @@ from phonemizer.backend.espeak.wrapper import EspeakWrapper
 EspeakWrapper.set_library(espeakng_loader.get_library_path());EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
 from phonemizer.backend import EspeakBackend
 ICI=os.path.dirname(os.path.abspath(__file__));MOD=os.environ.get('VOICE_MODELS',ICI+'/models')
-V={'en':('vits-piper-en_GB-alba-medium','en_GB-alba-medium'),'sv':('vits-piper-sv_SE-nst-medium','sv_SE-nst-medium'),'it':('vits-piper-it_IT-paola-medium','it_IT-paola-medium'),'tr':('vits-piper-tr_TR-fahrettin-medium','tr_TR-fahrettin-medium'),'de':('vits-piper-de_DE-thorsten-medium','de_DE-thorsten-medium'),'fr':('vits-piper-fr_FR-siwis-medium','fr_FR-siwis-medium')}
+V={'en':('vits-piper-en_GB-alba-medium','en_GB-alba-medium'),'it':('vits-piper-it_IT-paola-medium','it_IT-paola-medium'),'de':('vits-piper-de_DE-thorsten-medium','de_DE-thorsten-medium'),'fr':('vits-piper-fr_FR-siwis-medium','fr_FR-siwis-medium')}
 so=ort.SessionOptions();so.intra_op_num_threads=1
 S={};B={}
 def voix(l):

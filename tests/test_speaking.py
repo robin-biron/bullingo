@@ -10,8 +10,7 @@ CAS = [('I take the bridge', 'I take the bridge.', 'en-GB', 2), ('I take the bri
        ('I have 2 brothers', 'I have two brothers.', 'en-GB', 2), ('I have 3 brothers', 'I have two brothers.', 'en-GB', 0),
        ('ich mochte einen Kaffee', 'Ich möchte einen Kaffee.', 'de-DE', 1), ('der Fuß Ball', 'der Fußball', 'de-DE', 2),
        ('das Haus ist klein', 'Das Haus ist groß.', 'de-DE', 0), ('ho 2 fratelli', 'Ho due fratelli.', 'it-IT', 2),
-       ('ho due sorelle', 'Ho due fratelli.', 'it-IT', 0), ('çay istiyorum', 'Kahve istiyorum.', 'tr-TR', 0),
-       ('jag bor där', 'Jag bor här.', 'sv-SE', 0), ('สวัสดีครับ', 'สวัสดี\u200bครับ', 'th-TH', 2), ('ขอบคุณ', 'สวัสดี\u200bครับ', 'th-TH', 0)]
+       ('ho due sorelle', 'Ho due fratelli.', 'it-IT', 0), ('สวัสดีครับ', 'สวัสดี\u200bครับ', 'th-TH', 2), ('ขอบคุณ', 'สวัสดี\u200bครับ', 'th-TH', 0)]
 
 with sync_playwright() as p:
     b, err, url = chrome(p), [], serveur(fabrique(False))

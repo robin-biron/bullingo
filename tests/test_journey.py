@@ -31,7 +31,7 @@ def play(g,faux=0,limit=400):
 
 with sync_playwright() as p:
     b, dist, total = chrome(p), fabrique(False), 0
-    for l in ('en', 'sv', 'it', 'tr', 'th', 'de'):
+    for l in ('en', 'it', 'th', 'de'):
         niveau = random.choice(['a1', 'a2', 'b1', 'b2', 'c1'])
         g = b.new_context(viewport={'width': 360, 'height': 740}, bypass_csp=True).new_page()
         g.on('pageerror', lambda e: errs.append(str(e)[:300]))

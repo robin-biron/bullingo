@@ -2,16 +2,12 @@
 const PAREIL = {
   en: 'to two too|there their they|for four|i eye|a uh|gray grey|ok okay|until till|favourite favorite|colour color|programme program|neighbour neighbor',
   de: 'das dass|seid seit|ist is|ein n|eine ne|habe hab|gehe geh|nichts nix',
-  sv: 'och å o|det de|de dem dom|är e|jag ja|mig mej|dig dej|sig sej|någon nån|något nåt|några nåra|sedan sen|sådan sån|att å',
   it: 'e è|ho o|ha a|hai ai|hanno anno|ed e|ad a',
-  tr: 'bir bi|değil diil',
 };
 const CHIF = {
   en: 'zero one two three four five six seven eight nine ten eleven twelve',
   de: 'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf',
-  sv: 'noll ett två tre fyra fem sex sju åtta nio tio elva tolv',
   it: 'zero uno due tre quattro cinque sei sette otto nove dieci undici dodici',
-  tr: 'sıfır bir iki üç dört beş altı yedi sekiz dokuz on onbir oniki',
 };
 const EUH = /^(euh|heu|uh|um|hmm?|äh|ähm|öh|eh)$/;
 /* 1 : même son ; .5 : presque ; 0 : autre mot */

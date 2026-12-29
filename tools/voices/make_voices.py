@@ -1,6 +1,6 @@
 # Makes the voices of Keskidi: python3 make_voices.py <output>
 # Three packs per theme: -n native, -l slow native, -f French accent. Resumes where it stopped.
-# Voices: Supertonic 3 (en, de, French accent), Paradee (th), Piper (sv, it, tr). Models: see README.md.
+# Voices: Supertonic 3 (en, de, French accent), Paradee (th), Piper (it). Models: see README.md.
 import sys,os,struct,json,time,io,re,types
 from multiprocessing import Pool
 ICI=os.path.dirname(os.path.abspath(__file__));MOD=os.environ.get('VOICE_MODELS',ICI+'/models')

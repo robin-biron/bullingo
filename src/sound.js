@@ -711,21 +711,7 @@ window.Son = (() => {
     const r = (a, b) => {
       s = s.replace(a, b);
     };
-    if (lang.startsWith('tr')) {
-      s = t.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase();
-      r(/ğ/g, '');
-      r(/c/g, 'dj');
-      r(/ç/g, 'tch');
-      r(/ş/g, 'ch');
-      r(/u/g, 'ou');
-      r(/ü/g, 'u');
-      r(/[ıö]/g, 'eu');
-      r(/e(?!u)/g, 'é');
-      r(/g(?=[éiu])/g, 'gu');
-      r(/([aéioueu])s(?=[aéiou])/g, '$1ss');
-      r(/([aéio]|ou)([nm])(?=[^aéiouynm]|$)/g, '$1$2e');
-      r(/([bdgkprst])(?=[\s.,?!]|$)/g, '$1e');
-    } else if (lang.startsWith('it')) {
+    if (lang.startsWith('it')) {
       r(/gli(?=[aeou])/g, 'li');
       r(/sc(?=[ei])/g, 'ch');
       r(/cc?i(?=[aou])/g, 'tch');
@@ -740,20 +726,6 @@ window.Son = (() => {
       r(/ooou|oou/g, 'ou');
       r(/e/g, 'é');
       r(/([aéio])([nm])(?=[^aéiouynmh])/g, '$1$2e');
-    } else if (lang.startsWith('sv')) {
-      r(/(sj|skj|stj)/g, 'ch');
-      r(/sk(?=[eiyäö])/g, 'ch');
-      r(/(tj|kj)/g, 'tch');
-      r(/k(?=[eiyäö])/g, 'tch');
-      r(/g(?=[eiyäö])/g, 'y');
-      r(/rs/g, 'rch');
-      r(/j/g, 'y');
-      r(/o/g, 'ou');
-      r(/å/g, 'o');
-      r(/ä/g, 'è');
-      r(/ö/g, 'eu');
-      r(/([aeiouyè])([nm])(?=[^aeiouynm]|$)/g, '$1$2e');
-      r(/([bdgkprst])(?=[\s.,?!]|$)/g, '$1e');
     }
     return s;
   }

@@ -21,7 +21,7 @@
 
 ## Ce que tu peux faire
 
-- Apprendre l'**anglais, l'allemand, le suédois, l'italien, le turc ou le thaï**, du niveau A1 au niveau C1.
+- Apprendre l'**anglais, l'allemand, l'italien ou le thaï**, du niveau A1 au niveau C1.
 - **Lire, écouter, parler et écrire** : 8 petites leçons par thème, au moins 30 thèmes par niveau.
 - Écouter chaque phrase avec l'**accent natif**, lentement, ou avec un léger accent français pour t'aider.
 - **Parler et être corrigé** mot par mot.

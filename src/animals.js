@@ -1,8 +1,6 @@
 const HAT = {
   en: '<ellipse cx="102" cy="27" rx="46" ry="8" fill="#2a1730"/><path d="M72 26c0-30 60-30 60 0z" fill="#3d2347"/><path d="M72 25q30 9 60 0v-7q-30 8-60 0z" fill="#ffc02e"/>',
-  sv: '<path d="M62 32c0-38 80-38 80 0z" fill="#1f5fae"/><path d="M58 24h88v14q-44 10-88 0z" fill="#ffd766"/><path d="M58 34q44 10 88 0v4q-44 10-88 0z" fill="#d8930a"/><circle cx="102" cy="0" r="12" fill="#fff"/>',
   it: '<ellipse cx="102" cy="28" rx="56" ry="9" fill="#e8b85a"/><path d="M74 27V9q28-8 56 0v18z" fill="#f4d083"/><path d="M74 26v-9q28 7 56 0v9q-28 7-56 0z" fill="#1b7a4b"/>',
-  tr: '<path d="M102 30V8" stroke="#1b7a4b" stroke-width="6"/><path d="M102 24q18-2 20-16-18 0-20 16" fill="#1b7a4b"/><path d="M86-12l9 8 7-13 7 13 9-8c5 26-4 30-16 30s-21-4-16-30z" fill="#f2712b"/><path d="M95-4l7-13 7 13c2 14-2 20-7 22-5-2-9-8-7-22z" fill="#ffa24d"/>',
   th: '<path d="M40 36Q70 24 102-20q32 44 62 56-62 16-124 0z" fill="#e9bf6b"/><path d="M40 36Q70 24 102-20q-14 40-20 63-24-2-42-7z" fill="#d9a548"/><path d="M58 28q44 12 88 0M76 12q26 8 52 0" fill="none" stroke="#a9762a" stroke-width="3"/>',
   de: '<path d="M34 34Q102 14 170 34Q160 48 102 46Q44 48 34 34z" fill="#3f7a4a"/><path d="M62 32Q64-6 92-8q10 8 20 0 28 2 30 40-40-8-80 0z" fill="#4c8f58"/><path d="M62 24q40-8 80 0v9q-40-8-80 0z" fill="#7a3f22"/><path d="M136 24Q140-14 162-26q6 26-20 52z" fill="#f4efe6"/><path d="M139 24q6-28 20-44" fill="none" stroke="#c2264b" stroke-width="2.5"/>',
 };
@@ -349,6 +347,6 @@ const ANI = {
 const BETE = (p, l, sad) => {
   const x = ANI[p?.ani] || ANI.vache,
     k = (p?.col | 0) % 6;
-  return `<svg viewBox="0 -22 204 212" aria-hidden="true">${rond('#00000026', 102, 183, 56, 6)}${x.dessin(x.col[k], sad, k)}${HAT[l] ? `<g transform="translate(0 ${x.chapeau | 0}) ${l === 'tr' ? 'translate(10 4) rotate(9 102 20)' : 'translate(0 -9)'}">${HAT[l]}</g>` : ''}</svg>`;
+  return `<svg viewBox="0 -22 204 212" aria-hidden="true">${rond('#00000026', 102, 183, 56, 6)}${x.dessin(x.col[k], sad, k)}${HAT[l] ? `<g transform="translate(0 ${x.chapeau | 0}) translate(0 -9)">${HAT[l]}</g>` : ''}</svg>`;
 };
 const ami = (p) => ANI[p?.ani] || ANI.vache;
