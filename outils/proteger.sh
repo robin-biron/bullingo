@@ -17,7 +17,6 @@ branche() { # nom, branches, contrôles obligatoires
 branche dev '"refs/heads/dev"' '{"context":"Tests"}'
 branche preprod-et-prod '"refs/heads/preprod","refs/heads/prod"' '{"context":"Chemin respecté"},{"context":"Tests"},{"context":"Parcours complet"}'
 regle versions '{"name":"versions","target":"tag","enforcement":"active","conditions":{"ref_name":{"include":["refs/tags/v*"],"exclude":[]}},"rules":[{"type":"deletion"},{"type":"update"}]}'
-regle voix '{"name":"voix","target":"branch","enforcement":"active","conditions":{"ref_name":{"include":["refs/heads/voix-*"],"exclude":[]}},"rules":[{"type":"deletion"},{"type":"non_fast_forward"},{"type":"update"}]}'
 env_() { # nom, branche autorisée, relecteur
   printf '{"wait_timer":0,"reviewers":%s,"deployment_branch_policy":{"protected_branches":false,"custom_branch_policies":true}}' "$3" | gh api -X PUT "repos/$D/environments/$1" --input - -q .name
   gh api -X POST "repos/$D/environments/$1/deployment-branch-policies" -f name="$2" >/dev/null 2>&1 || true

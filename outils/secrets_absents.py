@@ -14,12 +14,13 @@ MOTIFS = {
     'jeton GitHub': r'gh[pousr]_[A-Za-z0-9]{30,}',
 }
 INTERDITS = re.compile(r'\.(p12|jks|keystore|pem|key)$|config\.local\.json$|maj\.json$|\.apk$')
-noms = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard'], cwd=R, capture_output=True, text=True, check=True).stdout.splitlines()
-ko = [f'{n} : fichier interdit' for n in noms if INTERDITS.search(n)]
-for n in noms:
-    f = R / n
-    if not f.is_file() or f.stat().st_size > 5e6: continue
-    t = f.read_bytes().decode('utf8', 'ignore')
-    ko += [f'{n} : {k}' for k, m in MOTIFS.items() if n != 'outils/secrets_absents.py' and re.search(m, t)]
-print('\n'.join('  RATÉ ' + x for x in ko) if ko else f'  ok   {len(noms)} fichiers sans secret')
-sys.exit(bool(ko))
+if __name__ == '__main__':
+    noms = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard'], cwd=R, capture_output=True, text=True, check=True).stdout.splitlines()
+    ko = [f'{n} : fichier interdit' for n in noms if INTERDITS.search(n)]
+    for n in noms:
+        f = R / n
+        if not f.is_file() or f.stat().st_size > 5e6: continue
+        t = f.read_bytes().decode('utf8', 'ignore')
+        ko += [f'{n} : {k}' for k, m in MOTIFS.items() if n != 'outils/secrets_absents.py' and re.search(m, t)]
+    print('\n'.join('  RATÉ ' + x for x in ko) if ko else f'  ok   {len(noms)} fichiers sans secret')
+    sys.exit(bool(ko))

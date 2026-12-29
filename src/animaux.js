@@ -18,7 +18,7 @@ const RGB = [
 ];
 /* tête : mêmes tracés pour la mascotte et pour l'icône. e = ellipse [cx,cy,rx,ry], p = tracé */
 const TETE = (k, sad) => {
-  const [a, b, c] = RGB[(k | 0) % 6],
+  const [a, b] = RGB[(k | 0) % 6],
     L = [];
   const p = (f, d) => L.push([f, d]),
     e = (f, x, y, r, s) => L.push([f, `M${x - r} ${y}a${r} ${s} 0 1 0 ${2 * r} 0a${r} ${s} 0 1 0 ${-2 * r} 0z`]);

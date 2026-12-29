@@ -10,12 +10,14 @@ flowchart LR
   R -.->|retour arrière| V[version précédente]
 ```
 
-1. Crée une branche depuis `dev`, fais ton changement, ouvre une proposition (*pull request*) vers `dev`.
+Seules trois branches durent : `dev`, `preprod` et `prod`. Une branche de travail est supprimée dès sa fusion.
+
+1. Crée une branche `chantier/nom-court` depuis `dev`, fais ton changement, ouvre une proposition (*pull request*) vers `dev`.
 2. Quand `dev` te plaît, ouvre une proposition de `dev` vers `preprod`.
 3. Quand `preprod` est bon, augmente le numéro dans `VERSION` (par exemple `5.3.0`), puis propose `preprod` vers `prod`.
 4. GitHub attend ton accord : onglet **Actions**, bouton **Review deployments**.
 
-On ne peut pas sauter d'étape. Pour une urgence, une branche `urgence/…` peut aller directement vers `prod`, mais les tests restent obligatoires.
+On ne peut pas sauter d'étape. Pour une urgence, une branche `urgence/…` peut aller directement vers `prod`, mais les tests restent obligatoires. Propose ensuite la même correction vers `dev`, sinon la version suivante la perd.
 
 ## Ce qui est vérifié
 
@@ -46,7 +48,7 @@ La progression des joueurs n'est pas touchée.
 
 ## Changer les voix
 
-Les voix sont dans une branche à part, `voix-1`, et `voix.json` indique où les prendre. Pour en changer, crée une nouvelle branche (`voix-2`, `voix-3`…) et modifie `voix.json`. N'écrase jamais une ancienne : le retour arrière en a besoin. La méthode est dans [outils/voix](../outils/voix/LISEZ-MOI.md).
+Les voix sont à part, sous l'étiquette `voix-1-sons`, et `voix.json` indique où les prendre. Pour en changer, dépose les nouveaux morceaux dans une branche temporaire, pose une étiquette dessus (`voix-2-sons`, `voix-3-sons`…), modifie `voix.json`, puis supprime la branche. Ne supprime jamais une ancienne étiquette : le retour arrière en a besoin. La méthode est dans [outils/voix](../outils/voix/LISEZ-MOI.md).
 
 Il faut aussi que les appareils oublient les anciennes voix : augmente le `@2` dans `src/voix.js`, et change le nom du dossier `voix2` partout où il apparaît.
 

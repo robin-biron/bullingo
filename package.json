@@ -5,12 +5,13 @@
   "license": "MIT",
   "scripts": {
     "build": "python3 outils/construire.py",
-    "lint": "prettier --check \"src/*.js\" \"src/*.css\"",
+    "lint": "prettier --check \"src/*.js\" \"src/*.css\" && oxlint src",
     "test": "python3 tests/tout.py"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
     "firebase": "13.5.1",
+    "oxlint": "1.100.0",
     "prettier": "3.6.2"
   }
 }

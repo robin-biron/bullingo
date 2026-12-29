@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Télécharge les voix indiquées dans voix.json et vérifie leur empreinte : python3 outils/voix.py <dossier>
 
-Les voix pèsent 276 Mo : elles sont à part, en morceaux, dans la branche « voix-1 » du dépôt. voix.json dit laquelle utiliser,
+Les voix pèsent 276 Mo : elles sont à part, en morceaux, sous l'étiquette « voix-1-sons » du dépôt. voix.json dit laquelle utiliser,
 donc revenir à une ancienne version de Keskidi ramène aussi ses voix.
 """
 import subprocess, hashlib, json, os, pathlib, shutil, sys, tarfile, urllib.request
