@@ -1,6 +1,6 @@
 # Five languages: English, German, Spanish, Italian, Thai
 
-Status: proposed
+Status: approved
 
 **Need**: focus on five languages. Swedish and Turkish leave, Spanish arrives.
 
