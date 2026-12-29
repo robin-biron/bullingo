@@ -1,6 +1,6 @@
 dist/
-firebase/regles.json
-firebase/regles.essai.json
+firebase/rules.json
+firebase/rules.test.json
 *.log
 node_modules/
 __pycache__/

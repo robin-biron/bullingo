@@ -320,7 +320,7 @@
           L: okL(c.L) ? c.L : null,
         }
       : undefined;
-  /*@ANIMAUX@*/
+  /*@ANIMALS@*/
   const clean = (p) => {
     if (p.del) return { del: 1, rev: Math.min(num(p.rev), 4e12) };
     for (const k of ['g', 's', 'streak', 'col', 'rev']) p[k] = num(p[k]);
@@ -1940,7 +1940,7 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
     draw();
     pull();
   }
-  /*@JUGE@*/
+  /*@SPEECH_JUDGE@*/
   function listen() {
     const x = L.q[L.i],
       c = course(L.c),

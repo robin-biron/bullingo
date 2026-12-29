@@ -1,0 +1,7 @@
+{
+  "site": "https://my-project.web.app",
+  "database": "https://my-project-default-rtdb.europe-west1.firebasedatabase.app",
+  "apiKey": "",
+  "project": "my-project",
+  "contact": "Camille"
+}

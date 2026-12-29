@@ -1,0 +1,147 @@
+# Every check, on each pull request and before each release.
+# "Tests": everywhere. "Parcours complet" (full run): required to enter preprod and prod.
+# The job names "Tests", "Chemin respecté" (right path) and "Parcours complet" are required by the branch rules on GitHub: rename them in both places.
+name: Checks
+on:
+  pull_request:
+  workflow_call:
+    inputs:
+      ref: { type: string, default: '' }
+      full: { type: boolean, default: false }
+permissions:
+  contents: read
+env:
+  FORCE_COLOR: '0'
+jobs:
+  path:
+    # dev → preprod → prod: no step is skipped (except an urgent fix, branch hotfix/…)
+    name: Chemin respecté
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - env: { TO: '${{ github.base_ref }}', FROM: '${{ github.head_ref }}', SAME: '${{ github.event.pull_request.head.repo.full_name == github.repository }}' }
+        run: |
+          case "$TO" in
+            prod)    [ "$SAME" = true ] && [[ "$FROM" == preprod || "$FROM" == hotfix/* ]] ;;
+            preprod) [ "$SAME" = true ] && [[ "$FROM" == dev || "$FROM" == hotfix/* ]] ;;
+          esac || { echo "::error::prod only accepts preprod, and preprod only accepts dev."; exit 1; }
+      - if: github.base_ref == 'prod'
+        uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - if: github.base_ref == 'prod'
+        run: |
+          V=v$(cat VERSION)
+          if git rev-parse -q --verify "refs/tags/$V" >/dev/null; then echo "::error file=VERSION::$V already exists: raise the number in VERSION."; exit 1; fi
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - run: npm run lint
+      - run: python3 tests/run_all.py quick
+      - name: Approved plan and independent review
+        if: github.base_ref == 'dev'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: python3 tools/check_pull_request.py "$GITHUB_REPOSITORY" "${{ github.event.pull_request.number }}"
+      - name: Build a test Android app
+        run: python3 tools/build.py --android && bash tools/build_apk.sh
+
+  guide:
+    name: Family guide followed on a Mac
+    # GitHub sometimes runs out of Macs: do not block dev for that
+    if: inputs.full || github.base_ref == 'preprod' || github.base_ref == 'prod'
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - run: python3 -u tests/test_guide.py apk
+
+  ui:
+    name: ${{ matrix.name }}
+    if: inputs.full || github.base_ref == 'preprod' || github.base_ref == 'prod'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: player, name: Player journey, command: python3 -u test_ui_player.py }
+          - { id: android, name: Android buttons and updates, command: python3 -u test_android.py }
+          - { id: browsers, name: Firefox and Safari, command: python3 -u test_ui_browsers.py, browsers: firefox webkit }
+          - { id: family, name: Sync and accounts (real Firebase), firebase: yes }
+          - { id: e320, name: Screens on a small phone, command: python3 -u test_ui_screens.py 320 }
+          - { id: e390, name: Screens on a phone in light and dark, command: python3 -u test_ui_screens.py 390 }
+          - { id: e844, name: Screens on a phone on its side, command: python3 -u test_ui_screens.py 844 }
+          - { id: e768, name: Screens on a tablet, command: python3 -u test_ui_screens.py 768 }
+          - { id: e1440, name: Screens on a computer, command: python3 -u test_ui_screens.py 1440 }
+    env:
+      KESKIDI_SEEN: ${{ github.workspace }}/buttons-${{ matrix.id }}.txt
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: ./.github/actions/setup
+        with: { browsers: '${{ matrix.browsers }}' }
+      - if: matrix.command
+        working-directory: tests
+        run: ${{ matrix.command }}
+      - if: matrix.firebase
+        uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: '25' }
+      - name: Firebase emulators
+        if: matrix.firebase
+        run: |
+          sed 's/YOUR_FAMILY_CODE/essaiessaiessaiessai1/' firebase/rules.example.json > firebase/rules.test.json
+          npx --yes firebase-tools@16.0.1 emulators:exec --only database,auth --project demo-keskidi --config firebase/emulators.json \
+            "cd $GITHUB_WORKSPACE/tests && python3 -u test_rules.py && python3 -u test_ui_family.py"
+      - uses: actions/upload-artifact@v7
+        with: { name: 'buttons-${{ matrix.id }}', path: 'buttons-*.txt', if-no-files-found: ignore, retention-days: 3 }
+
+  phone:
+    name: Real Android (virtual phone)
+    if: inputs.full || github.base_ref == 'preprod' || github.base_ref == 'prod'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: ./.github/actions/setup
+      - name: Build two versions in a row
+        run: |
+          python3 tools/build.py --android
+          BUILD_NUMBER=100 bash tools/build_apk.sh && mv dist/Keskidi.apk dist/test-1.apk
+          BUILD_NUMBER=101 bash tools/build_apk.sh && mv dist/Keskidi.apk dist/test-2.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@e93c997dcab69054e999e3924af3d21c4a736e13  # v2.9.0
+        with:
+          api-level: 34
+          target: default  # no Google services: when they restart, Android closes the open apps
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: python3 -u tests/android_device.py
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: android-screens, path: 'dist/screen-*.png', if-no-files-found: ignore, retention-days: 7 }
+
+  full:
+    name: Parcours complet
+    needs: [tests, guide, ui, phone]
+    if: always() && (inputs.full || github.base_ref == 'preprod' || github.base_ref == 'prod')
+    runs-on: ubuntu-latest
+    steps:
+      - env: { R: '${{ needs.tests.result }} ${{ needs.guide.result }} ${{ needs.ui.result }} ${{ needs.phone.result }}' }
+        run: '[ "$R" = "success success success success" ] || { echo "::error::A check failed ($R)."; exit 1; }'
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: actions/download-artifact@v8
+        with: { pattern: 'buttons-*', path: seen, merge-multiple: true }
+      - name: No forgotten button
+        run: cat seen/*.txt > all.txt && KESKIDI_SEEN=$PWD/all.txt python3 tests/test_zz_buttons.py

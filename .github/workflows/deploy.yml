@@ -1,0 +1,134 @@
+# Deploys a version. Used by "Release" and "Rollback".
+# In prod, the version is first deployed aside, checked, then swapped with the real site in one go.
+name: Deploy
+on:
+  workflow_call:
+    inputs:
+      ref: { type: string, required: true }
+      environment: { type: string, required: true }
+      publish: { type: boolean, default: false }
+permissions:
+  contents: read
+jobs:
+  site:
+    name: Site ${{ inputs.environment }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: ${{ inputs.environment }}
+    env:
+      PROJECT: ${{ vars.FIREBASE_PROJECT }}
+      ENVIRONMENT: ${{ inputs.environment }}
+      KESKIDI_SITE: ${{ vars.KESKIDI_SITE }}
+      KESKIDI_DATABASE: ${{ vars.KESKIDI_DATABASE }}
+      KESKIDI_API_KEY: ${{ secrets.KESKIDI_API_KEY }}
+      KESKIDI_PROJECT: ${{ vars.FIREBASE_PROJECT }}
+      KESKIDI_CONTACT: ${{ vars.KESKIDI_CONTACT }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: npm ci
+      - run: python3 tools/build.py --android
+      - if: env.PROJECT != ''
+        uses: actions/cache@v6
+        with: { path: ~/voices, key: "voices-${{ hashFiles('voices.json') }}" }
+      - if: env.PROJECT != ''
+        run: python3 tools/fetch_voices.py dist/web/public/voix2
+        env: { VOICES_CACHE: /home/runner/voices }
+      - if: env.PROJECT == ''
+        run: |
+          echo "::notice::No Firebase project for $ENVIRONMENT (variable FIREBASE_PROJECT): site built and tested, but not deployed."
+      - name: Deploy to Firebase
+        if: env.PROJECT != ''
+        env: { ACCOUNT: '${{ secrets.FIREBASE_SERVICE_ACCOUNT }}' }
+        run: |
+          set -euo pipefail
+          export GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/account.json
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          (umask 077; printf '%s' "$ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS")
+          fb() { npx --yes firebase-tools@16.0.1 "$@" --project "$PROJECT" --non-interactive; }
+          CHANNEL=$ENVIRONMENT; [ "$ENVIRONMENT" = prod ] && CHANNEL=candidate
+          (cd dist/web && fb hosting:channel:deploy "$CHANNEL" --expires 30d --json > "$RUNNER_TEMP/channel.json")
+          URL=$(python3 -c "import json,sys;print(next(iter(json.load(open(sys.argv[1]))['result'].values()))['url'])" "$RUNNER_TEMP/channel.json")
+          python3 tools/smoke_test.py "$URL"
+          if [ "$ENVIRONMENT" = prod ]; then
+            fb hosting:clone "$PROJECT:candidate" "$PROJECT:live"
+            python3 tools/smoke_test.py "$KESKIDI_SITE"
+            URL=$KESKIDI_SITE
+          fi
+          echo "Version $(cat VERSION) online ($ENVIRONMENT): $URL" >> "$GITHUB_STEP_SUMMARY"
+      - name: Update the phones remotely
+        if: env.PROJECT != '' && inputs.environment == 'prod' && vars.PHONE_UPDATES == 'yes'
+        env:
+          ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FAMILY: ${{ secrets.KESKIDI_FAMILY_CODE }}
+          P12: ${{ secrets.ANDROID_KEY_P12 }}
+          PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          export GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/account.json
+          trap 'rm -f "$RUNNER_TEMP"/account.json "$RUNNER_TEMP"/key.*' EXIT
+          umask 077
+          printf '%s' "$ACCOUNT" > "$GOOGLE_APPLICATION_CREDENTIALS"; printf '%s' "$P12" | base64 -d > "$RUNNER_TEMP/key.p12"; printf '%s' "$PASSWORD" > "$RUNNER_TEMP/key.txt"
+          python3 tools/make_update.py "$(bash tools/build_number.sh)" "$RUNNER_TEMP/key.p12" "$RUNNER_TEMP/key.txt"
+          npx --yes firebase-tools@16.0.1 database:set "/familles/$FAMILY/app" dist/update.json --force --project "$PROJECT" --non-interactive > /dev/null
+          echo "Update sent to the phones: it installs the next time the app opens." >> "$GITHUB_STEP_SUMMARY"
+
+  demo:
+    # Public demo (GitHub Pages): never a database, no secret.
+    name: Public demo
+    needs: site
+    if: inputs.environment == 'prod' && vars.DEMO == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: read, pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.p.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}', persist-credentials: false }
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - run: python3 tools/build.py --pages
+      - uses: actions/cache@v6
+        with: { path: ~/voices, key: "voices-${{ hashFiles('voices.json') }}" }
+      - run: python3 tools/fetch_voices.py dist/web/public/voix2
+        env: { VOICES_CACHE: /home/runner/voices }
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: dist/web/public }
+      - id: p
+        uses: actions/deploy-pages@v5
+
+  version:
+    # Tag v5.2.0 + a demo Android app to download. This is what makes a rollback possible.
+    name: Publish the version
+    needs: site
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    environment: publication
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ inputs.ref }}' }
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - name: Demo Android app (no database)
+        env:
+          P12: ${{ secrets.DEMO_KEY_P12 }}
+          PASSWORD: ${{ secrets.DEMO_KEY_PASSWORD }}
+          KESKIDI_VOICES_URL: ${{ vars.DEMO_VOICES }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ -n "$P12" ]; then
+            printf '%s' "$P12" | base64 -d > "$RUNNER_TEMP/demo.p12"; printf '%s' "$PASSWORD" > "$RUNNER_TEMP/demo.txt"
+            export ANDROID_KEY=$RUNNER_TEMP/demo.p12 ANDROID_KEY_PASSWORD=$RUNNER_TEMP/demo.txt
+          fi
+          python3 tools/build.py --android && bash tools/build_apk.sh
+          rm -f "$RUNNER_TEMP"/demo.*
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(cat VERSION)
+          cp dist/Keskidi.apk Keskidi-demo.apk
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" Keskidi-demo.apk --target "$(git rev-parse HEAD)" --title "Keskidi $V" --generate-notes

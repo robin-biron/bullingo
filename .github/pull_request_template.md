@@ -1,7 +1,12 @@
-**Chantier** : `docs/chantiers/…`
+<!-- "none, because …" is only for a small fix. An approved plan is already in dev. -->
+Plan: docs/plans/…
 
-**Ce qui change pour le joueur** :
+**What changes for the player**:
 
-**Preuves** : commande et dernière ligne, ou capture.
+**Evidence**: command and last line, or screenshot.
 
-**Non vérifié** :
+**Not checked**:
+
+**Independent review** (last report of the `reviewer` agent):
+
+Reviewer verdict: 
