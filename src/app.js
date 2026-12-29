@@ -211,10 +211,6 @@
     tot = (b) => course(b).units.length * NL;
   const count = (b, p = me()) => course(b).units.reduce((s, _, u) => s + Math.min(NL, dn(b, u, p)), 0);
   const cur = (l, p = me()) => [...blocks(l)].reverse().find((c) => opened(c.id, p)).id;
-  const pos = (b) => {
-    const u = course(b).units.findIndex((_, u) => dn(b, u) < NL);
-    return u < 0 ? null : [u, dn(b, u)];
-  };
   const cran = (l) => me()?.cran?.[l] ?? 40;
   /* pièces : gagnées (g) et dépensées (s), au total et par jour. Le classement compte g moins s. */
   const coins = (p) => Math.max(0, (p.g || 0) - (p.s || 0)),
@@ -644,8 +640,7 @@
         })
       : fetch(u, o);
   const CPT = CFG.cleApi || '',
-    cptUrl = (a) => 'https://identitytoolkit.googleapis.com/v1/accounts:' + a + '?key=' + CPT,
-    protege = () => !!FAM && !L;
+    cptUrl = (a) => 'https://identitytoolkit.googleapis.com/v1/accounts:' + a + '?key=' + CPT;
   async function cpt(a, o) {
     let x, d;
     try {
@@ -1025,16 +1020,6 @@
     }
     return r;
   }
-  const heard = (h, t, lang) => {
-    if (lang.startsWith('th')) {
-      const a = flat(norm(h)),
-        b = flat(norm(t));
-      return 1 - dist(a, b) / Math.max(a.length, b.length, 1);
-    }
-    const a = flat(norm(h, lang)).split(' '),
-      b = flat(norm(t, lang)).split(' ');
-    return b.filter((w) => a.some((x) => x === w || (w.length > 4 && dist(x, w) <= 1))).length / b.length;
-  };
 
   const cl = (t) => t.replace(/^[«"(]+|[.,!?;:»")]+$/g, '');
   const toks = (s, lang) =>
@@ -1681,7 +1666,7 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
   function foot(x) {
     const s = L.st,
       ex = L.n === -2,
-      both = (t) =>
+      both = () =>
         x.ref
           ? `<p><b lang="${course(L.c).lang}">${tx(sen(x).a[0], lg(L.c))}</b><br>${esc(sen(x).b[0])}</p>`
           : x.w

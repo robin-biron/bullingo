@@ -1,0 +1,7 @@
+{
+  "categories": { "correctness": "error" },
+  "rules": {
+    "no-unused-expressions": "off",
+    "no-unused-vars": ["error", { "varsIgnorePattern": "^(BETE|ami|HOMO|juger)$", "caughtErrors": "none" }]
+  }
+}

@@ -4,7 +4,6 @@ window.Voix = (() => {
   const Q = {},
     P = {};
   let base = '',
-    net = (s) => s,
     dire = () => {},
     a,
     tour = 0,
@@ -63,7 +62,6 @@ window.Voix = (() => {
     init(C, url, raw, toast) {
       base = window.voixAppareil ? '' : url;
       if (window.voixAppareil) this.ok = false;
-      net = raw;
       dire = toast;
       for (const c of C)
         c.units.forEach((u, n) => {

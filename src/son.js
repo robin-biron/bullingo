@@ -8,8 +8,7 @@ window.Son = (() => {
     cur = 0,
     step = 0,
     next = 0,
-    on = { fx: true, mus: 1 },
-    muted = true;
+    on = { fx: true, mus: 1 };
   const ctx = () => {
     if (!ac) {
       const K = window.AudioContext || window.webkitAudioContext;
@@ -707,7 +706,6 @@ window.Son = (() => {
     if (want) tick();
   }
   // écriture à la française, lue par la voix française : c'est ce qui donne l'accent
-  const V = 'aeiouyàéèêôöüåäıœ';
   function accent(t, lang) {
     let s = t.toLowerCase().replace(/’/g, "'");
     const r = (a, b) => {
@@ -768,7 +766,6 @@ window.Son = (() => {
       Object.assign(on, o);
       if (on.mus && !M[on.mus]) on.mus = 1; // musique retirée : on joue la première
       if ('mus' in o && cur) {
-        const c = cur;
         cur = -1;
         music(true);
       }
