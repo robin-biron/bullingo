@@ -21,7 +21,7 @@ No step can be skipped. In an emergency, a `hotfix/…` branch may go straight t
 
 ## What is checked
 
-**On every pull request to `dev` (5 minutes)**: an approved plan and an independent review when the game changes, no secret in the code, complete courses, speech correction on every sentence, a robot that plays lessons in each language, saves and voices, Android build.
+**On every pull request to `dev` (5 minutes)**: an approved plan when the game changes, an independent review for everything except documentation, no secret in the code, complete courses, speech correction on every sentence, a robot that plays lessons in each language, saves and voices, Android build.
 
 **Required to enter `preprod` and `prod` (10 minutes)**:
 
