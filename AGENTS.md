@@ -1,44 +1,45 @@
-# Keskidi : règles pour les agents
+# Keskidi: rules for agents
 
-Jeu de langues familial. Une page web (`src/`), la même dans une application Android (`android/`). Python fabrique, Playwright teste. Aucun serveur à nous : Firebase est facultatif.
+A family language game for French speakers. One web page (`src/`), also packed in an Android app (`android/`). Python builds, Playwright tests. No server of our own: Firebase is optional.
 
-## Méthode
+## Method
 
-1. Lis le chantier dans `docs/chantiers/`. S'il n'existe pas et que le changement touche plus d'un écran, la sauvegarde ou les cours, écris-le d'abord à partir de `MODELE.md` et attends l'accord de Robin.
-2. Pars de `dev` à jour, dans une branche `chantier/nom-court`. Un chantier = une branche = une proposition.
-3. Pour un bug, écris d'abord le test qui échoue, puis corrige sans toucher au test.
-4. Vérifie avec le skill `verifier` avant de dire « fini », et montre la sortie.
-5. Propose vers `dev`. La branche est supprimée après la fusion. Seules `dev`, `preprod` et `prod` durent.
+1. Read the plan in `docs/plans/`. If there is none and the change touches more than one screen, the saves or the courses, write it from `TEMPLATE.md`, open it as its own pull request, and stop until Robin approves it.
+2. Start from an up-to-date `dev`, in a `feature/short-name` branch. One plan = one branch = one pull request.
+3. For a bug, write the failing test first, then fix the code without touching the test.
+4. Before you say "done", use the `verify` skill and show its output.
+5. Open the pull request to `dev`. The branch is deleted after the merge. Only `dev`, `preprod` and `prod` last.
 
-## Commandes
+## Commands
 
-| Besoin | Commande |
+| Need | Command |
 |---|---|
-| Jouer en local | `python3 jouer.py --leger` |
-| Contrôles rapides, 2 minutes | `python3 tests/tout.py rapide` |
-| Tous les contrôles | `python3 tests/tout.py` |
-| Style et code mort | `npm run lint` |
-| Mise en forme | `npx prettier --write src/fichier.js` |
+| Play locally | `python3 play.py --light` |
+| Quick checks, 2 minutes | `python3 tests/run_all.py quick` |
+| All checks | `python3 tests/run_all.py` |
+| Style and dead code | `npm run lint` |
+| Format | `npx prettier --write src/file.js` |
 
-## Règles du code
+## Code
 
-- Change seulement ce que le chantier demande. Note le reste dans `docs/AMELIORATIONS.md`.
-- Cherche une fonction existante avant d'en écrire une. Supprime le code que ton changement rend inutile.
-- N'ajoute pas de dépendance, d'option ou de réglage sans demande écrite dans le chantier.
-- Un commentaire explique pourquoi, jamais ce que fait la ligne.
-- Textes du jeu en français, « tu », phrases courtes, compréhensibles par un enfant.
-- Chaque bouton `data-a` a son test : `test_zz_boutons.py` refuse les oubliés.
+- Change only what the plan asks for. Write the rest down in `docs/roadmap.md`.
+- Look for an existing function before writing one. Remove the code your change makes useless.
+- Add no dependency, option or setting unless the plan says so.
+- Write names, comments and docs in English. Older code still has French names: rename them when you touch them, never in the same commit as a behaviour change.
+- Text shown to players stays in French, with "tu", in short sentences a child understands.
+- A comment says why, never what the line does.
+- Every `data-a` button has its test: `test_zz_buttons.py` refuses forgotten ones.
 
-## À ne pas casser
+## Do not break
 
-- **La progression des joueurs.** Un champ enregistré ne change ni de nom ni de sens. Un nouveau champ a une valeur par défaut et survit à la fusion avec un vieil appareil (`test_sauvegarde.py`).
-- **Les noms techniques gardés de l'ancien nom** : `fr.tablee.app`, `'bullingo|'`, `bullingo-sons`, `bullingo://`. Les renommer couperait l'accès aux sauvegardes.
-- **Les numéros des musiques** dans `src/son.js` : ajoute à la fin, remplace une musique retirée par `null`.
-- **Les voix** : `voix.json` pointe vers un commit retenu par une étiquette. Change la voix d'une phrase en même temps que son texte.
+- **Players' progress.** A saved field never changes its name or meaning. A new field has a default value and survives a merge with an older device (`test_saves.py`).
+- **Technical names kept from the old name**: `fr.tablee.app`, `'bullingo|'`, `bullingo-sons`, `bullingo://`. Renaming them would lock players out of their saves.
+- **Music numbers** in `src/sound.js`: add at the end, replace a removed tune with `null`.
+- **Voices**: `voices.json` points to a commit kept by a tag. Change the voice of a sentence together with its text.
 
-## Interdit
+## Forbidden
 
-- Secret, lien familial, vraie base ou e-mail dans le dépôt : il est public.
-- Pousser sur `dev`, `preprod` ou `prod`, forcer une poussée, ou déposer sur Firebase à la main.
-- Affaiblir, sauter ou supprimer un test pour le faire passer.
-- Approuver une mise en `prod` : c'est toujours Robin.
+- A secret, family link, real database or e-mail in the repository: it is public.
+- Pushing to `dev`, `preprod` or `prod`, forcing a push, or deploying to Firebase by hand.
+- Weakening, skipping or deleting a test to make it pass.
+- Approving a plan or a `prod` release: that is always Robin.

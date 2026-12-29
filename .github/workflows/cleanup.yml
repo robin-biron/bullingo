@@ -1,0 +1,16 @@
+# Deletes a work branch as soon as its pull request is merged. dev, preprod and prod stay.
+name: Cleanup
+on:
+  pull_request:
+    types: [closed]
+permissions:
+  contents: write
+jobs:
+  branch:
+    if: >-
+      github.event.pull_request.merged && github.event.pull_request.head.repo.full_name == github.repository
+      && !contains(fromJSON('["dev","preprod","prod"]'), github.head_ref)
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: '${{ github.token }}', B: '${{ github.head_ref }}' }
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$B"

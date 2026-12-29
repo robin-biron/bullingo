@@ -1,0 +1,23 @@
+# dev → test site, preprod → dress rehearsal, prod → real site (after the owner approves).
+name: Release
+on:
+  push:
+    branches: [dev, preprod, prod]
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: ${{ github.ref_name != 'prod' }}
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+    with: { full: "${{ github.ref_name != 'dev' }}" }
+  deploy:
+    needs: checks
+    uses: ./.github/workflows/deploy.yml
+    permissions: { contents: write, pages: write, id-token: write }
+    with:
+      ref: ${{ github.sha }}
+      environment: ${{ github.ref_name }}
+      publish: ${{ github.ref_name == 'prod' }}
+    secrets: inherit

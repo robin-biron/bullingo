@@ -4,9 +4,9 @@
   "description": "Jeu de langues gratuit, à partager en famille",
   "license": "MIT",
   "scripts": {
-    "build": "python3 outils/construire.py",
+    "build": "python3 tools/build.py",
     "lint": "prettier --check \"src/*.js\" \"src/*.css\" && oxlint src",
-    "test": "python3 tests/tout.py"
+    "test": "python3 tests/run_all.py"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

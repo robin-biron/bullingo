@@ -1,7 +1,7 @@
 """Version Android : boutons propres au téléphone, retour de Google, et mises à jour à distance (vrai code Java)."""
 import base64, shutil
 from playwright.sync_api import sync_playwright
-from commun import *
+from common import *
 
 ANDROID = r"""(()=>{const K='tablee.';window.Android={load:k=>localStorage.getItem(K+k),save:(k,v)=>localStorage.setItem(K+k,v),canSpeak:()=>true,speak:(...a)=>{window.PARLE=a},stop(){},canListen:()=>true,
  listen:()=>{},share:t=>{window.PARTAGE=t},google:u=>{window.PARTI=u},googleRetour:()=>{const r=window.RETOUR;window.RETOUR=null;return r},ok:()=>{window.PRET=1},update:u=>{window.MAJ=u},
@@ -30,6 +30,6 @@ mdp.write_text('motdepasse'); run = lambda *a, **k: subprocess.run([str(x) for x
 run('keytool', '-genkeypair', '-storetype', 'PKCS12', '-keystore', cle, '-alias', 'tablee', '-keyalg', 'RSA', '-keysize', '3072', '-dname', 'CN=Essai', '-storepass', 'motdepasse')
 certificat = run('openssl', 'pkcs12', '-in', cle, '-passin', f'file:{mdp}', '-nokeys').stdout
 (t / 'cle.txt').write_text(''.join(l for l in run('openssl', 'x509', '-pubkey', '-noout', input=certificat).stdout.decode().splitlines() if '----' not in l))
-run(sys.executable, R / 'outils/paquet.py', '50', cle, mdp, env={**os.environ, 'KESKIDI_DIST': str(d)})
-run('javac', '-d', t / 'cls', R / 'android/java/fr/tablee/app/Maj.java', R / 'tests/java/fr/tablee/app/EssaiMaj.java')
-sys.exit(subprocess.run(['java', '-cp', str(t / 'cls'), 'fr.tablee.app.EssaiMaj', str(d / 'maj.json'), str(t / 'cle.txt')]).returncode)
+run(sys.executable, R / 'tools/make_update.py', '50', cle, mdp, env={**os.environ, 'KESKIDI_DIST': str(d)})
+run('javac', '-d', t / 'cls', R / 'android/java/fr/tablee/app/Updater.java', R / 'tests/java/fr/tablee/app/UpdaterTest.java')
+sys.exit(subprocess.run(['java', '-cp', str(t / 'cls'), 'fr.tablee.app.UpdaterTest', str(d / 'update.json'), str(t / 'cle.txt')]).returncode)

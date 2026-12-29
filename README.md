@@ -1,95 +1,91 @@
 <div align="center">
-<img src="src/icone.svg" width="110" alt="Bulli, la petite vache Highland de Keskidi">
+<img src="src/icon.svg" width="110" alt="Bulli, the little Highland cow of Keskidi">
 
 # Keskidi ?
 
-*« Qu'est-ce qu'il dit ? »*
+*French slang for "What's he saying?"*
 
-**Apprends une langue en jouant, seul ou en famille. Gratuit, sans publicité.**
+**Learn a language by playing, alone or with your family. Free, no ads.**
 
-[**Jouer sur ordinateur**](#commencer) · [Créer sa base familiale](docs/CREER-SA-BASE.md)
+[**Play on your computer**](#get-started) · [Set up your family](docs/family-setup.md) · [Lire en français](README.fr.md)
 
-<img src="docs/images/animaux.png" width="30%" alt="On choisit son animal et sa couleur"> <img src="docs/images/lecon.png" width="30%" alt="Une leçon où il faut parler"> <img src="docs/images/oral.png" width="30%" alt="L’oral corrigé mot par mot">
+<img src="docs/images/animals.png" width="30%" alt="Choosing an animal and its colour"> <img src="docs/images/lesson.png" width="30%" alt="A speaking lesson"> <img src="docs/images/speaking.png" width="30%" alt="Speech corrected word by word">
 </div>
 
 > [!NOTE]
-> **Ce que tu lances ici est une démo.** Le code est libre et gratuit (licence MIT), et chacun installe sa propre version.
+> **What you run here is a demo.** The code is free and open (MIT licence), and everyone installs their own version.
 >
-> **Pour y jouer en famille**, demande au plus geek de la tribu, celui qu'on appelle quand la box ne marche plus. Sa mission : cloner ce dépôt, [créer votre base de données et fabriquer votre application Android](docs/CREER-SA-BASE.md). Tout reste entre vous. Les autres reçoivent juste un lien ou l'application. Salaire conseillé : une grosse part de gâteau.
+> **To play as a family**, ask the biggest geek of the tribe, the one you call when the Wi-Fi is down. Their mission: clone this repository, then [create your database and build your Android app](docs/family-setup.md). Everything stays between you. The others simply get a link or the app. Suggested salary: a large slice of cake.
 >
-> Le service après-vente, c'est lui.
+> They are also the customer service.
 
-## Ce que tu peux faire
+The game is **for French speakers**: its menus, hints and translations are in French.
 
-- Apprendre l'**anglais, l'allemand, le suédois, l'italien, le turc ou le thaï**, du niveau A1 au niveau C1.
-- **Lire, écouter, parler et écrire** : 8 petites leçons par thème, au moins 30 thèmes par niveau.
-- Écouter chaque phrase avec l'**accent natif**, lentement, ou avec un léger accent français pour t'aider.
-- **Parler et être corrigé** mot par mot.
-- Gagner des pièces, ouvrir des coffres et passer un test pour changer de niveau.
+## What you can do
 
-## Commencer
+- Learn **English, German, Swedish, Italian, Turkish or Thai**, from level A1 to C1.
+- **Read, listen, speak and write**: 8 short lessons per theme, at least 30 themes per level.
+- Hear every sentence with a **native accent**, slowly, or with a light French accent to help you.
+- **Speak and be corrected**, word by word.
+- Earn coins, open chests and take a test to change level.
 
-Avec Git et Python 3.12 ou plus récent, lance ces trois commandes dans un terminal.
+## Get started
+
+With Git and Python 3.12 or newer, run these three commands in a terminal.
 
 ```bash
 git clone https://github.com/robin-biron/keskidi.git
 cd keskidi
-python3 jouer.py
+python3 play.py
 ```
 
-Sous Windows, remplace `python3` par `py`. Ouvre [le jeu local](http://127.0.0.1:8765/) et laisse le terminal ouvert. Pour rejouer, relance la dernière commande dans le même dossier et utilise le même navigateur. Aucun compte, fichier de configuration ou paquet npm nécessaire.
+On Windows, use `py` instead of `python3`. Open [the local game](http://127.0.0.1:8765/) and keep the terminal open. No account, settings file or npm package needed.
 
-Le clone standard inclut les voix (276 Mo). Le lanceur les vérifie et les prépare automatiquement. Avec un clone limité à une branche, il les télécharge. Pour utiliser uniquement les voix du navigateur, lance `python3 jouer.py --leger`. Dans ce mode, si une voix manque, les exercices d’écoute passent à l’écrit.
+The standard clone includes the voices (276 MB). To use only the voices of your browser, run `python3 play.py --light`. If a voice is missing, listening exercises become written ones.
 
-**Puis crée ton profil** :
+**Then create your profile**: tap **C'est parti !**, write your first name, choose your animal, your languages and your level. The bubble with a yellow ring is your first lesson. Stop whenever you like: Keskidi resumes exactly where you were.
 
-1. Touche **C’est parti ! Je crée mon profil** et écris ton prénom.
-2. Choisis ton animal (cheval, vache Highland, poule, dindon, mouton ou cochon) et sa couleur.
-3. Choisis une ou plusieurs langues, et ton niveau.
-4. Touche la bulle entourée de jaune : c'est ta première leçon.
+## Where does my progress go?
 
-Tu peux t'arrêter quand tu veux. Keskidi reprend exactement où tu en étais.
+**Nowhere: it stays on your device.** This version has no account and no database. If you clear your browser data, it is lost.
 
-## Où va ma progression ?
+To find your profile on several devices or to play as a family, create **your own database**. The guide uses Firebase, whose free plan is enough for a family: [set up your family in 20 minutes](docs/family-setup.md). Your data is encrypted before it leaves your device.
 
-**Nulle part : elle reste sur ton appareil.** Cette version n'a ni compte ni base de données. Si tu désinstalles l'application ou effaces les données du navigateur, elle est perdue.
+## Common questions
 
-Pour retrouver ton profil sur plusieurs appareils ou jouer en famille, crée **ta propre base de données**. Le guide utilise Firebase, dont l'offre gratuite suffit pour une famille : [créer ta base en 20 minutes](docs/CREER-SA-BASE.md). Tes données y sont chiffrées avant de quitter ton appareil.
+**The microphone does not work.** Allow it when asked, and use Chrome or Edge on a computer. Otherwise tap « Pas maintenant » and write the answer.
 
-## Questions fréquentes
+**Is speech correction perfect?** No. The microphone recognises words, it does not grade your accent. It can be wrong, so a link lets you skip the sentence.
 
-**Le micro ne marche pas.** Autorise-le quand on te le demande, et utilise Chrome ou Edge sur ordinateur. Sinon, touche « Pas maintenant » : tu écriras la réponse.
+**Who is speaking?** Nobody: every voice is synthetic.
 
-**La correction de l'oral est-elle parfaite ?** Non. Le micro reconnaît les mots, il ne note pas ton accent. Et il peut se tromper : un lien permet alors de passer la phrase.
+**What about iPhone?** There is no app, and the site has not been tested there.
 
-**Qui parle ?** Personne : toutes les voix sont synthétiques.
+## For developers
 
-**Et sur iPhone ?** Il n'y a pas d'application, et le site n'y a pas été testé.
-
-## Pour les développeurs
-
-HTML, CSS et JavaScript sans framework, une petite application Android en Java, et Python pour fabriquer le tout.
+HTML, CSS and JavaScript with no framework, a small Android app in Java, and Python to build it all.
 
 ```bash
 npm ci
-python3 outils/construire.py      # fabrique le site dans dist/web
 pip install playwright && playwright install chromium
-python3 tests/tout.py             # lance tous les contrôles
+python3 tools/build.py          # builds the site in dist/web
+python3 tests/run_all.py quick  # runs the quick checks
 ```
 
-| Dossier | Contenu |
+| Folder | Content |
 |---|---|
-| `src` | l'application et les cours |
-| `android` | l'enveloppe Android |
-| `outils` | fabrication, voix, mise en ligne |
-| `tests` | contrôles automatiques |
+| `src` | the game and the courses |
+| `android` | the Android wrapper |
+| `tools` | build, voices, release |
+| `tests` | automatic checks |
+| `docs` | guides, roadmap and plans |
 
-Chaque changement passe par `dev`, puis `preprod`, puis `prod`, avec des tests à chaque étape et un retour arrière possible : [comment ça marche](docs/MISE-EN-LIGNE.md).
+Every change goes through `dev`, then `preprod`, then `prod`, with checks at each step and a possible rollback: [how it works](docs/releasing.md). Working with an AI agent? It must follow [AGENTS.md](AGENTS.md).
 
-Une idée ou un bug ? Ouvre une [*issue*](https://github.com/robin-biron/keskidi/issues).
+An idea or a bug? Open an [issue](https://github.com/robin-biron/keskidi/issues).
 
 ## Licence
 
-Code et cours sous licence [MIT](LICENSE). Voix et polices : [crédits](CREDITS.md).
+Code and courses under the [MIT](LICENSE) licence. Voices and fonts: [credits](CREDITS.md).
 
-Projet personnel, sans lien avec Duolingo.
+Personal project, not affiliated with Duolingo.

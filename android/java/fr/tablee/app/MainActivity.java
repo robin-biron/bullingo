@@ -67,7 +67,7 @@ public class MainActivity extends Activity {
     if (b == null) retour(getIntent());
   }
 
-  /* --- mises à jour à distance : voir Maj.java --- */
+  /* --- mises à jour à distance : voir Updater.java --- */
   private volatile int shown;
   private int base;
   private volatile boolean ready;
@@ -123,7 +123,7 @@ public class MainActivity extends Activity {
       int got = maj().getInt("v", 0);
       if (!new File(new File(r, "v" + got), "complet").exists()) got = 0; // réglage restauré sur un nouveau téléphone, sans les fichiers
       int cur = Math.max(shown, Math.max(installed(), got));
-      int v = Maj.fetch(Maj.HTTP, url, cur, maj().getInt("mauvaise", 0), read(getAssets().open("cle.txt")), r);
+      int v = Updater.fetch(Updater.HTTP, url, cur, maj().getInt("mauvaise", 0), read(getAssets().open("cle.txt")), r);
       if (v == 0) return;
       File d = new File(r, "v" + v);
       copyAsset("config.js", new File(d, "config.js"));
@@ -131,7 +131,7 @@ public class MainActivity extends Activity {
       for (String f : getAssets().list("fonts")) copyAsset("fonts/" + f, new File(d, "fonts/" + f));
       maj().edit().putInt("v", v).commit();
       File[] l = r.listFiles();
-      if (l != null) for (File x : l) if (!x.getName().equals("v" + v) && !x.getName().equals("v" + shown)) Maj.wipe(x);
+      if (l != null) for (File x : l) if (!x.getName().equals("v" + v) && !x.getName().equals("v" + shown)) Updater.wipe(x);
       js("window.__maj&&__maj(" + v + ")");
     } catch (Exception e) { /* pas de réseau : on réessaiera à la prochaine ouverture */ }
   }
@@ -238,9 +238,9 @@ public class MainActivity extends Activity {
     /** commit() : l'écriture est terminée quand la réponse suivante s'affiche. */
     @JavascriptInterface public void save(String k, String v) { sp().edit().putString(k, v).commit(); }
 
-    /** Chiffre ou déchiffre un profil : voir Coffre.java. null si la clé ou le contenu ne convient pas. */
-    @JavascriptInterface public String seal(String text, String key, String lie) { try { return Coffre.seal(text, key, lie); } catch (Exception e) { return null; } }
-    @JavascriptInterface public String open(String e, String key, String lie) { try { return Coffre.open(e, key, lie); } catch (Exception x) { return null; } }
+    /** Chiffre ou déchiffre un profil : voir Vault.java. null si la clé ou le contenu ne convient pas. */
+    @JavascriptInterface public String seal(String text, String key, String lie) { try { return Vault.seal(text, key, lie); } catch (Exception e) { return null; } }
+    @JavascriptInterface public String open(String e, String key, String lie) { try { return Vault.open(e, key, lie); } catch (Exception x) { return null; } }
 
     @JavascriptInterface public boolean canSpeak(String lang) {
       try { return ttsReady && tts.isLanguageAvailable(Locale.forLanguageTag(lang)) >= TextToSpeech.LANG_AVAILABLE; } catch (Exception e) { return false; }
