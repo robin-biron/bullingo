@@ -23,7 +23,7 @@ The game is **for French speakers**: its menus, hints and translations are in Fr
 
 ## What you can do
 
-- Learn **English, German, Swedish, Italian, Turkish or Thai**, from level A1 to C1.
+- Learn **English, German, Italian or Thai**, from level A1 to C1.
 - **Read, listen, speak and write**: 8 short lessons per theme, at least 30 themes per level.
 - Hear every sentence with a **native accent**, slowly, or with a light French accent to help you.
 - **Speak and be corrected**, word by word.

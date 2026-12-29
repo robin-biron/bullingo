@@ -96,6 +96,17 @@ with sync_playwright() as p:
         g.context.close()
     verifie(attendus <= types, f'les {len(attendus)} sortes d’exercices sont testées {attendus - types or ""}')
 
+    print(' only language gone')
+    alone = profil(('sv',), done={'sv-a1': {'0': 8}}, g=77)
+    def opens_on_choice(): return 'Quelle langue veux-tu apprendre' in g.inner_text('h1')
+    g = ouvre(profiles=alone, me='p1abc'); verifie(opens_on_choice() and 'Suédois' not in g.inner_text('body'), 'a player whose only language left picks a new one')
+    clic(g, 'wback'); verifie(g.input_value('#nm') == 'Zoé', 'their name is still there'); clic(g, 'wback'); verifie(bool(g.query_selector('[data-a=new]')), 'they can still change player')
+    g.reload(); g.wait_for_timeout(300); verifie(opens_on_choice() and moi(g)['langs'] == ['sv'], 'closing without choosing changes nothing')
+    clic(g, 'wlang', 'it'); g.click('#wn'); clic(g, 'wlev', 'it-a1'); g.click('#wn'); g.wait_for_timeout(250)
+    x = moi(g); verifie(bool(g.query_selector('.pl.now')) and x['langs'] == ['it', 'sv'] and x['done']['sv-a1'] == {'0': 8} and x['g'] == 77, 'new language started, coins and old progress kept')
+    va(g, 'edit'); clic(g, 'modif'); g.click('#wn'); clic(g, 'wlang', 'en'); g.click('#wn'); g.click('#wn'); clic(g, 'wlev', 'en-a1'); g.click('#wn'); g.wait_for_timeout(250)
+    verifie(sorted(moi(g)['langs']) == ['en', 'it', 'sv'], 'changing languages later keeps the hidden one'); g.context.close()
+
     print(' cœurs, énergie, micro et son')
     g = neuve(0)
     while g.query_selector('.les') and lecon(g):

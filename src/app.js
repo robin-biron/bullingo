@@ -4,9 +4,10 @@
     LV = ['A1', 'A2', 'B1', 'B2', 'C1'],
     NL = 8,
     NB = 30;
-  const PAL = ['#c2264b', '#1f5fae', '#0c7f86', '#b5531b', '#7a2f8f', '#2f7a3d'];
-  const LA = { en: 'Anglais', sv: 'Suédois', it: 'Italien', tr: 'Turc', th: 'Thaï', de: 'Allemand' },
-    TAG = { en: 'en-GB', sv: 'sv-SE', it: 'it-IT', tr: 'tr-TR', th: 'th-TH', de: 'de-DE' };
+  const PAL = ['#c2264b', '#1f5fae', '#0c7f86', '#b5531b', '#7a2f8f', '#2f7a3d'],
+    COLOR = { en: PAL[0], it: PAL[2], th: PAL[4], de: PAL[5] };
+  const LA = { en: 'Anglais', it: 'Italien', th: 'Thaï', de: 'Allemand' },
+    TAG = { en: 'en-GB', it: 'it-IT', th: 'th-TH', de: 'de-DE' };
   const LVT = { A1: 'Je débute', A2: 'Je connais les bases', B1: 'Je me débrouille', B2: 'Je parle bien', C1: 'Je parle très bien' };
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt() + ';');
   const AN = window.Android,
@@ -64,20 +65,14 @@
         'parler de regrets et d’hypothèses',
         'utiliser des tournures naturelles',
       ],
-      sv: [
-        'défendre un avis avec des arguments',
-        'échanger au travail',
-        'parler de regrets et d’hypothèses',
-        'utiliser les verbes à particule',
-      ],
       it: ['échanger au travail', 'parler de regrets et d’hypothèses', 'argumenter et nuancer'],
     },
     C1: { en: ['nuancer et insister avec élégance', 'débattre d’un sujet de société', 'placer des expressions idiomatiques'] },
   };
   const C = [];
   {
-    const cols = ['en', 'sv', 'it', 'tr', 'th', 'de'];
-    const parse = (txt, l, solo) => {
+    const cols = Object.keys(LA);
+    const parse = (txt, l) => {
       const out = [];
       if (!txt) return out;
       let u;
@@ -90,7 +85,7 @@
         }
         const f = (p) => {
           const c = p.split('=');
-          return { a: c[solo ? 1 : 1 + cols.indexOf(l)], b: c[0] };
+          return { a: c[1 + cols.indexOf(l)], b: c[0] };
         };
         if (!u.w)
           u.w = ln.split(';').map((p) => {
@@ -123,7 +118,7 @@
       for (const lv of LV) {
         const id = l + '-' + lv.toLowerCase(),
           o = window.COURS.find((c) => c.id === id),
-          can = CAN[lv]?.[l] || CAN[lv]?.[l === 'tr' ? 'it' : 'en'] || [];
+          can = CAN[lv]?.[l] || CAN[lv]?.en || [];
         const first = (o?.units || []).map((u, i) => ({
           t: u.t,
           tip: u.tip,
@@ -137,18 +132,16 @@
             return { a: a.split('|'), b: b.split('|') };
           }),
         }));
-        const extra = l === 'sv' ? parse(window.T[lv.toLowerCase() + 'sv'], l, true).filter((u) => u.w) : [];
         C.push({
           id,
           l,
           lang: TAG[l],
           name: LA[l],
           from: lv,
-          color: PAL[cols.indexOf(l)],
+          color: COLOR[l],
           units: [
             ...[
               ...first,
-              ...extra,
               ...(l === 'th'
                 ? pose(lv.toLowerCase(), window.TH, window.T[lv.toLowerCase()])
                 : l === 'de'
@@ -325,7 +318,7 @@
     if (p.del) return { del: 1, rev: Math.min(num(p.rev), 4e12) };
     for (const k of ['g', 's', 'streak', 'col', 'rev']) p[k] = num(p[k]);
     p.name = String(p.name).slice(0, 24);
-    p.langs = [...new Set(Array.isArray(p.langs) ? p.langs : [])].filter((l) => typeof l === 'string' && Object.hasOwn(LA, l));
+    p.langs = [...new Set(Array.isArray(p.langs) ? p.langs : [])].filter((l) => typeof l === 'string' && /^[a-z]{2}$/.test(l));
     p.rev = Math.min(p.rev, 4e12);
     if (!p.langs.length) p.langs = ['en'];
     if (!/^\d{4}-\d\d-\d\d$/.test(p.last || '')) delete p.last;
@@ -334,20 +327,20 @@
       g = {},
       c = {},
       lo = {};
-    for (const { id, units } of C) {
-      if (p.done?.[id]) {
-        d[id] = {};
-        units.forEach((_, u) => {
-          const n = num(p.done[id][u]);
-          if (n > 0) d[id][u] = Math.min(NL, n);
-        });
+    /* A language this version does not offer (removed, or only known by a newer version) keeps its progress, hidden:
+       dropping it here would delete it from every device of the family. */
+    const isCourse = (id) => /^[a-z]{2}-(a1|a2|b1|b2|c1)$/.test(id);
+    for (const id of Object.keys(p.done || {}).filter(isCourse)) {
+      const max = C.find((x) => x.id === id)?.units.length ?? 200;
+      d[id] = {};
+      for (const u in p.done[id]) {
+        const n = num(p.done[id][u]);
+        if (/^\d{1,3}$/.test(u) && +u < max && n > 0) d[id][u] = Math.min(NL, n);
       }
-      if (p.pass?.[id]) g[id] = 1;
     }
-    for (const l in LA) {
-      if (C.some((x) => x.id === p.start?.[l])) s[l] = p.start[l];
-      if (p.cran && l in p.cran) c[l] = Math.max(0, Math.min(100, num(p.cran[l])));
-    }
+    for (const id in p.pass || {}) if (isCourse(id) && p.pass[id]) g[id] = 1;
+    for (const l in p.start || {}) if (/^[a-z]{2}$/.test(l) && isCourse(p.start[l]) && lg(p.start[l]) === l) s[l] = p.start[l];
+    for (const l in p.cran || {}) if (/^[a-z]{2}$/.test(l)) c[l] = Math.max(0, Math.min(100, num(p.cran[l])));
     for (const k in p.log || {}) if (/^\d{4}-\d\d-\d\d$/.test(k) && Array.isArray(p.log[k])) lo[k] = [num(p.log[k][0]), num(p.log[k][1])];
     p.miss = (Array.isArray(p.miss) ? p.miss : [])
       .slice(-80)
@@ -422,6 +415,8 @@
     FAM || BASE_
       ? ''
       : `<section class="demo"><h2>Ici, c’est juste la démo</h2><p>Joue autant que tu veux. Ta progression reste sur cet appareil, et nulle part ailleurs.</p><p><b>Tu veux y jouer en famille ?</b> Trouve le plus geek de la tribu, celui qu’on appelle quand la box ne marche plus. Sa mission : cloner le projet, créer votre base de données et fabriquer votre application Android. Tout reste entre vous. Salaire conseillé : une grosse part de gâteau.</p><p>Le code est libre et gratuit (licence MIT). Le service après-vente, c’est ton geek !</p><p>${WEB ? `<a href="${DEPOT}" target="_blank" rel="noopener">Le projet à cloner, sur GitHub</a>` : `Le projet à cloner : <b>${DEPOT.slice(8)}</b>`}</p></section>`;
+  const offered = (l) => Object.hasOwn(LA, l),
+    langsOf = (p) => p.langs.filter(offered);
   const alive = () => Object.entries(P).filter(([, p]) => !p.del),
     me = () => (P[S.me]?.del ? undefined : P[S.me]);
   if (me()) S.v = 'path';
@@ -1327,7 +1322,7 @@
   /* --- écrans --- */
   const tcol = (c, u) => PAL[(PAL.indexOf(c.color) + u) % 6];
   const head = (p) =>
-    `<div class="page" style="--c:${S.l ? course(cur(S.l)).color : '#c2264b'}"><div class="top"><div class="w"><button class="m" data-a="go" data-v="edit" aria-label="Mon profil">${BETE(p, S.l || p.langs[0])}<span>Keskidi</span></button><span class="chip" aria-label="Série de ${streak(p)} jours">${FL}${streak(p)}</span><button class="chip" data-a="sheet" data-v="nrj" aria-label="Énergie ${energy(p)} sur ${EN}">${BO}${energy(p)}/${EN}</button><button class="chip" data-a="go" data-v="rank" aria-label="${coins(p)} pièces">${PC}${coins(p)}</button><button class="chip" data-a="sheet" data-v="snd" aria-label="Sons et musique">${NOTE}</button></div></div>`;
+    `<div class="page" style="--c:${S.l ? course(cur(S.l)).color : '#c2264b'}"><div class="top"><div class="w"><button class="m" data-a="go" data-v="edit" aria-label="Mon profil">${BETE(p, S.l || langsOf(p)[0])}<span>Keskidi</span></button><span class="chip" aria-label="Série de ${streak(p)} jours">${FL}${streak(p)}</span><button class="chip" data-a="sheet" data-v="nrj" aria-label="Énergie ${energy(p)} sur ${EN}">${BO}${energy(p)}/${EN}</button><button class="chip" data-a="go" data-v="rank" aria-label="${coins(p)} pièces">${PC}${coins(p)}</button><button class="chip" data-a="sheet" data-v="snd" aria-label="Sons et musique">${NOTE}</button></div></div>`;
   const nav = (v) =>
     `<div class="grow"></div><nav class="nav"><div class="w">${[
       ['path', 'Leçons'],
@@ -1338,7 +1333,7 @@
       .map(([k, t]) => `<button data-a="go" data-v="${k}" ${k === v ? 'aria-current="page"' : ''}>${NAV[k]}${t}</button>`)
       .join('')}</div></nav></div>`;
   const prog = (q) =>
-    `<ul class="pg">${q.langs
+    `<ul class="pg">${langsOf(q)
       .map((l) => {
         const b = cur(l, q);
         return `<li><b>${LA[l]} ${course(b).from}</b> ${pl(count(b, q), 'leçon')} sur ${tot(b)}</li>`;
@@ -1420,7 +1415,8 @@
     },
     path() {
       const p = me();
-      if (!p.langs.includes(S.l)) S.l = p.langs[0];
+      const langs = langsOf(p);
+      if (!langs.includes(S.l)) S.l = langs[0];
       if (!S.c || lg(S.c) !== S.l) S.c = cur(S.l);
       const c = course(S.c),
         op = opened(c.id),
@@ -1431,8 +1427,8 @@
         prev = bs[idx(c.id) - 1];
       return (
         head(p) +
-        (p.langs.length > 1
-          ? `<div class="tabs">${p.langs.map((l) => `<button data-a="track" data-v="${l}" aria-pressed="${l === S.l}">${LA[l]}</button>`).join('')}</div>`
+        (langs.length > 1
+          ? `<div class="tabs">${langs.map((l) => `<button data-a="track" data-v="${l}" aria-pressed="${l === S.l}">${LA[l]}</button>`).join('')}</div>`
           : '<div style="height:12px"></div>') +
         `<div class="w" style="width:100%"><div class="lv">${bs.map((b) => `<button data-a="lev" data-v="${b.id}" aria-pressed="${b === c}">${b.from}<small>${p.pass?.[b.id] ? 'réussi' : opened(b.id) ? count(b.id) + '/' + tot(b.id) : 'fermé'}</small></button>`).join('')}</div>${k ? btn('resume', 'Reprendre ma leçon', 'y', '', 'style="margin-bottom:12px"') : ''}${FAM && !p.compte ? btn('protege', 'Protéger mon profil', 'g', '', 'style="margin-bottom:12px"') : ''}<p style="padding-bottom:12px">${op ? (p.last === day() ? 'Leçon du jour faite, bravo ! Tu peux continuer.' : 'Ta leçon du jour t’attend.') : 'Réussis le test ' + prev.from + ' pour ouvrir ce niveau.'} <span class="mut">Difficulté ${d < 35 ? 'douce' : d > 70 ? 'forte' : 'normale'}.</span></p></div>${c.units
           .map((u, i) => {
@@ -1456,7 +1452,9 @@
       const p = me();
       return (
         head(p) +
-        `<div class="w sp grow" style="padding-block:20px;width:100%"><h1>Réviser</h1><p>Gratuit, sans perdre d’énergie. On commence par les phrases que tu as ratées.</p>${p.langs
+        `<div class="w sp grow" style="padding-block:20px;width:100%"><h1>Réviser</h1><p>Gratuit, sans perdre d’énergie. On commence par les phrases que tu as ratées.</p>${langsOf(
+          p,
+        )
           .map((l) => {
             const n = (p.miss || []).filter((m) => lg(m) === l).length;
             return btn('review', LA[l] + (n ? `, ${pl(n, 'phrase')} à revoir` : ''), '', l, `style="background:${course(cur(l)).color}"`);
@@ -1490,7 +1488,9 @@
       const p = me();
       return (
         head(p) +
-        `<div class="w sp grow" style="padding-block:18px;width:100%"><div style="display:flex;align-items:center;gap:14px"><button class="moo" style="width:110px;flex:none" data-a="nop" data-s="${ami(p).son}" aria-label="${ami(p).dit}">${BETE(p, S.l || p.langs[0])}</button><div style="min-width:0"><h1>${esc(p.name)}</h1><p>${pl(coins(p), 'pièce')}, série de ${pl(streak(p), 'jour')}</p></div></div>${p.langs
+        `<div class="w sp grow" style="padding-block:18px;width:100%"><div style="display:flex;align-items:center;gap:14px"><button class="moo" style="width:110px;flex:none" data-a="nop" data-s="${ami(p).son}" aria-label="${ami(p).dit}">${BETE(p, S.l || langsOf(p)[0])}</button><div style="min-width:0"><h1>${esc(p.name)}</h1><p>${pl(coins(p), 'pièce')}, série de ${pl(streak(p), 'jour')}</p></div></div>${langsOf(
+          p,
+        )
           .map(
             (l) =>
               `<div class="sp" style="border-top:2px solid var(--line);padding-top:12px"><h2>${LA[l]}, niveau ${course(cur(l)).from}</h2>${skills(
@@ -1696,6 +1696,11 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
       (S.v === 'mdp' && !P[S.k]?.compte)
     )
       S.v = me() ? 'path' : 'who';
+    // the only languages of this player left the game: choose a new one, nothing is lost
+    if (['path', 'rev', 'edit', 'rank'].includes(S.v) && !langsOf(me()).length) {
+      S.w = { ...wiz(me()), step: 1 };
+      S.v = 'new';
+    }
     const y = scrollY,
       mid = $('.mid')?.scrollTop,
       sy = $('.sheet')?.scrollTop;
@@ -2067,7 +2072,7 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
     name: p?.name || '',
     ani: p ? p.ani || 'vache' : Object.keys(ANI)[(alive().length + 1) % 6],
     col: p ? p.col | 0 : 0,
-    langs: [...(p?.langs || [])],
+    langs: p ? langsOf(p) : [],
     start: { ...p?.start },
     score: {},
     id: p ? S.me : null,
@@ -2271,7 +2276,7 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
     },
     wback() {
       if (W().step) W().step--;
-      else S.v = W().id ? 'edit' : 'who';
+      else S.v = W().id && langsOf(me()).length ? 'edit' : 'who';
     },
     wnext() {
       const w = W(),
@@ -2299,7 +2304,16 @@ ${p ? `<h2>Copie de secours</h2><p>Un texte à garder dans tes messages, pour re
         }
       const gg = !w.id && S.gg;
       S.gg = null;
-      P[id] = clean({ ...o, compte: gg || o.compte, name: w.name.trim(), ani: w.ani, col: w.col, langs: w.langs, start: w.start, done: d });
+      P[id] = clean({
+        ...o,
+        compte: gg || o.compte,
+        name: w.name.trim(),
+        ani: w.ani,
+        col: w.col,
+        langs: [...w.langs, ...(o.langs || []).filter((l) => !offered(l))],
+        start: w.start,
+        done: d,
+      });
       S.me = id;
       store.set('me', id);
       S.l = w.langs[0];
