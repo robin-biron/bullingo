@@ -7,13 +7,14 @@ PATTERNS = {
     'Google / Firebase key': r'AIza[\w-]{30,}',
     'service account': r'"private_key"\s*:|-----BEGIN [A-Z ]*PRIVATE KEY',
     'family link or code': r'familles/(?!CODE|YOUR|essai|autrefamille)[a-z0-9]{20,60}',
+    'family code in database rules': r'"[a-z0-9]{28}"\s*:\s*\{',
     'family web link': r'#[a-z0-9]{20,60}\.[\w-]{43}\b',
     'real Firebase database': r'https://(?!essai|my-project)[\w-]+\.(?:[\w-]+\.)?(?:firebasedatabase\.app|firebaseio\.com)',
     'real Firebase site': r'https://(?!essai|my-project)[\w-]+\.(?:web|firebaseapp)\.(?:app|com)',
     'e-mail address': r'[\w.+-]+@(?:gmail|outlook|hotmail|yahoo|icloud|orange|free)\.\w+',
     'GitHub token': r'gh[pousr]_[A-Za-z0-9]{30,}',
 }
-FORBIDDEN_FILES = re.compile(r'\.(p12|jks|keystore|pem|key)$|config\.local\.json$|update\.json$|\.apk$')
+FORBIDDEN_FILES = re.compile(r'\.(p12|jks|keystore|pem|key)$|config\.local\.json$|(update|maj)\.json$|firebase/regles\.json$|\.apk$')
 
 
 def problems():

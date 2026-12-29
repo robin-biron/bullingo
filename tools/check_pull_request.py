@@ -6,11 +6,11 @@
 import base64, json, os, re, sys, urllib.error, urllib.request
 
 GAME = ('src/', 'android/')
-CODE = GAME + ('tools/', 'tests/', 'firebase/', '.github/workflows/', '.claude/', 'play.py')
+NO_REVIEW = re.compile(r'(docs/|README|CREDITS|LICENSE)')
 
 
-def problems(body, files, read_on_base):
-    """read_on_base(path) gives the text of a file on the target branch, or None."""
+def problems(body, files, read_on_base, head):
+    """read_on_base(path) gives the text of a file on the target branch, or None. head is the last commit of the pull request."""
     body = re.sub(r'<!--.*?-->', '', body or '', flags=re.S)
     if any(f.startswith(GAME) for f in files):
         plan = re.search(r'^Plan:[ \t]*(.*)$', body, re.M)
@@ -20,12 +20,18 @@ def problems(body, files, read_on_base):
             content = read_on_base(path[0])
             if content is None:
                 yield f'{path[0]} is not in dev yet: merge the plan first, then the code'
-            elif not re.search(r'^Status: approved', content, re.M):
+            elif not re.search(r'^Status: approved[ \t]*$', content, re.M):
                 yield f'{path[0]} is not approved: its "Status" line must say "approved"'
         elif not re.match(r'none, because \S.{9,}', text):
             yield 'the game changes: write "Plan: docs/plans/name.md", or "Plan: none, because …" for a small fix'
-    if any(f.startswith(CODE) for f in files) and not re.search(r'^Reviewer verdict:[ \t]*good\b', body, re.M | re.I):
-        yield 'ask the "reviewer" agent, paste its report, and end with "Reviewer verdict: good"'
+    if all(NO_REVIEW.match(f) for f in files):
+        return
+    verdicts = re.findall(r'^Reviewer verdict:[ \t]*(.*?)[ \t\r]*$', body, re.M)
+    commits = re.findall(r'^Reviewed commit:[ \t]*([0-9a-f]{7,40})[ \t\r]*$', body, re.M)
+    if not verdicts or verdicts[-1] != 'good':
+        yield 'ask the "reviewer" agent, paste its last report, and end with "Reviewer verdict: good"'
+    elif not commits or not head.startswith(commits[-1]):
+        yield f'the review is not about the last commit: write "Reviewed commit: {head[:7]}" once the reviewer has seen it'
 
 
 def main(repo, number):
@@ -46,9 +52,9 @@ def main(repo, number):
 
     request, files, page = get(f'pulls/{number}'), [], 1
     while batch := get(f'pulls/{number}/files?per_page=100&page={page}'):
-        files += [f['filename'] for f in batch]
+        files += [name for f in batch for name in (f['filename'], f.get('previous_filename')) if name]
         page += 1
-    found = list(problems(request['body'], files, read_on_base))
+    found = list(problems(request['body'], files, read_on_base, request['head']['sha']))
     for p in found:
         print(f'::error::{p}')
     print('Method followed.' if not found else 'Edit the description of the pull request, then run this check again.')

@@ -1,6 +1,10 @@
 dist/
 firebase/rules.json
 firebase/rules.test.json
+# former names of the same private files
+firebase/regles.json
+firebase/regles.essai.json
+maj.json
 *.log
 node_modules/
 __pycache__/

@@ -7,9 +7,11 @@ Everything stays on your computer, in config.local.json and firebase/rules.json 
 """
 import json, pathlib, secrets, sys
 
+from build import local_settings
+
 R = pathlib.Path(__file__).resolve().parent.parent
 f = R / 'config.local.json'
-c = json.loads(f.read_text()) if f.exists() else {}
+c = local_settings()
 if c.get('familyCode') and '--replace' not in sys.argv:
     sys.exit('config.local.json already holds a family. Add --replace to create another one (the old one will no longer be reachable).')
 ask = lambda k, t: c.get(k) or input(t + ': ').strip().rstrip('/')

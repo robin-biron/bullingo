@@ -16,4 +16,4 @@ Look for, in this order:
 
 For each problem give: file and line, what happens to the player or the reader, evidence, severity (blocking or minor). Do not invent remarks to fill the page.
 
-End with **Obstacles met**, then one line: `Reviewer verdict: good` or `Reviewer verdict: to fix`. Any blocking problem means "to fix".
+End with **Obstacles met**, then two lines: `Reviewed commit: ` with the output of `git rev-parse --short HEAD`, and `Reviewer verdict: good` or `Reviewer verdict: to fix`. Any blocking problem means "to fix".

@@ -8,7 +8,7 @@ description: Checks a Keskidi change before saying it is done, before a pull req
 3. If `src/` changed, also run the matching journey: `test_ui_player.py` (game), `test_ui_screens.py 390` (display), `test_ui_family.py` (sync, with the Firebase emulators).
 4. If the display changed, open the game at 320 and 1440 pixels, in light and dark, and look at the screenshots.
 5. Ask the `reviewer` agent, which has not seen your work. Give it only the branch and the plan, not your opinion.
-6. Fix what it proves, then ask a new `reviewer` again until the verdict is good. Paste its last report in the pull request.
+6. Fix what it proves, commit, and ask it again until the verdict is good. Paste its last report in the pull request. A commit made after the review needs a new one.
 
 Report:
 

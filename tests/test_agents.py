@@ -4,6 +4,7 @@ import json, pathlib, re, subprocess, sys, tempfile
 R = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(R / 'tools'))
 from check_pull_request import problems
+from check_secrets import PATTERNS
 
 failures = 0
 
@@ -42,8 +43,9 @@ with tempfile.TemporaryDirectory() as d:
     check(guard('Write', d, file_path='config.local.json', content=key) == 0, 'allowed: the local settings, ignored by Git')
     check(guard('Write', d, file_path='src/app.js', content='const a = 1;') == 0, 'allowed: ordinary code')
 
-plans = {'docs/plans/ready.md': '# A\n\nStatus: approved\n', 'docs/plans/waiting.md': '# B\n\nStatus: proposed\n'}
-verdict = '\nReviewer verdict: good\n'
+plans = {'docs/plans/ready.md': '# A\n\nStatus: approved\n', 'docs/plans/almost.md': 'Status: approved? not yet\n', 'docs/plans/waiting.md': '# B\n\nStatus: proposed\n'}
+head = 'abc1234' + 'd' * 33
+verdict = '\nReviewed commit: abc1234\nReviewer verdict: good\n'
 for body, files, accepted, what in (
     ('Plan: docs/plans/ready.md' + verdict, ['src/app.js'], True, 'approved plan and good review'),
     ('Plan: none, because it fixes a typo in a hint' + verdict, ['src/app.js'], True, 'small fix with a reason'),
@@ -53,10 +55,18 @@ for body, files, accepted, what in (
     ('Plan: docs/plans/missing.md' + verdict, ['src/app.js'], False, 'plan not in dev yet'),
     ('Plan: none' + verdict, ['src/app.js'], False, 'no plan and no reason'),
     ('Plan: docs/plans/ready.md', ['src/app.js'], False, 'no review'),
-    ('Plan: docs/plans/ready.md\nReviewer verdict: to fix', ['src/app.js'], False, 'review not good'),
+    ('Plan: docs/plans/ready.md' + verdict + 'Reviewer verdict: to fix', ['src/app.js'], False, 'a later review is not good'),
+    (verdict.replace('good', 'good once the bug is fixed'), ['tools/build.py'], False, 'review with a condition'),
+    (verdict.replace('abc1234', '9999999'), ['tools/build.py'], False, 'review of an older commit'),
+    ('', ['voices.json'], False, 'voices changed without review'),
+    ('Plan: docs/plans/almost.md' + verdict, ['src/app.js'], False, 'plan almost approved'),
     ((R / '.github/pull_request_template.md').read_text(), ['src/app.js'], False, 'template left empty'),
 ):
-    check((not list(problems(body, files, plans.get))) == accepted, f'{"accepted" if accepted else "refused"} pull request: {what}')
+    check((not list(problems(body, files, plans.get, head))) == accepted, f'{"accepted" if accepted else "refused"} pull request: {what}')
+
+rules_file = '{"rules": {"familles": {"' + 'a1b2' * 7 + '": {'
+check(any(re.search(p, rules_file) for p in PATTERNS.values()), 'a family code inside database rules is seen as a secret')
+check(not subprocess.run(['git', 'check-ignore', '-q', 'firebase/regles.json'], cwd=R).returncode, 'the private rules of an older family stay ignored')
 
 rules = (R / 'AGENTS.md').read_text()
 check(len(rules.splitlines()) <= 60, f'AGENTS.md fits on one page ({len(rules.splitlines())} lines)')

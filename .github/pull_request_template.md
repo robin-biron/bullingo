@@ -9,4 +9,5 @@ Plan: docs/plans/…
 
 **Independent review** (last report of the `reviewer` agent):
 
+Reviewed commit: 
 Reviewer verdict: 

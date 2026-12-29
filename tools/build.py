@@ -24,16 +24,25 @@ SETTINGS = {
     'familyKey': 'KESKIDI_FAMILY_KEY',    # Android only
 }
 SECRETS = ('familyCode', 'familyKey')
+# Former names, refused so that an old setup fails loudly instead of building without its database or its key
+FORMER_NAMES = {'KESKIDI_BASE', 'KESKIDI_CLE_API', 'KESKIDI_PROJET', 'KESKIDI_VOIX', 'KESKIDI_FAMILLE', 'KESKIDI_CLE', 'CLE_ANDROID', 'CLE_ANDROID_MDP'}
 # Names the game reads in the page
 PAGE_NAMES = {'site': 'site', 'database': 'base', 'apiKey': 'cleApi', 'project': 'projet', 'contact': 'contact', 'voices': 'voix'}
 
 
-def settings():
+def local_settings():
     f = R / 'config.local.json'
     c = json.loads(f.read_text()) if f.exists() else {}
-    c.update({k: os.environ[v].strip() for k, v in SETTINGS.items() if os.environ.get(v, '').strip()})
     if unknown := set(c) - set(SETTINGS):
-        sys.exit(f'Unknown settings in config.local.json: {", ".join(sorted(unknown))}. See config.example.json.')
+        sys.exit(f'Unknown settings in config.local.json: {", ".join(sorted(unknown))}. See config.example.json for the current names.')
+    return c
+
+
+def settings():
+    c = local_settings()
+    if former := FORMER_NAMES & set(os.environ):
+        sys.exit(f'Former setting names: {", ".join(sorted(former))}. See docs/releasing.md for the current ones.')
+    c.update({k: os.environ[v].strip() for k, v in SETTINGS.items() if os.environ.get(v, '').strip()})
     c = {k: str(c.get(k, '')).rstrip('/') for k in SETTINGS}
     for k in ('site', 'database', 'voices'):
         if c[k] and not re.fullmatch(r'https://[\w.-]+(/[\w./-]*)?', c[k]):
