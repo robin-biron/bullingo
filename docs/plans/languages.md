@@ -15,7 +15,7 @@ Status: approved
 **Out of scope**: the 100 themes per level of the four other languages.
 
 **Steps**: two separate pull requests.
-1. Remove Swedish and Turkish: `src/app.js` (`LA`, `TAG`, `clean`, language choice), `src/speech_judge.js`, `src/sound.js`, `src/courses/`, `tools/voices/`, tests, README. Any language a version does not know stays saved, so Spanish will also survive a device that is late. The voice files stay as they are: a second tag now would add 180 MB to every clone, and Spanish needs a new set anyway.
+1. (Done, in `dev`.) Remove Swedish and Turkish: `src/app.js` (`LA`, `TAG`, `clean`, language choice), `src/speech_judge.js`, `src/sound.js`, `src/courses/`, `tools/voices/`, tests, README. Any language a version does not know stays saved, so Spanish will also survive a device that is late. The voice files stay as they are: a second tag now would add 180 MB to every clone, and Spanish needs a new set anyway (agreed by Robin on 29 December 2026).
 2. Add Spanish (from Spain) and the new voice set, without Swedish and Turkish: first level A1 with its voices, read and heard by Robin, then A2 to C1. The language shows up in the game once its five levels are ready.
 
 **Main risk**: `clean()` drops unknown languages today and puts the player back in English. Removing Swedish without changing it would lose progress, so the test comes before the code.

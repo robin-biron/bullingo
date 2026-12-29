@@ -25,3 +25,4 @@ Each line becomes a plan in `docs/plans/` before any code. A line leaves once it
 | 6 | Understand the header symbols | Tapping each symbol explains it in one sentence; the coin no longer shows the "B" of the old name |
 | 7 | 100 themes per level, 8 lessons each: 2 reading, 2 listening, 2 speaking, 2 writing | 2,500 themes (5 languages × 5 levels), against 737 today without Swedish and Turkish; no duplicate, proofread, with voices |
 | 8 | Voice speeds | Normal and slow speeds chosen by Robin by ear, set sentence by sentence; no "slow" faster than normal |
+| 9 | Finishing a lesson on one device ends another lesson in progress on a second device | The second device keeps its lesson and its answers; the shared "finished" signal says which lesson it is about |
